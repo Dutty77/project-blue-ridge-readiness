@@ -1,0 +1,74 @@
+{
+  "site": "Project Blue Ridge Readiness",
+  "priced": "December 2026",
+  "start": "2027-01-01",
+  "shared_files": [
+    "plan.md",
+    "meals.md",
+    "stores.md"
+  ],
+  "households": [
+    {
+      "id": "demo",
+      "name": "Demo Household (example only)",
+      "location": "Example Town, USA",
+      "members": [
+        "Adult 1 (adult)",
+        "Adult 2 (adult)",
+        "Child (young child)"
+      ],
+      "adults": 2,
+      "children": [
+        {
+          "name": "Child",
+          "age": 3
+        }
+      ],
+      "dog": {
+        "name": "Buddy",
+        "weight_lb": 40,
+        "notes": "Example dog. Dog food is cash-only (no EBT).",
+        "pet_name": "Buddy",
+        "breed": "mixed breed",
+        "display": "Buddy (40 lb mixed-breed dog)"
+      },
+      "budget": {
+        "food_per_week": 50,
+        "health_per_week": 50,
+        "assumption": "Example: $50/week food + $50/week health, starting Fri Jan 1, 2027."
+      },
+      "start": "2027-01-01",
+      "notes": "Clearly fake example household for the public app. Replace with the buyer's own household.",
+      "folder": "households/demo/",
+      "files": [
+        "food.json",
+        "health.json",
+        "weekly-food.json",
+        "weekly-health.json"
+      ],
+      "totals": {
+        "food_people": 2564.69,
+        "food_dog": 293.55,
+        "food_total": 2858.24,
+        "food_last_purchase_week": 58,
+        "food_last_purchase_date": "2028-02-04",
+        "food_people_only_weeks_at_50": 52,
+        "kcal_household_per_day": 5571,
+        "kcal_target_per_day": 5600,
+        "pantry_gear": 242.69,
+        "health_people_list": 973.99,
+        "rx_cpap_counted": 121.7,
+        "health_dog": 502.27,
+        "health_cash_list": 1597.96,
+        "health_total": 1597.96,
+        "health_total_incl_gear": 1840.65,
+        "uhc_preorder_before_dec31": 246.5,
+        "health_last_purchase_week": 32,
+        "health_last_purchase_date": "2027-08-06",
+        "week1_food": 49.38,
+        "week1_health": 45.43,
+        "note": "health_total is the $50/week cash list only (includes CPAP and dog); pantry gear and the UHC pre-order are separate and not in the weekly schedule."
+      }
+    }
+  ]
+}

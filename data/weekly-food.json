@@ -1,0 +1,3349 @@
+{
+ "plan": "Example Town, VA - 52-week food schedule",
+ "start": "2027-01-01",
+ "weekly_budget": 50,
+ "priced": "Dec 2026; see food.json for status codes (V verified, L listed, E estimate)",
+ "total_scheduled": 2589.37,
+ "weeks": [
+  {
+   "week": 1,
+   "date": "2027-01-01",
+   "theme": "Grains & starches + Canned meat & fish",
+   "stores": [
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "rice",
+     "item": "White rice, long grain (conventional)",
+     "packs": 3,
+     "pack": "Great Value Long Grain Enriched Rice, 20 lb",
+     "quantity": 60,
+     "unit": "lb",
+     "cost": 34.71,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Long-Grain-Enriched-Rice-20-lb/10315883",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "tuna",
+     "item": "Chunk light tuna in water, 5 oz",
+     "packs": 12,
+     "pack": "Great Value Chunk Light Tuna in Water, 5 oz",
+     "quantity": 12,
+     "unit": "cans",
+     "cost": 11.52,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Chunk-Light-Tuna-in-Water-5-oz/11965048",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "veg_conv",
+     "item": "Canned green beans, corn, carrots, potatoes (conventional)",
+     "packs": 7,
+     "pack": "Great Value Cut Green Beans or Corn, 14.5 oz (rollback price)",
+     "quantity": 7,
+     "unit": "cans",
+     "cost": 3.5,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Cut-Green-Beans-Canned-Green-Beans-14-5-oz-Can/10448318",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 49.73,
+   "cumulative": 49.73,
+   "budget_cumulative": 50,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 49.73
+  },
+  {
+   "week": 2,
+   "date": "2027-01-08",
+   "theme": "Grains & starches + Legumes",
+   "stores": [
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "rice",
+     "item": "White rice, long grain (conventional)",
+     "packs": 2,
+     "pack": "Great Value Long Grain Enriched Rice, 20 lb",
+     "quantity": 40,
+     "unit": "lb",
+     "cost": 23.14,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Long-Grain-Enriched-Rice-20-lb/10315883",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "pinto",
+     "item": "Pinto beans, dry",
+     "packs": 1,
+     "pack": "Great Value Pinto Beans, 20 lb",
+     "quantity": 20,
+     "unit": "lb",
+     "cost": 16.48,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Pinto-Beans-20-lb/10315741",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "tuna",
+     "item": "Chunk light tuna in water, 5 oz",
+     "packs": 7,
+     "pack": "Great Value Chunk Light Tuna in Water, 5 oz",
+     "quantity": 7,
+     "unit": "cans",
+     "cost": 6.72,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Chunk-Light-Tuna-in-Water-5-oz/11965048",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "salt",
+     "item": "Iodized salt",
+     "packs": 2,
+     "pack": "Great Value Iodized Salt, 26 oz",
+     "quantity": 3.25,
+     "unit": "lb",
+     "cost": 1.88,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Iodized-Salt-26-oz/10448316",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "veg_conv",
+     "item": "Canned green beans, corn, carrots, potatoes (conventional)",
+     "packs": 4,
+     "pack": "Great Value Cut Green Beans or Corn, 14.5 oz (rollback price)",
+     "quantity": 4,
+     "unit": "cans",
+     "cost": 2.0,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Cut-Green-Beans-Canned-Green-Beans-14-5-oz-Can/10448318",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 50.22,
+   "cumulative": 99.95,
+   "budget_cumulative": 100,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 50.22
+  },
+  {
+   "week": 3,
+   "date": "2027-01-15",
+   "theme": "Grains & starches + Canned meat & fish",
+   "stores": [
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "rice",
+     "item": "White rice, long grain (conventional)",
+     "packs": 1,
+     "pack": "Great Value Long Grain Enriched Rice, 20 lb",
+     "quantity": 20,
+     "unit": "lb",
+     "cost": 11.57,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Long-Grain-Enriched-Rice-20-lb/10315883",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "tuna",
+     "item": "Chunk light tuna in water, 5 oz",
+     "packs": 2,
+     "pack": "Great Value Chunk Light Tuna in Water, 5 oz",
+     "quantity": 2,
+     "unit": "cans",
+     "cost": 1.92,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Chunk-Light-Tuna-in-Water-5-oz/11965048",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "veg_conv",
+     "item": "Canned green beans, corn, carrots, potatoes (conventional)",
+     "packs": 1,
+     "pack": "Great Value Cut Green Beans or Corn, 14.5 oz (rollback price)",
+     "quantity": 1,
+     "unit": "cans",
+     "cost": 0.5,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Cut-Green-Beans-Canned-Green-Beans-14-5-oz-Can/10448318",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 13.99,
+   "cumulative": 113.94,
+   "budget_cumulative": 150,
+   "note": "",
+   "dog_items": [
+    {
+     "key": "dog_kibble",
+     "item": "Dry dog kibble, adult complete (Pedigree Complete Nutrition 44 lb or similar)",
+     "packs": 3,
+     "pack": "Pedigree Complete Nutrition Adult, 44 lb bag",
+     "quantity": 132,
+     "unit": "lb",
+     "cost": 80.91,
+     "store": "Walmart Wytheville #3270 (pickup/delivery)",
+     "url": "https://www.walmart.com/ip/Pedigree-Complete-Nutrition-Roasted-Chicken-Rice-Vegetable-Dry-Dog-Food-For-Adult-Dog-44-Lb-Bag/422606986",
+     "status": "verified",
+     "dog": true
+    }
+   ],
+   "dog_cost": 80.91,
+   "est_cost_with_dog": 94.9
+  },
+  {
+   "week": 4,
+   "date": "2027-01-22",
+   "theme": "Dairy & fats",
+   "stores": [
+    "Church online"
+   ],
+   "items": [
+    {
+     "key": "milk",
+     "item": "Nonfat dry milk powder",
+     "packs": 1,
+     "pack": "Nonfat Dry Milk, case of 12 pouches x 27 oz (20.25 lb)",
+     "quantity": 20.25,
+     "unit": "lb",
+     "cost": 83.04,
+     "store": "Church online",
+     "url": "https://store.churchofjesuschrist.org/nonfat-dry-milk---case-of-12-pouches/5638680711.p",
+     "status": "L",
+     "ebt_eligible": false,
+     "rotate": false
+    },
+    {
+     "key": "church_shipping",
+     "item": "Church store shipping (flat, per order; reported by a 2026 source)",
+     "packs": 1,
+     "quantity": null,
+     "unit": null,
+     "cost": 3.0,
+     "store": "Church online",
+     "url": null,
+     "status": "L"
+    }
+   ],
+   "est_cost": 86.04,
+   "cumulative": 199.98,
+   "budget_cumulative": 200,
+   "note": "Church online order (no EBT; pay by card). Total exceeds $50 because the previous week(s) were kept light to bank budget.",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 86.04
+  },
+  {
+   "week": 5,
+   "date": "2027-01-29",
+   "theme": "Grains & starches + Legumes",
+   "stores": [
+    "Food City",
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "rice",
+     "item": "White rice, long grain (conventional)",
+     "packs": 2,
+     "pack": "Great Value Long Grain Enriched Rice, 20 lb",
+     "quantity": 40,
+     "unit": "lb",
+     "cost": 23.14,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Long-Grain-Enriched-Rice-20-lb/10315883",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "pinto",
+     "item": "Pinto beans, dry",
+     "packs": 1,
+     "pack": "Great Value Pinto Beans, 20 lb",
+     "quantity": 20,
+     "unit": "lb",
+     "cost": 16.48,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Pinto-Beans-20-lb/10315741",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "tuna",
+     "item": "Chunk light tuna in water, 5 oz",
+     "packs": 5,
+     "pack": "Great Value Chunk Light Tuna in Water, 5 oz",
+     "quantity": 5,
+     "unit": "cans",
+     "cost": 4.8,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Chunk-Light-Tuna-in-Water-5-oz/11965048",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "salt",
+     "item": "Iodized salt",
+     "packs": 2,
+     "pack": "Great Value Iodized Salt, 26 oz",
+     "quantity": 3.25,
+     "unit": "lb",
+     "cost": 1.88,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Iodized-Salt-26-oz/10448316",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "soup",
+     "item": "Canned soup (condensed + ready-to-eat)",
+     "packs": 2,
+     "pack": "Campbell's condensed or store-brand soup (budget $1.00)",
+     "quantity": 2,
+     "unit": "cans",
+     "cost": 2.0,
+     "store": "Food City",
+     "url": "https://www.foodcity.com/circulars/weekly/",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "veg_conv",
+     "item": "Canned green beans, corn, carrots, potatoes (conventional)",
+     "packs": 3,
+     "pack": "Great Value Cut Green Beans or Corn, 14.5 oz (rollback price)",
+     "quantity": 3,
+     "unit": "cans",
+     "cost": 1.5,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Cut-Green-Beans-Canned-Green-Beans-14-5-oz-Can/10448318",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 49.8,
+   "cumulative": 249.78,
+   "budget_cumulative": 250,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 49.8
+  },
+  {
+   "week": 6,
+   "date": "2027-02-05",
+   "theme": "Grains & starches + Legumes",
+   "stores": [
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "rice",
+     "item": "White rice, long grain (conventional)",
+     "packs": 2,
+     "pack": "Great Value Long Grain Enriched Rice, 20 lb",
+     "quantity": 40,
+     "unit": "lb",
+     "cost": 23.14,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Long-Grain-Enriched-Rice-20-lb/10315883",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "pinto",
+     "item": "Pinto beans, dry",
+     "packs": 1,
+     "pack": "Great Value Pinto Beans, 20 lb",
+     "quantity": 20,
+     "unit": "lb",
+     "cost": 16.48,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Pinto-Beans-20-lb/10315741",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "tuna",
+     "item": "Chunk light tuna in water, 5 oz",
+     "packs": 3,
+     "pack": "Great Value Chunk Light Tuna in Water, 5 oz",
+     "quantity": 3,
+     "unit": "cans",
+     "cost": 2.88,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Chunk-Light-Tuna-in-Water-5-oz/11965048",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "salt",
+     "item": "Iodized salt",
+     "packs": 2,
+     "pack": "Great Value Iodized Salt, 26 oz",
+     "quantity": 3.25,
+     "unit": "lb",
+     "cost": 1.88,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Iodized-Salt-26-oz/10448316",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "oats_conv",
+     "item": "Rolled oats, old fashioned (conventional)",
+     "packs": 1,
+     "pack": "Great Value Old Fashioned Oats, 42 oz",
+     "quantity": 2.625,
+     "unit": "lb",
+     "cost": 4.18,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-100-Whole-Grain-Old-Fashioned-Oats-42-oz/10314925",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "rte_pasta",
+     "item": "Chef Boyardee ravioli/pasta, 15 oz",
+     "packs": 1,
+     "pack": "Chef Boyardee Beef Ravioli, 15 oz",
+     "quantity": 1,
+     "unit": "cans",
+     "cost": 1.48,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Chef-Boyardee-Beef-Ravioli-Canned-Pasta-15-oz/10308535",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 50.04,
+   "cumulative": 299.82,
+   "budget_cumulative": 300,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 50.04
+  },
+  {
+   "week": 7,
+   "date": "2027-02-12",
+   "theme": "Grains & starches + Canned meat & fish",
+   "stores": [
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "rice",
+     "item": "White rice, long grain (conventional)",
+     "packs": 1,
+     "pack": "Great Value Long Grain Enriched Rice, 20 lb",
+     "quantity": 20,
+     "unit": "lb",
+     "cost": 11.57,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Long-Grain-Enriched-Rice-20-lb/10315883",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "tuna",
+     "item": "Chunk light tuna in water, 5 oz",
+     "packs": 3,
+     "pack": "Great Value Chunk Light Tuna in Water, 5 oz",
+     "quantity": 3,
+     "unit": "cans",
+     "cost": 2.88,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Chunk-Light-Tuna-in-Water-5-oz/11965048",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "salt",
+     "item": "Iodized salt",
+     "packs": 2,
+     "pack": "Great Value Iodized Salt, 26 oz",
+     "quantity": 3.25,
+     "unit": "lb",
+     "cost": 1.88,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Iodized-Salt-26-oz/10448316",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "lentils",
+     "item": "Lentils, split peas, black beans (mixed, dry)",
+     "packs": 1,
+     "pack": "Assorted dry lentils/split peas/black beans, 1-2 lb bags (budget $1.40/lb)",
+     "quantity": 1,
+     "unit": "lb",
+     "cost": 1.4,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/search?q=dry+lentils+split+peas",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 17.73,
+   "cumulative": 317.55,
+   "budget_cumulative": 350,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 17.73
+  },
+  {
+   "week": 8,
+   "date": "2027-02-19",
+   "theme": "Grains & starches",
+   "stores": [
+    "Church online"
+   ],
+   "items": [
+    {
+     "key": "wheat",
+     "item": "Hard red wheat berries (needs a grain mill)",
+     "packs": 2,
+     "pack": "Hard Red Wheat, case of 6 #10 cans (about 33 lb)",
+     "quantity": 66,
+     "unit": "lb",
+     "cost": 79.4,
+     "store": "Church online",
+     "url": "https://store.churchofjesuschrist.org/hard-red-wheat---case-of-6-cans/5638679053.p",
+     "status": "L",
+     "ebt_eligible": false,
+     "rotate": false
+    },
+    {
+     "key": "church_shipping",
+     "item": "Church store shipping (flat, per order; reported by a 2026 source)",
+     "packs": 1,
+     "quantity": null,
+     "unit": null,
+     "cost": 3.0,
+     "store": "Church online",
+     "url": null,
+     "status": "L"
+    }
+   ],
+   "est_cost": 82.4,
+   "cumulative": 399.95,
+   "budget_cumulative": 400,
+   "note": "Church online order (no EBT; pay by card). Total exceeds $50 because the previous week(s) were kept light to bank budget.",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 82.4
+  },
+  {
+   "week": 9,
+   "date": "2027-02-26",
+   "theme": "Grains & starches + Legumes",
+   "stores": [
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "rice",
+     "item": "White rice, long grain (conventional)",
+     "packs": 2,
+     "pack": "Great Value Long Grain Enriched Rice, 20 lb",
+     "quantity": 40,
+     "unit": "lb",
+     "cost": 23.14,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Long-Grain-Enriched-Rice-20-lb/10315883",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "pinto",
+     "item": "Pinto beans, dry",
+     "packs": 1,
+     "pack": "Great Value Pinto Beans, 20 lb",
+     "quantity": 20,
+     "unit": "lb",
+     "cost": 16.48,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Pinto-Beans-20-lb/10315741",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "tuna",
+     "item": "Chunk light tuna in water, 5 oz",
+     "packs": 3,
+     "pack": "Great Value Chunk Light Tuna in Water, 5 oz",
+     "quantity": 3,
+     "unit": "cans",
+     "cost": 2.88,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Chunk-Light-Tuna-in-Water-5-oz/11965048",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "salt",
+     "item": "Iodized salt",
+     "packs": 2,
+     "pack": "Great Value Iodized Salt, 26 oz",
+     "quantity": 3.25,
+     "unit": "lb",
+     "cost": 1.88,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Iodized-Salt-26-oz/10448316",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "oats_conv",
+     "item": "Rolled oats, old fashioned (conventional)",
+     "packs": 1,
+     "pack": "Great Value Old Fashioned Oats, 42 oz",
+     "quantity": 2.625,
+     "unit": "lb",
+     "cost": 4.18,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-100-Whole-Grain-Old-Fashioned-Oats-42-oz/10314925",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "lentils",
+     "item": "Lentils, split peas, black beans (mixed, dry)",
+     "packs": 1,
+     "pack": "Assorted dry lentils/split peas/black beans, 1-2 lb bags (budget $1.40/lb)",
+     "quantity": 1,
+     "unit": "lb",
+     "cost": 1.4,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/search?q=dry+lentils+split+peas",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 49.96,
+   "cumulative": 449.91,
+   "budget_cumulative": 450,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 49.96
+  },
+  {
+   "week": 10,
+   "date": "2027-03-05",
+   "theme": "Sweeteners & salt + Legumes",
+   "stores": [
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "pinto",
+     "item": "Pinto beans, dry",
+     "packs": 1,
+     "pack": "Great Value Pinto Beans, 20 lb",
+     "quantity": 20,
+     "unit": "lb",
+     "cost": 16.48,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Pinto-Beans-20-lb/10315741",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "tuna",
+     "item": "Chunk light tuna in water, 5 oz",
+     "packs": 3,
+     "pack": "Great Value Chunk Light Tuna in Water, 5 oz",
+     "quantity": 3,
+     "unit": "cans",
+     "cost": 2.88,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Chunk-Light-Tuna-in-Water-5-oz/11965048",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "salt",
+     "item": "Iodized salt",
+     "packs": 2,
+     "pack": "Great Value Iodized Salt, 26 oz",
+     "quantity": 3.25,
+     "unit": "lb",
+     "cost": 1.88,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Iodized-Salt-26-oz/10448316",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "sugar",
+     "item": "White sugar",
+     "packs": 1,
+     "pack": "Great Value Pure Granulated Sugar, 25 lb",
+     "quantity": 25,
+     "unit": "lb",
+     "cost": 18.24,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Pure-Granulated-Sugar-25-lb/10403009",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "oats_conv",
+     "item": "Rolled oats, old fashioned (conventional)",
+     "packs": 2,
+     "pack": "Great Value Old Fashioned Oats, 42 oz",
+     "quantity": 5.25,
+     "unit": "lb",
+     "cost": 8.36,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-100-Whole-Grain-Old-Fashioned-Oats-42-oz/10314925",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "lentils",
+     "item": "Lentils, split peas, black beans (mixed, dry)",
+     "packs": 1,
+     "pack": "Assorted dry lentils/split peas/black beans, 1-2 lb bags (budget $1.40/lb)",
+     "quantity": 1,
+     "unit": "lb",
+     "cost": 1.4,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/search?q=dry+lentils+split+peas",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "veg_conv",
+     "item": "Canned green beans, corn, carrots, potatoes (conventional)",
+     "packs": 1,
+     "pack": "Great Value Cut Green Beans or Corn, 14.5 oz (rollback price)",
+     "quantity": 1,
+     "unit": "cans",
+     "cost": 0.5,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Cut-Green-Beans-Canned-Green-Beans-14-5-oz-Can/10448318",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 49.74,
+   "cumulative": 499.65,
+   "budget_cumulative": 500,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 49.74
+  },
+  {
+   "week": 11,
+   "date": "2027-03-12",
+   "theme": "Grains & starches + Canned meat & fish",
+   "stores": [
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "tuna",
+     "item": "Chunk light tuna in water, 5 oz",
+     "packs": 3,
+     "pack": "Great Value Chunk Light Tuna in Water, 5 oz",
+     "quantity": 3,
+     "unit": "cans",
+     "cost": 2.88,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Chunk-Light-Tuna-in-Water-5-oz/11965048",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "salt",
+     "item": "Iodized salt",
+     "packs": 1,
+     "pack": "Great Value Iodized Salt, 26 oz",
+     "quantity": 1.625,
+     "unit": "lb",
+     "cost": 0.94,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Iodized-Salt-26-oz/10448316",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "oats_conv",
+     "item": "Rolled oats, old fashioned (conventional)",
+     "packs": 2,
+     "pack": "Great Value Old Fashioned Oats, 42 oz",
+     "quantity": 5.25,
+     "unit": "lb",
+     "cost": 8.36,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-100-Whole-Grain-Old-Fashioned-Oats-42-oz/10314925",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "lentils",
+     "item": "Lentils, split peas, black beans (mixed, dry)",
+     "packs": 1,
+     "pack": "Assorted dry lentils/split peas/black beans, 1-2 lb bags (budget $1.40/lb)",
+     "quantity": 1,
+     "unit": "lb",
+     "cost": 1.4,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/search?q=dry+lentils+split+peas",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "veg_conv",
+     "item": "Canned green beans, corn, carrots, potatoes (conventional)",
+     "packs": 1,
+     "pack": "Great Value Cut Green Beans or Corn, 14.5 oz (rollback price)",
+     "quantity": 1,
+     "unit": "cans",
+     "cost": 0.5,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Cut-Green-Beans-Canned-Green-Beans-14-5-oz-Can/10448318",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 14.08,
+   "cumulative": 513.73,
+   "budget_cumulative": 550,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 14.08
+  },
+  {
+   "week": 12,
+   "date": "2027-03-19",
+   "theme": "Dairy & fats",
+   "stores": [
+    "Church online"
+   ],
+   "items": [
+    {
+     "key": "milk",
+     "item": "Nonfat dry milk powder",
+     "packs": 1,
+     "pack": "Nonfat Dry Milk, case of 12 pouches x 27 oz (20.25 lb)",
+     "quantity": 20.25,
+     "unit": "lb",
+     "cost": 83.04,
+     "store": "Church online",
+     "url": "https://store.churchofjesuschrist.org/nonfat-dry-milk---case-of-12-pouches/5638680711.p",
+     "status": "L",
+     "ebt_eligible": false,
+     "rotate": false
+    },
+    {
+     "key": "church_shipping",
+     "item": "Church store shipping (flat, per order; reported by a 2026 source)",
+     "packs": 1,
+     "quantity": null,
+     "unit": null,
+     "cost": 3.0,
+     "store": "Church online",
+     "url": null,
+     "status": "L"
+    }
+   ],
+   "est_cost": 86.04,
+   "cumulative": 599.77,
+   "budget_cumulative": 600,
+   "note": "Church online order (no EBT; pay by card). Total exceeds $50 because the previous week(s) were kept light to bank budget.",
+   "dog_items": [
+    {
+     "key": "dog_canned",
+     "item": "Canned dog food, 22 oz (emergency/backup and kibble topper)",
+     "packs": 15,
+     "pack": "Ol' Roy Country Stew or Savory Loaf, 22 oz can",
+     "quantity": 15,
+     "unit": "cans",
+     "cost": 28.2,
+     "store": "Walmart Wytheville #3270",
+     "url": "https://www.walmart.com/ip/Ol-Roy-Savory-Loaf-with-Chicken-Meaty-Pate-Wet-Dog-Food-22-oz-Can/438465772",
+     "status": "verified",
+     "dog": true
+    }
+   ],
+   "dog_cost": 28.2,
+   "est_cost_with_dog": 114.24
+  },
+  {
+   "week": 13,
+   "date": "2027-03-26",
+   "theme": "Legumes + Grains & starches",
+   "stores": [
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "pinto",
+     "item": "Pinto beans, dry",
+     "packs": 2,
+     "pack": "Great Value Pinto Beans, 20 lb",
+     "quantity": 40,
+     "unit": "lb",
+     "cost": 32.96,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Pinto-Beans-20-lb/10315741",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "tuna",
+     "item": "Chunk light tuna in water, 5 oz",
+     "packs": 4,
+     "pack": "Great Value Chunk Light Tuna in Water, 5 oz",
+     "quantity": 4,
+     "unit": "cans",
+     "cost": 3.84,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Chunk-Light-Tuna-in-Water-5-oz/11965048",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "salt",
+     "item": "Iodized salt",
+     "packs": 2,
+     "pack": "Great Value Iodized Salt, 26 oz",
+     "quantity": 3.25,
+     "unit": "lb",
+     "cost": 1.88,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Iodized-Salt-26-oz/10448316",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "oats_conv",
+     "item": "Rolled oats, old fashioned (conventional)",
+     "packs": 2,
+     "pack": "Great Value Old Fashioned Oats, 42 oz",
+     "quantity": 5.25,
+     "unit": "lb",
+     "cost": 8.36,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-100-Whole-Grain-Old-Fashioned-Oats-42-oz/10314925",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "lentils",
+     "item": "Lentils, split peas, black beans (mixed, dry)",
+     "packs": 2,
+     "pack": "Assorted dry lentils/split peas/black beans, 1-2 lb bags (budget $1.40/lb)",
+     "quantity": 2,
+     "unit": "lb",
+     "cost": 2.8,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/search?q=dry+lentils+split+peas",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 49.84,
+   "cumulative": 649.61,
+   "budget_cumulative": 650,
+   "note": "",
+   "dog_items": [
+    {
+     "key": "dog_canned",
+     "item": "Canned dog food, 22 oz (emergency/backup and kibble topper)",
+     "packs": 15,
+     "pack": "Ol' Roy Country Stew or Savory Loaf, 22 oz can",
+     "quantity": 15,
+     "unit": "cans",
+     "cost": 28.2,
+     "store": "Walmart Wytheville #3270",
+     "url": "https://www.walmart.com/ip/Ol-Roy-Savory-Loaf-with-Chicken-Meaty-Pate-Wet-Dog-Food-22-oz-Can/438465772",
+     "status": "verified",
+     "dog": true
+    }
+   ],
+   "dog_cost": 28.2,
+   "est_cost_with_dog": 78.04
+  },
+  {
+   "week": 14,
+   "date": "2027-04-02",
+   "theme": "Sweeteners & salt + Grains & starches",
+   "stores": [
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "tuna",
+     "item": "Chunk light tuna in water, 5 oz",
+     "packs": 3,
+     "pack": "Great Value Chunk Light Tuna in Water, 5 oz",
+     "quantity": 3,
+     "unit": "cans",
+     "cost": 2.88,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Chunk-Light-Tuna-in-Water-5-oz/11965048",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "salt",
+     "item": "Iodized salt",
+     "packs": 1,
+     "pack": "Great Value Iodized Salt, 26 oz",
+     "quantity": 1.625,
+     "unit": "lb",
+     "cost": 0.94,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Iodized-Salt-26-oz/10448316",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "sugar",
+     "item": "White sugar",
+     "packs": 2,
+     "pack": "Great Value Pure Granulated Sugar, 25 lb",
+     "quantity": 50,
+     "unit": "lb",
+     "cost": 36.48,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Pure-Granulated-Sugar-25-lb/10403009",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "oats_conv",
+     "item": "Rolled oats, old fashioned (conventional)",
+     "packs": 2,
+     "pack": "Great Value Old Fashioned Oats, 42 oz",
+     "quantity": 5.25,
+     "unit": "lb",
+     "cost": 8.36,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-100-Whole-Grain-Old-Fashioned-Oats-42-oz/10314925",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "lentils",
+     "item": "Lentils, split peas, black beans (mixed, dry)",
+     "packs": 1,
+     "pack": "Assorted dry lentils/split peas/black beans, 1-2 lb bags (budget $1.40/lb)",
+     "quantity": 1,
+     "unit": "lb",
+     "cost": 1.4,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/search?q=dry+lentils+split+peas",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 50.06,
+   "cumulative": 699.67,
+   "budget_cumulative": 700,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 50.06
+  },
+  {
+   "week": 15,
+   "date": "2027-04-09",
+   "theme": "Grains & starches + Canned meat & fish",
+   "stores": [
+    "Food City",
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "oats_conv",
+     "item": "Rolled oats, old fashioned (conventional)",
+     "packs": 4,
+     "pack": "Great Value Old Fashioned Oats, 42 oz",
+     "quantity": 10.5,
+     "unit": "lb",
+     "cost": 16.72,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-100-Whole-Grain-Old-Fashioned-Oats-42-oz/10314925",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "vienna",
+     "item": "Vienna sausage / potted meat",
+     "packs": 1,
+     "pack": "Armour Vienna sausage / potted meat (budget $0.88)",
+     "quantity": 1,
+     "unit": "cans",
+     "cost": 0.88,
+     "store": "Food City",
+     "url": "https://www.foodcity.com/circulars/weekly/",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 17.6,
+   "cumulative": 717.27,
+   "budget_cumulative": 750,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 17.6
+  },
+  {
+   "week": 16,
+   "date": "2027-04-16",
+   "theme": "Grains & starches",
+   "stores": [
+    "Church online"
+   ],
+   "items": [
+    {
+     "key": "wheat",
+     "item": "Hard red wheat berries (needs a grain mill)",
+     "packs": 2,
+     "pack": "Hard Red Wheat, case of 6 #10 cans (about 33 lb)",
+     "quantity": 66,
+     "unit": "lb",
+     "cost": 79.4,
+     "store": "Church online",
+     "url": "https://store.churchofjesuschrist.org/hard-red-wheat---case-of-6-cans/5638679053.p",
+     "status": "L",
+     "ebt_eligible": false,
+     "rotate": false
+    },
+    {
+     "key": "church_shipping",
+     "item": "Church store shipping (flat, per order; reported by a 2026 source)",
+     "packs": 1,
+     "quantity": null,
+     "unit": null,
+     "cost": 3.0,
+     "store": "Church online",
+     "url": null,
+     "status": "L"
+    }
+   ],
+   "est_cost": 82.4,
+   "cumulative": 799.67,
+   "budget_cumulative": 800,
+   "note": "Church online order (no EBT; pay by card). Total exceeds $50 because the previous week(s) were kept light to bank budget.",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 82.4
+  },
+  {
+   "week": 17,
+   "date": "2027-04-23",
+   "theme": "Sweeteners & salt + Grains & starches",
+   "stores": [
+    "Food City",
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "sugar",
+     "item": "White sugar",
+     "packs": 2,
+     "pack": "Great Value Pure Granulated Sugar, 25 lb",
+     "quantity": 50,
+     "unit": "lb",
+     "cost": 36.48,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Pure-Granulated-Sugar-25-lb/10403009",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "oats_conv",
+     "item": "Rolled oats, old fashioned (conventional)",
+     "packs": 3,
+     "pack": "Great Value Old Fashioned Oats, 42 oz",
+     "quantity": 7.875,
+     "unit": "lb",
+     "cost": 12.54,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-100-Whole-Grain-Old-Fashioned-Oats-42-oz/10314925",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "vienna",
+     "item": "Vienna sausage / potted meat",
+     "packs": 1,
+     "pack": "Armour Vienna sausage / potted meat (budget $0.88)",
+     "quantity": 1,
+     "unit": "cans",
+     "cost": 0.88,
+     "store": "Food City",
+     "url": "https://www.foodcity.com/circulars/weekly/",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 49.9,
+   "cumulative": 849.57,
+   "budget_cumulative": 850,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 49.9
+  },
+  {
+   "week": 18,
+   "date": "2027-04-30",
+   "theme": "Sweeteners & salt + Grains & starches",
+   "stores": [
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "sugar",
+     "item": "White sugar",
+     "packs": 2,
+     "pack": "Great Value Pure Granulated Sugar, 25 lb",
+     "quantity": 50,
+     "unit": "lb",
+     "cost": 36.48,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Pure-Granulated-Sugar-25-lb/10403009",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "oats_conv",
+     "item": "Rolled oats, old fashioned (conventional)",
+     "packs": 3,
+     "pack": "Great Value Old Fashioned Oats, 42 oz",
+     "quantity": 7.875,
+     "unit": "lb",
+     "cost": 12.54,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-100-Whole-Grain-Old-Fashioned-Oats-42-oz/10314925",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "lentils",
+     "item": "Lentils, split peas, black beans (mixed, dry)",
+     "packs": 1,
+     "pack": "Assorted dry lentils/split peas/black beans, 1-2 lb bags (budget $1.40/lb)",
+     "quantity": 1,
+     "unit": "lb",
+     "cost": 1.4,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/search?q=dry+lentils+split+peas",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 50.42,
+   "cumulative": 899.99,
+   "budget_cumulative": 900,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 50.42
+  },
+  {
+   "week": 19,
+   "date": "2027-05-07",
+   "theme": "Grains & starches + Legumes",
+   "stores": [
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "oats_conv",
+     "item": "Rolled oats, old fashioned (conventional)",
+     "packs": 3,
+     "pack": "Great Value Old Fashioned Oats, 42 oz",
+     "quantity": 7.875,
+     "unit": "lb",
+     "cost": 12.54,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-100-Whole-Grain-Old-Fashioned-Oats-42-oz/10314925",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "lentils",
+     "item": "Lentils, split peas, black beans (mixed, dry)",
+     "packs": 1,
+     "pack": "Assorted dry lentils/split peas/black beans, 1-2 lb bags (budget $1.40/lb)",
+     "quantity": 1,
+     "unit": "lb",
+     "cost": 1.4,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/search?q=dry+lentils+split+peas",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 13.94,
+   "cumulative": 913.93,
+   "budget_cumulative": 950,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 13.94
+  },
+  {
+   "week": 20,
+   "date": "2027-05-14",
+   "theme": "Dairy & fats",
+   "stores": [
+    "Church online"
+   ],
+   "items": [
+    {
+     "key": "milk",
+     "item": "Nonfat dry milk powder",
+     "packs": 1,
+     "pack": "Nonfat Dry Milk, case of 12 pouches x 27 oz (20.25 lb)",
+     "quantity": 20.25,
+     "unit": "lb",
+     "cost": 83.04,
+     "store": "Church online",
+     "url": "https://store.churchofjesuschrist.org/nonfat-dry-milk---case-of-12-pouches/5638680711.p",
+     "status": "L",
+     "ebt_eligible": false,
+     "rotate": false
+    },
+    {
+     "key": "church_shipping",
+     "item": "Church store shipping (flat, per order; reported by a 2026 source)",
+     "packs": 1,
+     "quantity": null,
+     "unit": null,
+     "cost": 3.0,
+     "store": "Church online",
+     "url": null,
+     "status": "L"
+    }
+   ],
+   "est_cost": 86.04,
+   "cumulative": 999.97,
+   "budget_cumulative": 1000,
+   "note": "Church online order (no EBT; pay by card). Total exceeds $50 because the previous week(s) were kept light to bank budget.",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 86.04
+  },
+  {
+   "week": 21,
+   "date": "2027-05-21",
+   "theme": "Grains & starches + Legumes",
+   "stores": [
+    "Food City",
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "oats_conv",
+     "item": "Rolled oats, old fashioned (conventional)",
+     "packs": 4,
+     "pack": "Great Value Old Fashioned Oats, 42 oz",
+     "quantity": 10.5,
+     "unit": "lb",
+     "cost": 16.72,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-100-Whole-Grain-Old-Fashioned-Oats-42-oz/10314925",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "bakingpowder",
+     "item": "Baking powder (double acting)",
+     "packs": 2,
+     "pack": "Baking powder, 10 oz can ($3.50)",
+     "quantity": 1.25,
+     "unit": "lb",
+     "cost": 7.0,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/search?q=baking+powder",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": true
+    },
+    {
+     "key": "lentils",
+     "item": "Lentils, split peas, black beans (mixed, dry)",
+     "packs": 8,
+     "pack": "Assorted dry lentils/split peas/black beans, 1-2 lb bags (budget $1.40/lb)",
+     "quantity": 8,
+     "unit": "lb",
+     "cost": 11.2,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/search?q=dry+lentils+split+peas",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "chicken",
+     "item": "Canned chicken breast, 12.5 oz",
+     "packs": 1,
+     "pack": "Great Value Chunk Chicken Breast, 12.5 oz, 4-pack ($9.97 at a local store; the 'Premium' 4-pack is $13.88)",
+     "quantity": 4,
+     "unit": "cans",
+     "cost": 9.97,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Chunk-Chicken-Breast-12-5-Ounce-Can-4-Pack/49914752",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "pasta",
+     "item": "Dry pasta, organic spaghetti/penne",
+     "packs": 2,
+     "pack": "Great Value Organic Spaghetti, 17.6 oz",
+     "quantity": 2.2,
+     "unit": "lb",
+     "cost": 3.96,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Organic-Spaghetti-17-6-oz/129327167",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "vienna",
+     "item": "Vienna sausage / potted meat",
+     "packs": 1,
+     "pack": "Armour Vienna sausage / potted meat (budget $0.88)",
+     "quantity": 1,
+     "unit": "cans",
+     "cost": 0.88,
+     "store": "Food City",
+     "url": "https://www.foodcity.com/circulars/weekly/",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 49.73,
+   "cumulative": 1049.7,
+   "budget_cumulative": 1050,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 49.73
+  },
+  {
+   "week": 22,
+   "date": "2027-05-28",
+   "theme": "Canned meat & fish + Grains & starches",
+   "stores": [
+    "Food City",
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "bakingpowder",
+     "item": "Baking powder (double acting)",
+     "packs": 2,
+     "pack": "Baking powder, 10 oz can ($3.50)",
+     "quantity": 1.25,
+     "unit": "lb",
+     "cost": 7.0,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/search?q=baking+powder",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": true
+    },
+    {
+     "key": "lentils",
+     "item": "Lentils, split peas, black beans (mixed, dry)",
+     "packs": 8,
+     "pack": "Assorted dry lentils/split peas/black beans, 1-2 lb bags (budget $1.40/lb)",
+     "quantity": 8,
+     "unit": "lb",
+     "cost": 11.2,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/search?q=dry+lentils+split+peas",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "chicken",
+     "item": "Canned chicken breast, 12.5 oz",
+     "packs": 1,
+     "pack": "Great Value Chunk Chicken Breast, 12.5 oz, 4-pack ($9.97 at a local store; the 'Premium' 4-pack is $13.88)",
+     "quantity": 4,
+     "unit": "cans",
+     "cost": 9.97,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Chunk-Chicken-Breast-12-5-Ounce-Can-4-Pack/49914752",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "pasta",
+     "item": "Dry pasta, organic spaghetti/penne",
+     "packs": 6,
+     "pack": "Great Value Organic Spaghetti, 17.6 oz",
+     "quantity": 6.6,
+     "unit": "lb",
+     "cost": 11.88,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Organic-Spaghetti-17-6-oz/129327167",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "spam",
+     "item": "Spam / luncheon meat, 12 oz",
+     "packs": 2,
+     "pack": "Spam Classic 12 oz (budget $3.49)",
+     "quantity": 2,
+     "unit": "cans",
+     "cost": 6.98,
+     "store": "Food City",
+     "url": "https://www.foodcity.com/circulars/weekly/",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "vienna",
+     "item": "Vienna sausage / potted meat",
+     "packs": 1,
+     "pack": "Armour Vienna sausage / potted meat (budget $0.88)",
+     "quantity": 1,
+     "unit": "cans",
+     "cost": 0.88,
+     "store": "Food City",
+     "url": "https://www.foodcity.com/circulars/weekly/",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "rte_pasta",
+     "item": "Chef Boyardee ravioli/pasta, 15 oz",
+     "packs": 1,
+     "pack": "Chef Boyardee Beef Ravioli, 15 oz",
+     "quantity": 1,
+     "unit": "cans",
+     "cost": 1.48,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Chef-Boyardee-Beef-Ravioli-Canned-Pasta-15-oz/10308535",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "veg_conv",
+     "item": "Canned green beans, corn, carrots, potatoes (conventional)",
+     "packs": 1,
+     "pack": "Great Value Cut Green Beans or Corn, 14.5 oz (rollback price)",
+     "quantity": 1,
+     "unit": "cans",
+     "cost": 0.5,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Cut-Green-Beans-Canned-Green-Beans-14-5-oz-Can/10448318",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 49.89,
+   "cumulative": 1099.59,
+   "budget_cumulative": 1100,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 49.89
+  },
+  {
+   "week": 23,
+   "date": "2027-06-04",
+   "theme": "Legumes + Grains & starches",
+   "stores": [
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "lentils",
+     "item": "Lentils, split peas, black beans (mixed, dry)",
+     "packs": 8,
+     "pack": "Assorted dry lentils/split peas/black beans, 1-2 lb bags (budget $1.40/lb)",
+     "quantity": 8,
+     "unit": "lb",
+     "cost": 11.2,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/search?q=dry+lentils+split+peas",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "pasta",
+     "item": "Dry pasta, organic spaghetti/penne",
+     "packs": 3,
+     "pack": "Great Value Organic Spaghetti, 17.6 oz",
+     "quantity": 3.3,
+     "unit": "lb",
+     "cost": 5.94,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Organic-Spaghetti-17-6-oz/129327167",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "veg_conv",
+     "item": "Canned green beans, corn, carrots, potatoes (conventional)",
+     "packs": 1,
+     "pack": "Great Value Cut Green Beans or Corn, 14.5 oz (rollback price)",
+     "quantity": 1,
+     "unit": "cans",
+     "cost": 0.5,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Cut-Green-Beans-Canned-Green-Beans-14-5-oz-Can/10448318",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 17.64,
+   "cumulative": 1117.23,
+   "budget_cumulative": 1150,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 17.64
+  },
+  {
+   "week": 24,
+   "date": "2027-06-11",
+   "theme": "Grains & starches",
+   "stores": [
+    "Church online"
+   ],
+   "items": [
+    {
+     "key": "wheat",
+     "item": "Hard red wheat berries (needs a grain mill)",
+     "packs": 2,
+     "pack": "Hard Red Wheat, case of 6 #10 cans (about 33 lb)",
+     "quantity": 66,
+     "unit": "lb",
+     "cost": 79.4,
+     "store": "Church online",
+     "url": "https://store.churchofjesuschrist.org/hard-red-wheat---case-of-6-cans/5638679053.p",
+     "status": "L",
+     "ebt_eligible": false,
+     "rotate": false
+    },
+    {
+     "key": "church_shipping",
+     "item": "Church store shipping (flat, per order; reported by a 2026 source)",
+     "packs": 1,
+     "quantity": null,
+     "unit": null,
+     "cost": 3.0,
+     "store": "Church online",
+     "url": null,
+     "status": "L"
+    }
+   ],
+   "est_cost": 82.4,
+   "cumulative": 1199.63,
+   "budget_cumulative": 1200,
+   "note": "Church online order (no EBT; pay by card). Total exceeds $50 because the previous week(s) were kept light to bank budget.",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 82.4
+  },
+  {
+   "week": 25,
+   "date": "2027-06-18",
+   "theme": "Canned meat & fish + Grains & starches",
+   "stores": [
+    "Food City",
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "lentils",
+     "item": "Lentils, split peas, black beans (mixed, dry)",
+     "packs": 7,
+     "pack": "Assorted dry lentils/split peas/black beans, 1-2 lb bags (budget $1.40/lb)",
+     "quantity": 7,
+     "unit": "lb",
+     "cost": 9.8,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/search?q=dry+lentils+split+peas",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "chicken",
+     "item": "Canned chicken breast, 12.5 oz",
+     "packs": 2,
+     "pack": "Great Value Chunk Chicken Breast, 12.5 oz, 4-pack ($9.97 at a local store; the 'Premium' 4-pack is $13.88)",
+     "quantity": 8,
+     "unit": "cans",
+     "cost": 19.94,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Chunk-Chicken-Breast-12-5-Ounce-Can-4-Pack/49914752",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "pasta",
+     "item": "Dry pasta, organic spaghetti/penne",
+     "packs": 8,
+     "pack": "Great Value Organic Spaghetti, 17.6 oz",
+     "quantity": 8.8,
+     "unit": "lb",
+     "cost": 15.84,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Organic-Spaghetti-17-6-oz/129327167",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "spam",
+     "item": "Spam / luncheon meat, 12 oz",
+     "packs": 1,
+     "pack": "Spam Classic 12 oz (budget $3.49)",
+     "quantity": 1,
+     "unit": "cans",
+     "cost": 3.49,
+     "store": "Food City",
+     "url": "https://www.foodcity.com/circulars/weekly/",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "vienna",
+     "item": "Vienna sausage / potted meat",
+     "packs": 1,
+     "pack": "Armour Vienna sausage / potted meat (budget $0.88)",
+     "quantity": 1,
+     "unit": "cans",
+     "cost": 0.88,
+     "store": "Food City",
+     "url": "https://www.foodcity.com/circulars/weekly/",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 49.95,
+   "cumulative": 1249.58,
+   "budget_cumulative": 1250,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 49.95
+  },
+  {
+   "week": 26,
+   "date": "2027-06-25",
+   "theme": "Baking & pantry basics + Canned meat & fish",
+   "stores": [
+    "Dutch Pantry / local",
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "chicken",
+     "item": "Canned chicken breast, 12.5 oz",
+     "packs": 2,
+     "pack": "Great Value Chunk Chicken Breast, 12.5 oz, 4-pack ($9.97 at a local store; the 'Premium' 4-pack is $13.88)",
+     "quantity": 8,
+     "unit": "cans",
+     "cost": 19.94,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Chunk-Chicken-Breast-12-5-Ounce-Can-4-Pack/49914752",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "spices",
+     "item": "Spices & seasonings (pepper, garlic, chili powder, cumin, cinnamon, Italian blend)",
+     "packs": 1,
+     "pack": "Basic spice set (budget)",
+     "quantity": 1,
+     "unit": "set",
+     "cost": 28.0,
+     "store": "Dutch Pantry / local",
+     "url": "https://www.dollargeneral.com/store-directory",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": true
+    },
+    {
+     "key": "pasta",
+     "item": "Dry pasta, organic spaghetti/penne",
+     "packs": 1,
+     "pack": "Great Value Organic Spaghetti, 17.6 oz",
+     "quantity": 1.1,
+     "unit": "lb",
+     "cost": 1.98,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Organic-Spaghetti-17-6-oz/129327167",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 49.92,
+   "cumulative": 1299.5,
+   "budget_cumulative": 1300,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 49.92
+  },
+  {
+   "week": 27,
+   "date": "2027-07-02",
+   "theme": "Grains & starches + Canned vegetables",
+   "stores": [
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "pasta",
+     "item": "Dry pasta, organic spaghetti/penne",
+     "packs": 7,
+     "pack": "Great Value Organic Spaghetti, 17.6 oz",
+     "quantity": 7.7,
+     "unit": "lb",
+     "cost": 13.86,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Organic-Spaghetti-17-6-oz/129327167",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "veg_conv",
+     "item": "Canned green beans, corn, carrots, potatoes (conventional)",
+     "packs": 1,
+     "pack": "Great Value Cut Green Beans or Corn, 14.5 oz (rollback price)",
+     "quantity": 1,
+     "unit": "cans",
+     "cost": 0.5,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Cut-Green-Beans-Canned-Green-Beans-14-5-oz-Can/10448318",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 14.36,
+   "cumulative": 1313.86,
+   "budget_cumulative": 1350,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 14.36
+  },
+  {
+   "week": 28,
+   "date": "2027-07-09",
+   "theme": "Dairy & fats",
+   "stores": [
+    "Church online"
+   ],
+   "items": [
+    {
+     "key": "milk",
+     "item": "Nonfat dry milk powder",
+     "packs": 1,
+     "pack": "Nonfat Dry Milk, case of 12 pouches x 27 oz (20.25 lb)",
+     "quantity": 20.25,
+     "unit": "lb",
+     "cost": 83.04,
+     "store": "Church online",
+     "url": "https://store.churchofjesuschrist.org/nonfat-dry-milk---case-of-12-pouches/5638680711.p",
+     "status": "L",
+     "ebt_eligible": false,
+     "rotate": false
+    },
+    {
+     "key": "church_shipping",
+     "item": "Church store shipping (flat, per order; reported by a 2026 source)",
+     "packs": 1,
+     "quantity": null,
+     "unit": null,
+     "cost": 3.0,
+     "store": "Church online",
+     "url": null,
+     "status": "L"
+    }
+   ],
+   "est_cost": 86.04,
+   "cumulative": 1399.9,
+   "budget_cumulative": 1400,
+   "note": "Church online order (no EBT; pay by card). Total exceeds $50 because the previous week(s) were kept light to bank budget.",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 86.04
+  },
+  {
+   "week": 29,
+   "date": "2027-07-16",
+   "theme": "Grains & starches + Canned meat & fish",
+   "stores": [
+    "Food City",
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "pasta",
+     "item": "Dry pasta, organic spaghetti/penne",
+     "packs": 14,
+     "pack": "Great Value Organic Spaghetti, 17.6 oz",
+     "quantity": 15.4,
+     "unit": "lb",
+     "cost": 27.72,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Organic-Spaghetti-17-6-oz/129327167",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "spam",
+     "item": "Spam / luncheon meat, 12 oz",
+     "packs": 5,
+     "pack": "Spam Classic 12 oz (budget $3.49)",
+     "quantity": 5,
+     "unit": "cans",
+     "cost": 17.45,
+     "store": "Food City",
+     "url": "https://www.foodcity.com/circulars/weekly/",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "vienna",
+     "item": "Vienna sausage / potted meat",
+     "packs": 4,
+     "pack": "Armour Vienna sausage / potted meat (budget $0.88)",
+     "quantity": 4,
+     "unit": "cans",
+     "cost": 3.52,
+     "store": "Food City",
+     "url": "https://www.foodcity.com/circulars/weekly/",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "soup",
+     "item": "Canned soup (condensed + ready-to-eat)",
+     "packs": 1,
+     "pack": "Campbell's condensed or store-brand soup (budget $1.00)",
+     "quantity": 1,
+     "unit": "cans",
+     "cost": 1.0,
+     "store": "Food City",
+     "url": "https://www.foodcity.com/circulars/weekly/",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 49.69,
+   "cumulative": 1449.59,
+   "budget_cumulative": 1450,
+   "note": "",
+   "dog_items": [
+    {
+     "key": "dog_kibble",
+     "item": "Dry dog kibble, adult complete (Pedigree Complete Nutrition 44 lb or similar)",
+     "packs": 3,
+     "pack": "Pedigree Complete Nutrition Adult, 44 lb bag",
+     "quantity": 132,
+     "unit": "lb",
+     "cost": 80.91,
+     "store": "Walmart Wytheville #3270 (pickup/delivery)",
+     "url": "https://www.walmart.com/ip/Pedigree-Complete-Nutrition-Roasted-Chicken-Rice-Vegetable-Dry-Dog-Food-For-Adult-Dog-44-Lb-Bag/422606986",
+     "status": "verified",
+     "dog": true
+    }
+   ],
+   "dog_cost": 80.91,
+   "est_cost_with_dog": 130.6
+  },
+  {
+   "week": 30,
+   "date": "2027-07-23",
+   "theme": "Grains & starches + Canned meat & fish",
+   "stores": [
+    "Food City",
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "pasta",
+     "item": "Dry pasta, organic spaghetti/penne",
+     "packs": 14,
+     "pack": "Great Value Organic Spaghetti, 17.6 oz",
+     "quantity": 15.4,
+     "unit": "lb",
+     "cost": 27.72,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Organic-Spaghetti-17-6-oz/129327167",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "spam",
+     "item": "Spam / luncheon meat, 12 oz",
+     "packs": 4,
+     "pack": "Spam Classic 12 oz (budget $3.49)",
+     "quantity": 4,
+     "unit": "cans",
+     "cost": 13.96,
+     "store": "Food City",
+     "url": "https://www.foodcity.com/circulars/weekly/",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "vienna",
+     "item": "Vienna sausage / potted meat",
+     "packs": 3,
+     "pack": "Armour Vienna sausage / potted meat (budget $0.88)",
+     "quantity": 3,
+     "unit": "cans",
+     "cost": 2.64,
+     "store": "Food City",
+     "url": "https://www.foodcity.com/circulars/weekly/",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "cornmeal",
+     "item": "Cornmeal / grits",
+     "packs": 1,
+     "pack": "Cornmeal, 5 lb bag ($3.50)",
+     "quantity": 5,
+     "unit": "lb",
+     "cost": 3.5,
+     "store": "Food City",
+     "url": "https://www.walmart.com/search?q=cornmeal+5+lb",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": true
+    },
+    {
+     "key": "rte_pasta",
+     "item": "Chef Boyardee ravioli/pasta, 15 oz",
+     "packs": 1,
+     "pack": "Chef Boyardee Beef Ravioli, 15 oz",
+     "quantity": 1,
+     "unit": "cans",
+     "cost": 1.48,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Chef-Boyardee-Beef-Ravioli-Canned-Pasta-15-oz/10308535",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "soup",
+     "item": "Canned soup (condensed + ready-to-eat)",
+     "packs": 1,
+     "pack": "Campbell's condensed or store-brand soup (budget $1.00)",
+     "quantity": 1,
+     "unit": "cans",
+     "cost": 1.0,
+     "store": "Food City",
+     "url": "https://www.foodcity.com/circulars/weekly/",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 50.3,
+   "cumulative": 1499.89,
+   "budget_cumulative": 1500,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 50.3
+  },
+  {
+   "week": 31,
+   "date": "2027-07-30",
+   "theme": "Grains & starches + Baking & pantry basics",
+   "stores": [
+    "Food City",
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "quinoa",
+     "item": "Quinoa, organic",
+     "packs": 2,
+     "pack": "Organic quinoa, 32 oz bag",
+     "quantity": 4,
+     "unit": "lb",
+     "cost": 12.44,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/search?q=organic+quinoa+32+oz",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "cornmeal",
+     "item": "Cornmeal / grits",
+     "packs": 1,
+     "pack": "Cornmeal, 5 lb bag ($3.50)",
+     "quantity": 5,
+     "unit": "lb",
+     "cost": 3.5,
+     "store": "Food City",
+     "url": "https://www.walmart.com/search?q=cornmeal+5+lb",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": true
+    },
+    {
+     "key": "rte_pasta",
+     "item": "Chef Boyardee ravioli/pasta, 15 oz",
+     "packs": 1,
+     "pack": "Chef Boyardee Beef Ravioli, 15 oz",
+     "quantity": 1,
+     "unit": "cans",
+     "cost": 1.48,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Chef-Boyardee-Beef-Ravioli-Canned-Pasta-15-oz/10308535",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 17.42,
+   "cumulative": 1517.31,
+   "budget_cumulative": 1550,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 17.42
+  },
+  {
+   "week": 32,
+   "date": "2027-08-06",
+   "theme": "Grains & starches",
+   "stores": [
+    "Church online"
+   ],
+   "items": [
+    {
+     "key": "wheat",
+     "item": "Hard red wheat berries (needs a grain mill)",
+     "packs": 2,
+     "pack": "Hard Red Wheat, case of 6 #10 cans (about 33 lb)",
+     "quantity": 66,
+     "unit": "lb",
+     "cost": 79.4,
+     "store": "Church online",
+     "url": "https://store.churchofjesuschrist.org/hard-red-wheat---case-of-6-cans/5638679053.p",
+     "status": "L",
+     "ebt_eligible": false,
+     "rotate": false
+    },
+    {
+     "key": "church_shipping",
+     "item": "Church store shipping (flat, per order; reported by a 2026 source)",
+     "packs": 1,
+     "quantity": null,
+     "unit": null,
+     "cost": 3.0,
+     "store": "Church online",
+     "url": null,
+     "status": "L"
+    }
+   ],
+   "est_cost": 82.4,
+   "cumulative": 1599.71,
+   "budget_cumulative": 1600,
+   "note": "Church online order (no EBT; pay by card). Total exceeds $50 because the previous week(s) were kept light to bank budget.",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 82.4
+  },
+  {
+   "week": 33,
+   "date": "2027-08-13",
+   "theme": "Grains & starches + Canned vegetables",
+   "stores": [
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "quinoa",
+     "item": "Quinoa, organic",
+     "packs": 8,
+     "pack": "Organic quinoa, 32 oz bag",
+     "quantity": 16,
+     "unit": "lb",
+     "cost": 49.76,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/search?q=organic+quinoa+32+oz",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "veg_conv",
+     "item": "Canned green beans, corn, carrots, potatoes (conventional)",
+     "packs": 1,
+     "pack": "Great Value Cut Green Beans or Corn, 14.5 oz (rollback price)",
+     "quantity": 1,
+     "unit": "cans",
+     "cost": 0.5,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Cut-Green-Beans-Canned-Green-Beans-14-5-oz-Can/10448318",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 50.26,
+   "cumulative": 1649.97,
+   "budget_cumulative": 1650,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 50.26
+  },
+  {
+   "week": 34,
+   "date": "2027-08-20",
+   "theme": "Baking & pantry basics + Grains & starches",
+   "stores": [
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "quinoa",
+     "item": "Quinoa, organic",
+     "packs": 2,
+     "pack": "Organic quinoa, 32 oz bag",
+     "quantity": 4,
+     "unit": "lb",
+     "cost": 12.44,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/search?q=organic+quinoa+32+oz",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "condiments",
+     "item": "Soy sauce, hot sauce, mustard, vinegar-based sauces, bouillon",
+     "packs": 1,
+     "pack": "Condiment & bouillon set (budget)",
+     "quantity": 1,
+     "unit": "set",
+     "cost": 18.0,
+     "store": "Walmart",
+     "url": "https://www.dollargeneral.com/store-directory",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": true
+    },
+    {
+     "key": "rte_pasta",
+     "item": "Chef Boyardee ravioli/pasta, 15 oz",
+     "packs": 3,
+     "pack": "Chef Boyardee Beef Ravioli, 15 oz",
+     "quantity": 3,
+     "unit": "cans",
+     "cost": 4.44,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Chef-Boyardee-Beef-Ravioli-Canned-Pasta-15-oz/10308535",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 34.88,
+   "cumulative": 1684.85,
+   "budget_cumulative": 1700,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 34.88
+  },
+  {
+   "week": 35,
+   "date": "2027-08-27",
+   "theme": "Bank week",
+   "stores": [],
+   "items": [],
+   "est_cost": 0.0,
+   "cumulative": 1684.85,
+   "budget_cumulative": 1750,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 0.0
+  },
+  {
+   "week": 36,
+   "date": "2027-09-03",
+   "theme": "Vegetables & fruit + Grains & starches",
+   "stores": [
+    "Church online"
+   ],
+   "items": [
+    {
+     "key": "potato",
+     "item": "Instant potato flakes",
+     "packs": 1,
+     "pack": "Potato Flakes, case of 6 #10 cans (about 10.8 lb)",
+     "quantity": 10.8,
+     "unit": "lb",
+     "cost": 52.02,
+     "store": "Church online",
+     "url": "https://store.churchofjesuschrist.org/potato-flakes---case-of-6-cans/5638677701.p",
+     "status": "L",
+     "ebt_eligible": false,
+     "rotate": false
+    },
+    {
+     "key": "dehyd_onion",
+     "item": "Dehydrated onions (#10 cans)",
+     "packs": 1,
+     "pack": "Onions, case of 6 #10 cans",
+     "quantity": 6,
+     "unit": "#10 cans",
+     "cost": 60.0,
+     "store": "Church online",
+     "url": "https://store.churchofjesuschrist.org/new-category/food-storage/5637160355.c",
+     "status": "L",
+     "ebt_eligible": false,
+     "rotate": false
+    },
+    {
+     "key": "church_shipping",
+     "item": "Church store shipping (flat, per order; reported by a 2026 source)",
+     "packs": 1,
+     "quantity": null,
+     "unit": null,
+     "cost": 3.0,
+     "store": "Church online",
+     "url": null,
+     "status": "L"
+    }
+   ],
+   "est_cost": 115.02,
+   "cumulative": 1799.87,
+   "budget_cumulative": 1800,
+   "note": "Church online order (no EBT; pay by card). Total exceeds $50 because the previous week(s) were kept light to bank budget.",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 115.02
+  },
+  {
+   "week": 37,
+   "date": "2027-09-10",
+   "theme": "Ready-to-eat meals + Grains & starches",
+   "stores": [
+    "Food City",
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "rte_pasta",
+     "item": "Chef Boyardee ravioli/pasta, 15 oz",
+     "packs": 17,
+     "pack": "Chef Boyardee Beef Ravioli, 15 oz",
+     "quantity": 17,
+     "unit": "cans",
+     "cost": 25.16,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Chef-Boyardee-Beef-Ravioli-Canned-Pasta-15-oz/10308535",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "oats_org",
+     "item": "Rolled oats, organic",
+     "packs": 6,
+     "pack": "Great Value Organic Old Fashioned Oats, 18 oz",
+     "quantity": 6.75,
+     "unit": "lb",
+     "cost": 22.92,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Organic-Old-Fashioned-Oats-18-oz/563852157",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "rte_chili",
+     "item": "Chili with beans / stew, 15 oz",
+     "packs": 1,
+     "pack": "Chili with beans or stew (budget $1.50)",
+     "quantity": 1,
+     "unit": "cans",
+     "cost": 1.5,
+     "store": "Food City",
+     "url": "https://www.foodcity.com/circulars/weekly/",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "veg_conv",
+     "item": "Canned green beans, corn, carrots, potatoes (conventional)",
+     "packs": 1,
+     "pack": "Great Value Cut Green Beans or Corn, 14.5 oz (rollback price)",
+     "quantity": 1,
+     "unit": "cans",
+     "cost": 0.5,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Cut-Green-Beans-Canned-Green-Beans-14-5-oz-Can/10448318",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 50.08,
+   "cumulative": 1849.95,
+   "budget_cumulative": 1850,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 50.08
+  },
+  {
+   "week": 38,
+   "date": "2027-09-17",
+   "theme": "Grains & starches + Ready-to-eat meals",
+   "stores": [
+    "Food City",
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "oats_org",
+     "item": "Rolled oats, organic",
+     "packs": 12,
+     "pack": "Great Value Organic Old Fashioned Oats, 18 oz",
+     "quantity": 13.5,
+     "unit": "lb",
+     "cost": 45.84,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Organic-Old-Fashioned-Oats-18-oz/563852157",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "rte_chili",
+     "item": "Chili with beans / stew, 15 oz",
+     "packs": 2,
+     "pack": "Chili with beans or stew (budget $1.50)",
+     "quantity": 2,
+     "unit": "cans",
+     "cost": 3.0,
+     "store": "Food City",
+     "url": "https://www.foodcity.com/circulars/weekly/",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "soup",
+     "item": "Canned soup (condensed + ready-to-eat)",
+     "packs": 1,
+     "pack": "Campbell's condensed or store-brand soup (budget $1.00)",
+     "quantity": 1,
+     "unit": "cans",
+     "cost": 1.0,
+     "store": "Food City",
+     "url": "https://www.foodcity.com/circulars/weekly/",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 49.84,
+   "cumulative": 1899.79,
+   "budget_cumulative": 1900,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 49.84
+  },
+  {
+   "week": 39,
+   "date": "2027-09-24",
+   "theme": "Ready-to-eat meals + Soups",
+   "stores": [
+    "Food City",
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "rte_chili",
+     "item": "Chili with beans / stew, 15 oz",
+     "packs": 21,
+     "pack": "Chili with beans or stew (budget $1.50)",
+     "quantity": 21,
+     "unit": "cans",
+     "cost": 31.5,
+     "store": "Food City",
+     "url": "https://www.foodcity.com/circulars/weekly/",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "soup",
+     "item": "Canned soup (condensed + ready-to-eat)",
+     "packs": 2,
+     "pack": "Campbell's condensed or store-brand soup (budget $1.00)",
+     "quantity": 2,
+     "unit": "cans",
+     "cost": 2.0,
+     "store": "Food City",
+     "url": "https://www.foodcity.com/circulars/weekly/",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "veg_conv",
+     "item": "Canned green beans, corn, carrots, potatoes (conventional)",
+     "packs": 1,
+     "pack": "Great Value Cut Green Beans or Corn, 14.5 oz (rollback price)",
+     "quantity": 1,
+     "unit": "cans",
+     "cost": 0.5,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Cut-Green-Beans-Canned-Green-Beans-14-5-oz-Can/10448318",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 34.0,
+   "cumulative": 1933.79,
+   "budget_cumulative": 1950,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 34.0
+  },
+  {
+   "week": 40,
+   "date": "2027-10-01",
+   "theme": "Vegetables & fruit",
+   "stores": [
+    "Church online"
+   ],
+   "items": [
+    {
+     "key": "dehyd_carrot",
+     "item": "Dehydrated carrots (#10 cans)",
+     "packs": 1,
+     "pack": "Carrots, case of 6 #10 cans",
+     "quantity": 6,
+     "unit": "#10 cans",
+     "cost": 63.0,
+     "store": "Church online",
+     "url": "https://store.churchofjesuschrist.org/new-category/food-storage/5637160355.c",
+     "status": "L",
+     "ebt_eligible": false,
+     "rotate": false
+    },
+    {
+     "key": "church_shipping",
+     "item": "Church store shipping (flat, per order; reported by a 2026 source)",
+     "packs": 1,
+     "quantity": null,
+     "unit": null,
+     "cost": 3.0,
+     "store": "Church online",
+     "url": null,
+     "status": "L"
+    }
+   ],
+   "est_cost": 66.0,
+   "cumulative": 1999.79,
+   "budget_cumulative": 2000,
+   "note": "Church online order (no EBT; pay by card). Total exceeds $50 because the previous week(s) were kept light to bank budget.",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 66.0
+  },
+  {
+   "week": 41,
+   "date": "2027-10-08",
+   "theme": "Snacks & comfort + Soups",
+   "stores": [
+    "Food City",
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "popcorn",
+     "item": "Popcorn kernels, organic",
+     "packs": 14,
+     "pack": "Jolly Time Organic Yellow Popcorn, 20 oz",
+     "quantity": 17.5,
+     "unit": "lb",
+     "cost": 47.18,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Jolly-Time-Organic-Yellow-Kernel-Popping-Corn-20-Oz/630406250",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "soup",
+     "item": "Canned soup (condensed + ready-to-eat)",
+     "packs": 3,
+     "pack": "Campbell's condensed or store-brand soup (budget $1.00)",
+     "quantity": 3,
+     "unit": "cans",
+     "cost": 3.0,
+     "store": "Food City",
+     "url": "https://www.foodcity.com/circulars/weekly/",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 50.18,
+   "cumulative": 2049.97,
+   "budget_cumulative": 2050,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 50.18
+  },
+  {
+   "week": 42,
+   "date": "2027-10-15",
+   "theme": "Soups + Snacks & comfort",
+   "stores": [
+    "Food City",
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "popcorn",
+     "item": "Popcorn kernels, organic",
+     "packs": 2,
+     "pack": "Jolly Time Organic Yellow Popcorn, 20 oz",
+     "quantity": 2.5,
+     "unit": "lb",
+     "cost": 6.74,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Jolly-Time-Organic-Yellow-Kernel-Popping-Corn-20-Oz/630406250",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "soup",
+     "item": "Canned soup (condensed + ready-to-eat)",
+     "packs": 43,
+     "pack": "Campbell's condensed or store-brand soup (budget $1.00)",
+     "quantity": 43,
+     "unit": "cans",
+     "cost": 43.0,
+     "store": "Food City",
+     "url": "https://www.foodcity.com/circulars/weekly/",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 49.74,
+   "cumulative": 2099.71,
+   "budget_cumulative": 2100,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 49.74
+  },
+  {
+   "week": 43,
+   "date": "2027-10-22",
+   "theme": "Sweeteners & salt + Soups",
+   "stores": [
+    "Dutch Pantry / local",
+    "Food City"
+   ],
+   "items": [
+    {
+     "key": "soup",
+     "item": "Canned soup (condensed + ready-to-eat)",
+     "packs": 7,
+     "pack": "Campbell's condensed or store-brand soup (budget $1.00)",
+     "quantity": 7,
+     "unit": "cans",
+     "cost": 7.0,
+     "store": "Food City",
+     "url": "https://www.foodcity.com/circulars/weekly/",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "honey",
+     "item": "Honey (raw/local if possible)",
+     "packs": 8,
+     "pack": "Honey, 1-lb equivalent (budget $5.00/lb)",
+     "quantity": 8,
+     "unit": "lb",
+     "cost": 40.0,
+     "store": "Dutch Pantry / local",
+     "url": "https://www.foodcity.com/wytheville",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "tomato",
+     "item": "Canned tomatoes / sauce (rotate; acidic)",
+     "packs": 3,
+     "pack": "Hunt's or store-brand tomato sauce / diced tomatoes (budget $1.00)",
+     "quantity": 3,
+     "unit": "cans",
+     "cost": 3.0,
+     "store": "Food City",
+     "url": "https://www.foodcity.com/circulars/weekly/",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": true
+    }
+   ],
+   "est_cost": 50.0,
+   "cumulative": 2149.71,
+   "budget_cumulative": 2150,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 50.0
+  },
+  {
+   "week": 44,
+   "date": "2027-10-29",
+   "theme": "Sweeteners & salt + Canned vegetables",
+   "stores": [
+    "Dutch Pantry / local",
+    "Food City"
+   ],
+   "items": [
+    {
+     "key": "honey",
+     "item": "Honey (raw/local if possible)",
+     "packs": 6,
+     "pack": "Honey, 1-lb equivalent (budget $5.00/lb)",
+     "quantity": 6,
+     "unit": "lb",
+     "cost": 30.0,
+     "store": "Dutch Pantry / local",
+     "url": "https://www.foodcity.com/wytheville",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "tomato",
+     "item": "Canned tomatoes / sauce (rotate; acidic)",
+     "packs": 20,
+     "pack": "Hunt's or store-brand tomato sauce / diced tomatoes (budget $1.00)",
+     "quantity": 20,
+     "unit": "cans",
+     "cost": 20.0,
+     "store": "Food City",
+     "url": "https://www.foodcity.com/circulars/weekly/",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": true
+    }
+   ],
+   "est_cost": 50.0,
+   "cumulative": 2199.71,
+   "budget_cumulative": 2200,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 50.0
+  },
+  {
+   "week": 45,
+   "date": "2027-11-05",
+   "theme": "Canned vegetables + Baking & pantry basics",
+   "stores": [
+    "Food City",
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "tomato",
+     "item": "Canned tomatoes / sauce (rotate; acidic)",
+     "packs": 1,
+     "pack": "Hunt's or store-brand tomato sauce / diced tomatoes (budget $1.00)",
+     "quantity": 1,
+     "unit": "cans",
+     "cost": 1.0,
+     "store": "Food City",
+     "url": "https://www.foodcity.com/circulars/weekly/",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": true
+    },
+    {
+     "key": "yeast",
+     "item": "Instant yeast (1 lb vacuum pack)",
+     "packs": 2,
+     "pack": "Instant yeast 1 lb ($9.00)",
+     "quantity": 2,
+     "unit": "lb",
+     "cost": 18.0,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/search?q=instant+yeast+1+lb",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": true
+    },
+    {
+     "key": "veg_conv",
+     "item": "Canned green beans, corn, carrots, potatoes (conventional)",
+     "packs": 62,
+     "pack": "Great Value Cut Green Beans or Corn, 14.5 oz (rollback price)",
+     "quantity": 62,
+     "unit": "cans",
+     "cost": 31.0,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Cut-Green-Beans-Canned-Green-Beans-14-5-oz-Can/10448318",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 50.0,
+   "cumulative": 2249.71,
+   "budget_cumulative": 2250,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 50.0
+  },
+  {
+   "week": 46,
+   "date": "2027-11-12",
+   "theme": "Snacks & comfort + Canned vegetables",
+   "stores": [
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "veg_conv",
+     "item": "Canned green beans, corn, carrots, potatoes (conventional)",
+     "packs": 35,
+     "pack": "Great Value Cut Green Beans or Corn, 14.5 oz (rollback price)",
+     "quantity": 35,
+     "unit": "cans",
+     "cost": 17.5,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Cut-Green-Beans-Canned-Green-Beans-14-5-oz-Can/10448318",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "dried_fruit",
+     "item": "Dried fruit (raisins, apples, dates)",
+     "packs": 7,
+     "pack": "Raisins/dried fruit, 20 oz (budget $4.38)",
+     "quantity": 8.75,
+     "unit": "lb",
+     "cost": 30.66,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/search?q=raisins+20+oz",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "veg_org",
+     "item": "Canned vegetables, organic (green beans, corn, beans)",
+     "packs": 1,
+     "pack": "Great Value Organic green beans $1.73 / corn $1.82 (avg $1.78)",
+     "quantity": 1,
+     "unit": "cans",
+     "cost": 1.78,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/search?q=great+value+organic+canned+green+beans",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    }
+   ],
+   "est_cost": 49.94,
+   "cumulative": 2299.65,
+   "budget_cumulative": 2300,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 49.94
+  },
+  {
+   "week": 47,
+   "date": "2027-11-19",
+   "theme": "Canned vegetables + Snacks & comfort",
+   "stores": [
+    "Dollar General",
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "dried_fruit",
+     "item": "Dried fruit (raisins, apples, dates)",
+     "packs": 5,
+     "pack": "Raisins/dried fruit, 20 oz (budget $4.38)",
+     "quantity": 6.25,
+     "unit": "lb",
+     "cost": 21.9,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/search?q=raisins+20+oz",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "veg_org",
+     "item": "Canned vegetables, organic (green beans, corn, beans)",
+     "packs": 15,
+     "pack": "Great Value Organic green beans $1.73 / corn $1.82 (avg $1.78)",
+     "quantity": 15,
+     "unit": "cans",
+     "cost": 26.7,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/search?q=great+value+organic+canned+green+beans",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "flavored_rice",
+     "item": "Flavored rice/pasta sides (Rice-A-Roni, Knorr)",
+     "packs": 1,
+     "pack": "Rice-A-Roni / Pasta Roni / Knorr side ($1.25)",
+     "quantity": 1,
+     "unit": "packs",
+     "cost": 1.25,
+     "store": "Dollar General",
+     "url": "https://www.dollargeneral.com/store-directory",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": true
+    }
+   ],
+   "est_cost": 49.85,
+   "cumulative": 2349.5,
+   "budget_cumulative": 2350,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 49.85
+  },
+  {
+   "week": 48,
+   "date": "2027-11-26",
+   "theme": "Canned vegetables + Dairy & fats",
+   "stores": [
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "veg_org",
+     "item": "Canned vegetables, organic (green beans, corn, beans)",
+     "packs": 24,
+     "pack": "Great Value Organic green beans $1.73 / corn $1.82 (avg $1.78)",
+     "quantity": 24,
+     "unit": "cans",
+     "cost": 42.72,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/search?q=great+value+organic+canned+green+beans",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": false
+    },
+    {
+     "key": "shortening",
+     "item": "Vegetable shortening, 3 lb can",
+     "packs": 1,
+     "pack": "Crisco shortening, 3 lb can",
+     "quantity": 3,
+     "unit": "lb",
+     "cost": 6.97,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/search?q=crisco+shortening+3+lb",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": true
+    }
+   ],
+   "est_cost": 49.69,
+   "cumulative": 2399.19,
+   "budget_cumulative": 2400,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 49.69
+  },
+  {
+   "week": 49,
+   "date": "2027-12-03",
+   "theme": "Dairy & fats + Snacks & comfort",
+   "stores": [
+    "Food City",
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "shortening",
+     "item": "Vegetable shortening, 3 lb can",
+     "packs": 3,
+     "pack": "Crisco shortening, 3 lb can",
+     "quantity": 9,
+     "unit": "lb",
+     "cost": 20.91,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/search?q=crisco+shortening+3+lb",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": true
+    },
+    {
+     "key": "pb",
+     "item": "Peanut butter",
+     "packs": 4,
+     "pack": "Peanut butter, 40 oz jar (budget $5.60)",
+     "quantity": 10.0,
+     "unit": "lb",
+     "cost": 22.4,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/search?q=peanut+butter+40+oz",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": true
+    },
+    {
+     "key": "coffee",
+     "item": "Coffee and tea",
+     "packs": 1,
+     "pack": "Ground coffee or tea (budget $7.00/lb)",
+     "quantity": 1,
+     "unit": "lb",
+     "cost": 7.0,
+     "store": "Food City",
+     "url": "https://www.foodcity.com/circulars/weekly/",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": true
+    }
+   ],
+   "est_cost": 50.31,
+   "cumulative": 2449.5,
+   "budget_cumulative": 2450,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 50.31
+  },
+  {
+   "week": 50,
+   "date": "2027-12-10",
+   "theme": "Snacks & comfort + Dairy & fats",
+   "stores": [
+    "Food City",
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "oil",
+     "item": "Vegetable oil, 1 gal",
+     "packs": 2,
+     "pack": "Great Value Vegetable Oil, 1 gal",
+     "quantity": 2,
+     "unit": "gal",
+     "cost": 19.32,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/ip/Great-Value-Vegetable-Oil-1-Gallon/10451011",
+     "status": "V",
+     "ebt_eligible": true,
+     "rotate": true
+    },
+    {
+     "key": "coffee",
+     "item": "Coffee and tea",
+     "packs": 2,
+     "pack": "Ground coffee or tea (budget $7.00/lb)",
+     "quantity": 2,
+     "unit": "lb",
+     "cost": 14.0,
+     "store": "Food City",
+     "url": "https://www.foodcity.com/circulars/weekly/",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": true
+    },
+    {
+     "key": "applesauce",
+     "item": "Applesauce cups/pouches",
+     "packs": 6,
+     "pack": "Applesauce cups, 6-pack ($2.19)",
+     "quantity": 36,
+     "unit": "cups",
+     "cost": 13.14,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/search?q=applesauce+cups",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": true
+    },
+    {
+     "key": "ramen",
+     "item": "Ramen / just-add-water noodle packs",
+     "packs": 1,
+     "pack": "Maruchan Ramen 12-pack ($3.58)",
+     "quantity": 12,
+     "unit": "packs",
+     "cost": 3.58,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/search?q=maruchan+ramen+12+pack",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": true
+    }
+   ],
+   "est_cost": 50.04,
+   "cumulative": 2499.54,
+   "budget_cumulative": 2500,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 50.04
+  },
+  {
+   "week": 51,
+   "date": "2027-12-17",
+   "theme": "Snacks & comfort + Convenience (rotate)",
+   "stores": [
+    "Food City",
+    "Walmart"
+   ],
+   "items": [
+    {
+     "key": "nuts",
+     "item": "Nuts (peanuts, pecans, walnuts)",
+     "packs": 5,
+     "pack": "Mixed nuts or peanuts, per lb (budget $6.50)",
+     "quantity": 5,
+     "unit": "lb",
+     "cost": 32.5,
+     "store": "Food City",
+     "url": "https://www.foodcity.com/circulars/weekly/",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": true
+    },
+    {
+     "key": "ramen",
+     "item": "Ramen / just-add-water noodle packs",
+     "packs": 1,
+     "pack": "Maruchan Ramen 12-pack ($3.58)",
+     "quantity": 12,
+     "unit": "packs",
+     "cost": 3.58,
+     "store": "Walmart",
+     "url": "https://www.walmart.com/search?q=maruchan+ramen+12+pack",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": true
+    }
+   ],
+   "est_cost": 36.08,
+   "cumulative": 2535.62,
+   "budget_cumulative": 2550,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 36.08
+  },
+  {
+   "week": 52,
+   "date": "2027-12-24",
+   "theme": "Snacks & comfort + Convenience (rotate)",
+   "stores": [
+    "Dollar General",
+    "Food City"
+   ],
+   "items": [
+    {
+     "key": "flavored_rice",
+     "item": "Flavored rice/pasta sides (Rice-A-Roni, Knorr)",
+     "packs": 11,
+     "pack": "Rice-A-Roni / Pasta Roni / Knorr side ($1.25)",
+     "quantity": 11,
+     "unit": "packs",
+     "cost": 13.75,
+     "store": "Dollar General",
+     "url": "https://www.dollargeneral.com/store-directory",
+     "status": "L",
+     "ebt_eligible": true,
+     "rotate": true
+    },
+    {
+     "key": "sweets",
+     "item": "Comfort snacks: crackers, hard candy, chocolate, granola bars, cocoa, jerky",
+     "packs": 1,
+     "pack": "Comfort snack set (budget)",
+     "quantity": 1,
+     "unit": "set",
+     "cost": 40.0,
+     "store": "Food City",
+     "url": "https://www.foodcity.com/circulars/weekly/",
+     "status": "E",
+     "ebt_eligible": true,
+     "rotate": true
+    }
+   ],
+   "est_cost": 53.75,
+   "cumulative": 2589.37,
+   "budget_cumulative": 2600,
+   "note": "",
+   "dog_items": [],
+   "dog_cost": 0,
+   "est_cost_with_dog": 53.75
+  }
+ ],
+ "dog_total_not_in_50": 218.22,
+ "note": "est_cost is the three people's food only, within the $50/week budget (cumulative; Church online case weeks are paid for by lightly spending the weeks before). Dog food is listed separately in dog_items and is NOT counted in the $50. If dog food comes out of the same $50, add about 4.4 weeks (the food plan then ends around week 57). Better: pay for dog food from the unspent health budget (the health list uses only part of its $50/week)."
+}

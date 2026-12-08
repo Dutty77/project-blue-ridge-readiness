@@ -1,0 +1,15 @@
+export const ADD_CATEGORIES = [
+  { value: "unsure", label: "Not sure — sort it for me", lists: [] as string[] },
+  { value: "food", label: "Food & staples", lists: ["food"] },
+  { value: "meat", label: "Meat & game", lists: ["food"] },
+  { value: "water", label: "Water", lists: ["food", "gear"] },
+  { value: "preservation", label: "Food preservation", lists: ["gear", "food"] },
+  { value: "gear", label: "Gear & tools", lists: ["gear"] },
+  { value: "power", label: "Power", lists: ["power", "gear"] },
+  { value: "hunting", label: "Hunting & defense", lists: ["defense", "gear"] },
+  { value: "health", label: "Health & medicine", lists: ["health"] },
+  { value: "pets", label: "Pets", lists: ["dogfood", "doghealth"] },
+  { value: "livestock", label: "Livestock", lists: ["livestock"] },
+  { value: "seeds", label: "Garden seeds & plants", lists: ["seedbank"] },
+  { value: "other", label: "Other", lists: [] },
+];

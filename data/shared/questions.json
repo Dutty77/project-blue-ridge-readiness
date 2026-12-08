@@ -1,0 +1,3224 @@
+{
+  "version": 1,
+  "updated": "2026-12-06",
+  "sections": [
+    {
+      "id": "people",
+      "title": "People in this household",
+      "questions": [
+        {
+          "id": "members",
+          "label": "Who lives here?",
+          "help": "Add every person who would use this household's food, gear, clothes and (if there is a child) library lists. Clothing and shoe sizes are used to pick coats, boots, gloves and sleeping bags.",
+          "type": "repeater",
+          "required": true,
+          "drives": [
+            "food.qty",
+            "gear.add_per_extra_adult",
+            "health.qty",
+            "library.stage"
+          ],
+          "fields": [
+            {
+              "id": "member_name",
+              "label": "Name",
+              "help": "First name is enough.",
+              "type": "text",
+              "required": true
+            },
+            {
+              "id": "member_role",
+              "label": "Role",
+              "type": "select",
+              "options": [
+                {
+                  "value": "adult",
+                  "label": "Adult"
+                },
+                {
+                  "value": "partner",
+                  "label": "Spouse or partner"
+                },
+                {
+                  "value": "parent",
+                  "label": "Parent"
+                },
+                {
+                  "value": "child",
+                  "label": "Child"
+                },
+                {
+                  "value": "other",
+                  "label": "Other"
+                }
+              ]
+            },
+            {
+              "id": "member_age",
+              "label": "Age",
+              "help": "Used to size food portions, child gear and library stages (3–5, 6–8, 9–12, 13+).",
+              "type": "number",
+              "min": 0,
+              "max": 120,
+              "step": 1,
+              "unit": "years",
+              "required": true,
+              "drives": [
+                "food.qty",
+                "library.stage",
+                "health.qty"
+              ]
+            },
+            {
+              "id": "member_clothing_size",
+              "label": "Clothing size",
+              "help": "Examples: women's M, men's L, kids 4T, youth 10.",
+              "type": "text",
+              "drives": [
+                "gear.size"
+              ]
+            },
+            {
+              "id": "member_shoe_size",
+              "label": "Shoe size",
+              "help": "Examples: women's 8, men's 10.5, kids 10.",
+              "type": "text",
+              "drives": [
+                "gear.size"
+              ]
+            },
+            {
+              "id": "member_is_child",
+              "label": "This person is a child",
+              "help": "Turn this on for anyone who should get child-sized gear, child food portions and the library list.",
+              "type": "boolean",
+              "drives": [
+                "library.stage",
+                "gear.add_per_extra_adult",
+                "food.qty"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pets",
+      "title": "Pets",
+      "questions": [
+        {
+          "id": "has_pets",
+          "label": "Do you have pets?",
+          "type": "boolean",
+          "required": true,
+          "drives": [
+            "dog.qty",
+            "food.dog",
+            "gear.dog",
+            "health.dog",
+            "pets.any"
+          ],
+          "help": "Leave unanswered if unknown. Any entries in Pets below also count as having pets. Turning this off hides all pet items."
+        },
+        {
+          "id": "pets",
+          "label": "Pets in this household (one entry per animal or group)",
+          "help": "One entry per pet. Pick the species, then the weight of one animal in pounds (it sizes food, preventives and gear). For a tank of fish or a flock of small birds, make one entry and set How many. Weight can be a decimal, for example 0.5 lb for a small bird.",
+          "type": "repeater",
+          "show_if": {
+            "question": "has_pets",
+            "equals": true
+          },
+          "drives": [
+            "dog.cold_sensitive",
+            "dog.heat_sensitive",
+            "dog.qty",
+            "dog.species",
+            "dog.weight_lb",
+            "food.dog",
+            "gear.dog",
+            "health.dog",
+            "pets.count",
+            "pets.species",
+            "pets.weight_lb"
+          ],
+          "fields": [
+            {
+              "id": "pet_name",
+              "label": "Name",
+              "help": "Optional. We use this name on the household page and the pet lists, for example Buddy.",
+              "type": "text"
+            },
+            {
+              "id": "pet_species",
+              "label": "Type of pet",
+              "type": "select",
+              "required": true,
+              "options": [
+                {
+                  "value": "dog",
+                  "label": "Dog"
+                },
+                {
+                  "value": "cat",
+                  "label": "Cat"
+                },
+                {
+                  "value": "bird",
+                  "label": "Bird"
+                },
+                {
+                  "value": "rabbit",
+                  "label": "Rabbit"
+                },
+                {
+                  "value": "chicken",
+                  "label": "Chicken"
+                },
+                {
+                  "value": "fish",
+                  "label": "Fish"
+                },
+                {
+                  "value": "reptile",
+                  "label": "Reptile"
+                },
+                {
+                  "value": "other",
+                  "label": "Other (type it below)"
+                }
+              ],
+              "drives": [
+                "dog.species",
+                "food.dog",
+                "health.dog",
+                "gear.dog"
+              ],
+              "help": "We never assume a species: pick what you have. Choose Other and type the species if it is not listed."
+            },
+            {
+              "id": "pet_species_other",
+              "label": "Species (if Other)",
+              "type": "text",
+              "show_if": {
+                "field": "pet_species",
+                "equals": "other"
+              },
+              "help": "For example guinea pig, ferret, goat, tortoise.",
+              "drives": [
+                "pets.species",
+                "gear.pets",
+                "food.pets"
+              ]
+            },
+            {
+              "id": "pet_breed",
+              "label": "Breed",
+              "help": "Optional. Helps with coat and climate notes, for example a short-coated Doberman or a brachycephalic Frenchie.",
+              "type": "text",
+              "drives": [
+                "dog.breed"
+              ]
+            },
+            {
+              "id": "pet_weight_lb",
+              "label": "Weight of one animal",
+              "help": "Current weight in pounds, to the nearest pound for dogs and cats (decimals allowed). Dogs and cats are sized from this; other species are listed without a size until you answer.",
+              "type": "number",
+              "min": 0.1,
+              "max": 250,
+              "step": 0.1,
+              "unit": "lb",
+              "required": true,
+              "drives": [
+                "dog.weight_lb",
+                "food.dog",
+                "health.dog",
+                "gear.dog"
+              ]
+            },
+            {
+              "id": "pet_age",
+              "label": "Age",
+              "help": "Round to the nearest year. Use 0 if under 1 year.",
+              "type": "number",
+              "min": 0,
+              "max": 30,
+              "step": 1,
+              "unit": "years",
+              "drives": [
+                "health.dog"
+              ]
+            },
+            {
+              "id": "pet_heat_sensitive",
+              "label": "Sensitive to heat",
+              "type": "boolean",
+              "drives": [
+                "dog.heat_sensitive",
+                "gear.dog",
+                "gear.season"
+              ]
+            },
+            {
+              "id": "pet_cold_sensitive",
+              "label": "Sensitive to cold",
+              "type": "boolean",
+              "drives": [
+                "dog.cold_sensitive",
+                "gear.dog",
+                "gear.season"
+              ]
+            },
+            {
+              "id": "pet_count",
+              "label": "How many like this",
+              "type": "number",
+              "min": 1,
+              "max": 100,
+              "step": 1,
+              "default": 1,
+              "help": "Use 1 for a single pet. Weight is per animal.",
+              "drives": [
+                "pets.count",
+                "food.pets"
+              ]
+            },
+            {
+              "id": "pet_notes",
+              "label": "Notes",
+              "type": "text",
+              "help": "Medicine, diet, age or anything else."
+            }
+          ],
+          "min_entries": 0,
+          "legacy": "Backward compatible: older answers with pet_species \"dog\" or \"cat\" or \"other\", pet_weight_lb as a whole number, and the dog object in households.json need no change. To migrate an old single-dog record {name, weight_lb, breed} to this form, create one entry {pet_name: name, pet_species: \"dog\", pet_breed: breed, pet_weight_lb: weight_lb, pet_count: 1}; has_pets becomes true when the list is not empty."
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "title": "Prescriptions, CPAPs and medical needs",
+      "questions": [
+        {
+          "id": "prescription_count",
+          "label": "How many people here take prescription medication?",
+          "help": "A count is enough. You do not need to name the medications. This sizes backup supplies, copies of prescriptions and a go-bag pill organizer.",
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "drives": [
+            "health.prescriptions",
+            "health.qty"
+          ]
+        },
+        {
+          "id": "prescription_users",
+          "label": "Who takes prescription medication (optional, per person)",
+          "type": "repeater",
+          "show_if": {
+            "question": "prescription_count",
+            "gt": 0
+          },
+          "help": "Names only, no drug names needed. Shows each person a pill organizer, a large-print medication list and a reserve plan.",
+          "drives": [
+            "health.prescriptions",
+            "health.qty"
+          ],
+          "fields": [
+            {
+              "id": "rx_person",
+              "label": "Who",
+              "type": "text"
+            },
+            {
+              "id": "rx_med_count",
+              "label": "About how many medicines",
+              "type": "number",
+              "min": 1,
+              "max": 40,
+              "step": 1
+            },
+            {
+              "id": "rx_refrigerated",
+              "label": "Any medicine kept cold",
+              "type": "boolean",
+              "drives": [
+                "health.refrigerated_meds",
+                "gear.power"
+              ]
+            },
+            {
+              "id": "rx_note",
+              "label": "Notes",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "id": "refrigerated_meds",
+          "label": "Does anyone need medication kept cold?",
+          "help": "If yes, the plan will include cooler and power-backup items for refrigerated prescriptions.",
+          "type": "boolean",
+          "drives": [
+            "health.refrigerated_meds",
+            "gear.power"
+          ]
+        },
+        {
+          "id": "ninety_day_fills",
+          "label": "90-day fills or a vacation override are already in place",
+          "help": "Turn this on if the pharmacy will already dispense a 90-day supply or has approved a vacation override. If not, the health plan will remind you to ask before you start stockpiling.",
+          "type": "boolean",
+          "drives": [
+            "health.ninety_day_fills"
+          ]
+        },
+        {
+          "id": "has_cpap",
+          "label": "Does anyone in this household use a CPAP?",
+          "help": "The battery or solar backup has to match each machine.",
+          "type": "boolean",
+          "required": true,
+          "drives": [
+            "health.cpap",
+            "gear.cpap"
+          ]
+        },
+        {
+          "id": "cpaps",
+          "label": "CPAP machines",
+          "help": "Add one entry per machine. Make and model are used to match a backup battery; humidifier use affects distilled-water and power needs.",
+          "type": "repeater",
+          "show_if": {
+            "question": "has_cpap",
+            "equals": true
+          },
+          "drives": [
+            "health.cpap",
+            "gear.cpap"
+          ],
+          "fields": [
+            {
+              "id": "cpap_user",
+              "label": "Who uses it",
+              "type": "text",
+              "required": false,
+              "drives": [
+                "health.cpap"
+              ]
+            },
+            {
+              "id": "cpap_make",
+              "label": "Make",
+              "help": "Examples: ResMed, Philips Respironics, Fisher & Paykel.",
+              "type": "text",
+              "required": true,
+              "drives": [
+                "health.cpap",
+                "gear.cpap"
+              ]
+            },
+            {
+              "id": "cpap_model",
+              "label": "Model",
+              "help": "As printed on the machine, for example AirSense 10, AirSense 11 or DreamStation 2.",
+              "type": "text",
+              "required": true,
+              "drives": [
+                "health.cpap",
+                "gear.cpap"
+              ]
+            },
+            {
+              "id": "cpap_humidifier",
+              "label": "Humidifier use",
+              "type": "select",
+              "required": true,
+              "options": [
+                {
+                  "value": "none",
+                  "label": "No humidifier"
+                },
+                {
+                  "value": "unheated",
+                  "label": "Unheated humidifier"
+                },
+                {
+                  "value": "heated",
+                  "label": "Heated humidifier"
+                }
+              ],
+              "drives": [
+                "health.cpap",
+                "gear.cpap"
+              ]
+            },
+            {
+              "id": "cpap_note",
+              "label": "Notes",
+              "type": "text",
+              "required": false
+            }
+          ]
+        },
+        {
+          "id": "has_hearing_aids",
+          "label": "Does anyone in this household wear hearing aids?",
+          "help": "Adds batteries or a backup charger, wax guards, domes, a drying kit and a spare-parts case to the health list.",
+          "type": "boolean",
+          "required": false,
+          "drives": [
+            "health.hearing_aids"
+          ]
+        },
+        {
+          "id": "hearing_aids",
+          "label": "Hearing aids",
+          "help": "One entry per person. Battery size is printed on the battery pack tab (10 yellow, 312 brown, 13 orange, 675 blue).",
+          "type": "repeater",
+          "show_if": {
+            "question": "has_hearing_aids",
+            "equals": true
+          },
+          "drives": [
+            "health.hearing_aids"
+          ],
+          "fields": [
+            {
+              "id": "hearing_aid_user",
+              "label": "Who wears them",
+              "type": "text",
+              "required": false
+            },
+            {
+              "id": "hearing_aid_power",
+              "label": "Power",
+              "type": "select",
+              "required": false,
+              "options": [
+                {
+                  "value": "battery_10",
+                  "label": "Size 10 batteries (yellow)"
+                },
+                {
+                  "value": "battery_312",
+                  "label": "Size 312 batteries (brown)"
+                },
+                {
+                  "value": "battery_13",
+                  "label": "Size 13 batteries (orange)"
+                },
+                {
+                  "value": "battery_675",
+                  "label": "Size 675 batteries (blue)"
+                },
+                {
+                  "value": "rechargeable",
+                  "label": "Rechargeable"
+                },
+                {
+                  "value": "unknown",
+                  "label": "Not sure"
+                }
+              ]
+            },
+            {
+              "id": "hearing_aid_note",
+              "label": "Notes",
+              "type": "text",
+              "required": false
+            }
+          ]
+        },
+        {
+          "id": "has_oxygen",
+          "label": "Does anyone use home oxygen?",
+          "type": "boolean",
+          "required": false,
+          "help": "Adds backup oxygen, spare tubing and fire-safety items, and tells the power planner to include a concentrator.",
+          "drives": [
+            "health.oxygen",
+            "gear.oxygen",
+            "power.oxygen"
+          ]
+        },
+        {
+          "id": "oxygen_equipment",
+          "label": "Oxygen equipment",
+          "type": "repeater",
+          "show_if": {
+            "question": "has_oxygen",
+            "equals": true
+          },
+          "help": "One entry per person or machine. The flow setting and hours a day size the backup supply and the battery.",
+          "drives": [
+            "health.oxygen",
+            "power.oxygen"
+          ],
+          "fields": [
+            {
+              "id": "oxygen_user",
+              "label": "Who uses it",
+              "type": "text"
+            },
+            {
+              "id": "oxygen_type",
+              "label": "Type",
+              "type": "select",
+              "options": [
+                {
+                  "value": "stationary_concentrator",
+                  "label": "Stationary (plug-in) concentrator"
+                },
+                {
+                  "value": "portable_concentrator",
+                  "label": "Portable concentrator"
+                },
+                {
+                  "value": "cylinders",
+                  "label": "Tanks or cylinders"
+                },
+                {
+                  "value": "liquid",
+                  "label": "Liquid oxygen"
+                },
+                {
+                  "value": "unknown",
+                  "label": "Not sure"
+                }
+              ]
+            },
+            {
+              "id": "oxygen_flow_lpm",
+              "label": "Flow setting",
+              "type": "number",
+              "min": 0.5,
+              "max": 15,
+              "step": 0.5,
+              "unit": "liters per minute"
+            },
+            {
+              "id": "oxygen_hours_per_day",
+              "label": "Hours a day on oxygen",
+              "type": "number",
+              "min": 1,
+              "max": 24,
+              "step": 1,
+              "unit": "hours"
+            },
+            {
+              "id": "oxygen_watts",
+              "label": "Machine watts (from the label, if a concentrator)",
+              "type": "number",
+              "min": 10,
+              "max": 1000,
+              "step": 5,
+              "unit": "W",
+              "drives": [
+                "power.oxygen"
+              ]
+            },
+            {
+              "id": "oxygen_note",
+              "label": "Notes",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "id": "has_mobility_aids",
+          "label": "Does anyone use a cane, walker, wheelchair or other mobility aid?",
+          "type": "boolean",
+          "required": false,
+          "help": "Adds spare parts, charging and lift-chair backup items.",
+          "drives": [
+            "health.mobility",
+            "gear.mobility"
+          ]
+        },
+        {
+          "id": "mobility_aids",
+          "label": "Mobility aids",
+          "type": "multiselect",
+          "show_if": {
+            "question": "has_mobility_aids",
+            "equals": true
+          },
+          "options": [
+            {
+              "value": "cane",
+              "label": "Cane"
+            },
+            {
+              "value": "walker",
+              "label": "Walker"
+            },
+            {
+              "value": "rollator",
+              "label": "Rollator (walker with wheels and seat)"
+            },
+            {
+              "value": "wheelchair",
+              "label": "Manual wheelchair"
+            },
+            {
+              "value": "power_chair",
+              "label": "Power chair"
+            },
+            {
+              "value": "scooter",
+              "label": "Mobility scooter"
+            },
+            {
+              "value": "lift_chair",
+              "label": "Lift chair"
+            },
+            {
+              "value": "powered_bed",
+              "label": "Powered or hospital bed"
+            },
+            {
+              "value": "bedside_commode",
+              "label": "Bedside commode"
+            },
+            {
+              "value": "grab_bars",
+              "label": "Grab bars"
+            },
+            {
+              "value": "raised_toilet_seat",
+              "label": "Raised toilet seat"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ],
+          "drives": [
+            "health.mobility",
+            "gear.mobility",
+            "power.mobility"
+          ]
+        },
+        {
+          "id": "uses_dentures",
+          "label": "Does anyone wear dentures?",
+          "type": "boolean",
+          "required": false,
+          "help": "Adds denture cleaner, adhesive and a spare case.",
+          "drives": [
+            "health.dentures"
+          ]
+        },
+        {
+          "id": "other_medical",
+          "label": "Other medical needs",
+          "help": "Examples: mobility needs, oxygen, insulin supplies, glasses or contacts, hearing aids, or anything else the list should account for. No need to share diagnoses you would rather keep private.",
+          "type": "text",
+          "drives": [
+            "health.other"
+          ]
+        },
+        {
+          "id": "allergies",
+          "label": "Food and supply allergies",
+          "help": "Foods and supplies that contain these are removed or swapped out of the food and health lists. Add details in the notes question at the end if needed.",
+          "type": "multiselect",
+          "options": [
+            {
+              "value": "peanut",
+              "label": "Peanut"
+            },
+            {
+              "value": "tree_nut",
+              "label": "Tree nut"
+            },
+            {
+              "value": "milk",
+              "label": "Milk / dairy"
+            },
+            {
+              "value": "egg",
+              "label": "Egg"
+            },
+            {
+              "value": "wheat_gluten",
+              "label": "Wheat / gluten"
+            },
+            {
+              "value": "soy",
+              "label": "Soy"
+            },
+            {
+              "value": "fish",
+              "label": "Fish"
+            },
+            {
+              "value": "shellfish",
+              "label": "Shellfish"
+            },
+            {
+              "value": "sesame",
+              "label": "Sesame"
+            },
+            {
+              "value": "corn",
+              "label": "Corn"
+            },
+            {
+              "value": "latex",
+              "label": "Latex"
+            },
+            {
+              "value": "other",
+              "label": "Other (describe in notes)"
+            }
+          ],
+          "drives": [
+            "food.allergies",
+            "health.allergies",
+            "food.qty"
+          ]
+        },
+        {
+          "id": "dietary_needs",
+          "label": "Dietary needs",
+          "type": "multiselect",
+          "options": [
+            {
+              "value": "vegetarian",
+              "label": "Vegetarian"
+            },
+            {
+              "value": "vegan",
+              "label": "Vegan"
+            },
+            {
+              "value": "no_pork",
+              "label": "No pork"
+            },
+            {
+              "value": "no_red_meat",
+              "label": "No red meat"
+            },
+            {
+              "value": "gluten_free",
+              "label": "Gluten-free"
+            },
+            {
+              "value": "dairy_free",
+              "label": "Dairy-free"
+            },
+            {
+              "value": "low_sodium",
+              "label": "Low sodium"
+            },
+            {
+              "value": "diabetic",
+              "label": "Diabetic / low sugar"
+            },
+            {
+              "value": "nut_free",
+              "label": "Nut-free"
+            },
+            {
+              "value": "picky_child",
+              "label": "Picky eater (child)"
+            },
+            {
+              "value": "other",
+              "label": "Other (describe in notes)"
+            }
+          ],
+          "drives": [
+            "food.dietary",
+            "health.dietary",
+            "food.qty"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "food_preferences",
+      "title": "Food preferences and stores",
+      "questions": [
+        {
+          "id": "favorite_foods",
+          "label": "Favorite foods",
+          "help": "Staples and meals this household actually likes, so the stockpile is something you will eat.",
+          "type": "text",
+          "drives": [
+            "food.favorites"
+          ]
+        },
+        {
+          "id": "comfort_foods",
+          "label": "Comfort foods",
+          "help": "Snacks, drinks or treats that help morale in a hard stretch. These feed the snacks-and-comfort category.",
+          "type": "text",
+          "drives": [
+            "food.comfort"
+          ]
+        },
+        {
+          "id": "foods_wont_eat",
+          "label": "Foods this household will not eat",
+          "help": "These are left off or swapped in the food plan.",
+          "type": "text",
+          "drives": [
+            "food.wont_eat"
+          ]
+        },
+        {
+          "id": "preferred_stores",
+          "label": "Preferred stores",
+          "help": "Where you already shop. Sale links and weekly schedules will prefer these.",
+          "type": "multiselect",
+          "options": [
+            {
+              "value": "walmart",
+              "label": "Walmart"
+            },
+            {
+              "value": "aldi",
+              "label": "Aldi"
+            },
+            {
+              "value": "food_lion",
+              "label": "Food Lion"
+            },
+            {
+              "value": "food_city",
+              "label": "Food City"
+            },
+            {
+              "value": "dollar_general",
+              "label": "Dollar General"
+            },
+            {
+              "value": "costco",
+              "label": "Costco"
+            },
+            {
+              "value": "sams_club",
+              "label": "Sam's Club"
+            },
+            {
+              "value": "heb",
+              "label": "H-E-B"
+            },
+            {
+              "value": "kroger",
+              "label": "Kroger"
+            },
+            {
+              "value": "amazon",
+              "label": "Amazon"
+            },
+            {
+              "value": "tractor_supply",
+              "label": "Tractor Supply"
+            },
+            {
+              "value": "home_depot",
+              "label": "Home Depot"
+            },
+            {
+              "value": "lowes",
+              "label": "Lowe's"
+            },
+            {
+              "value": "harbor_freight",
+              "label": "Harbor Freight"
+            },
+            {
+              "value": "church_home_storage",
+              "label": "Church Home Storage Center or online store"
+            },
+            {
+              "value": "local_farm_feed",
+              "label": "Local farm or feed store"
+            },
+            {
+              "value": "farmers_market",
+              "label": "Farmers market"
+            },
+            {
+              "value": "pharmacy",
+              "label": "Pharmacy (CVS, Walgreens or local)"
+            }
+          ],
+          "drives": [
+            "food.stores",
+            "gear.stores",
+            "health.stores"
+          ]
+        },
+        {
+          "id": "preferred_stores_other",
+          "label": "Other stores",
+          "help": "Any store not listed above, including a favorite local shop.",
+          "type": "text",
+          "drives": [
+            "food.stores",
+            "gear.stores",
+            "health.stores"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "title": "Home, land and utilities",
+      "questions": [
+        {
+          "id": "own_or_rent",
+          "label": "Do you own or rent?",
+          "help": "Renting can limit wood stoves, generators, chickens and garden beds. Owning opens those options.",
+          "type": "select",
+          "options": [
+            {
+              "value": "own",
+              "label": "Own"
+            },
+            {
+              "value": "rent",
+              "label": "Rent"
+            },
+            {
+              "value": "family_land",
+              "label": "Family-owned land or house"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ],
+          "drives": [
+            "gear.housing"
+          ]
+        },
+        {
+          "id": "wood_stove_or_fireplace",
+          "label": "How do you heat your home?",
+          "help": "Pick the closest match. A wood stove or fireplace lets heating gear be marked as owned; without one, a stove stays on the later self-sufficiency tier. \"Central air and heat\" means a heat pump, or a furnace with central air conditioning. If you pick it, we suggest small backup heat and cooling for one room, because central systems need grid power.",
+          "type": "select",
+          "options": [
+            {
+              "value": "none",
+              "label": "No wood stove or fireplace"
+            },
+            {
+              "value": "central_air_heat",
+              "label": "Central air and heat"
+            },
+            {
+              "value": "central_plus_wood",
+              "label": "Central air and heat, plus a wood stove or fireplace"
+            },
+            {
+              "value": "fireplace",
+              "label": "Fireplace only"
+            },
+            {
+              "value": "wood_stove",
+              "label": "Wood stove"
+            },
+            {
+              "value": "both",
+              "label": "Fireplace and wood stove"
+            },
+            {
+              "value": "pellet_stove",
+              "label": "Pellet stove"
+            },
+            {
+              "value": "planning_to_add",
+              "label": "Planning to add one"
+            }
+          ],
+          "drives": [
+            "gear.heat",
+            "gear.wood_stove",
+            "gear.already_have",
+            "power.small_space_backup"
+          ]
+        },
+        {
+          "id": "small_space_backup",
+          "label": "If the power goes out, what small-space backup would you use for one room?",
+          "help": "Central heat and air stop when the power is out, so most families pick one room to keep warm or cool. A fuel heater (propane or kerosene, rated for indoor use) needs a carbon monoxide alarm. A small electric heater and a window air conditioner run from a generator, a power station or solar panels, and the Power Planner will pre-check them for you.",
+          "type": "select",
+          "show_if": {
+            "question": "wood_stove_or_fireplace",
+            "in": [
+              "central_air_heat",
+              "central_plus_wood"
+            ]
+          },
+          "options": [
+            {
+              "value": "fuel_heater",
+              "label": "Propane or kerosene heater (rated for indoor use)"
+            },
+            {
+              "value": "electric_small",
+              "label": "Small electric heater and window air conditioner"
+            },
+            {
+              "value": "both",
+              "label": "Both fuel and electric"
+            },
+            {
+              "value": "not_sure",
+              "label": "Not sure yet, show me both"
+            }
+          ],
+          "drives": [
+            "power.small_space_backup",
+            "power.planner"
+          ]
+        },
+        {
+          "id": "bathroom_setup",
+          "label": "What bathroom setup do you have or plan to have?",
+          "help": "Check every option that applies. A regular flush toilet can sit alongside a bidet, and an outhouse or portable toilet is useful when the water or septic system is out. Leave this unanswered to keep your lists as they are.",
+          "type": "multiselect",
+          "options": [
+            {
+              "value": "flush",
+              "label": "Regular flush toilet"
+            },
+            {
+              "value": "bidet_seat",
+              "label": "Bidet (seat or attachment)"
+            },
+            {
+              "value": "bidet_handheld",
+              "label": "Handheld bidet sprayer"
+            },
+            {
+              "value": "outhouse",
+              "label": "Outhouse"
+            },
+            {
+              "value": "portable",
+              "label": "Portable, camping, or bucket toilet (for example a Luggable Loo)"
+            },
+            {
+              "value": "composting_toilet",
+              "label": "Composting toilet"
+            }
+          ],
+          "drives": [
+            "health.hygiene",
+            "gear.sanitation",
+            "health.qty"
+          ]
+        },
+        {
+          "id": "toilet_paper_with_bidet",
+          "label": "How much do you still use toilet paper?",
+          "help": "A bidet cuts toilet paper use, but most families still keep a backup for drying and for days when the water is out.",
+          "type": "select",
+          "options": [
+            {
+              "value": "mostly_drying",
+              "label": "Mostly for drying"
+            },
+            {
+              "value": "about_half",
+              "label": "About half as much as before"
+            },
+            {
+              "value": "not_sure",
+              "label": "Not sure"
+            }
+          ],
+          "show_if": {
+            "question": "bathroom_setup",
+            "includes_any": [
+              "bidet_seat",
+              "bidet_handheld"
+            ]
+          },
+          "drives": [
+            "health.hygiene",
+            "health.qty"
+          ]
+        },
+        {
+          "id": "water_source",
+          "label": "Water source",
+          "help": "Well homes need more backup if the pump needs power. City water still needs stored water and a filter if the system goes down.",
+          "type": "select",
+          "options": [
+            {
+              "value": "well",
+              "label": "Well"
+            },
+            {
+              "value": "city",
+              "label": "City / municipal"
+            },
+            {
+              "value": "both",
+              "label": "Both well and city"
+            }
+          ],
+          "drives": [
+            "gear.water"
+          ]
+        },
+        {
+          "id": "garden_space",
+          "label": "Garden space",
+          "type": "select",
+          "options": [
+            {
+              "value": "none",
+              "label": "No garden space"
+            },
+            {
+              "value": "containers",
+              "label": "Containers or patio pots"
+            },
+            {
+              "value": "small_beds",
+              "label": "Small beds or a raised-bed yard plot"
+            },
+            {
+              "value": "large_plot",
+              "label": "Large garden plot"
+            },
+            {
+              "value": "acreage",
+              "label": "Acreage or pasture"
+            }
+          ],
+          "drives": [
+            "food.garden",
+            "gear.garden"
+          ]
+        },
+        {
+          "id": "garden_sun",
+          "label": "Garden sun",
+          "help": "Skip if you have no garden space. Used to pick seeds and bed gear.",
+          "type": "select",
+          "options": [
+            {
+              "value": "full_sun",
+              "label": "Full sun"
+            },
+            {
+              "value": "partial_sun",
+              "label": "Partial sun"
+            },
+            {
+              "value": "mostly_shade",
+              "label": "Mostly shade"
+            },
+            {
+              "value": "mixed",
+              "label": "Mixed"
+            }
+          ],
+          "drives": [
+            "food.garden",
+            "gear.garden"
+          ]
+        },
+        {
+          "id": "chickens_allowed_or_wanted",
+          "label": "Chickens: allowed or wanted?",
+          "help": "The chickens category stays hidden unless you already keep them or want to.",
+          "type": "select",
+          "options": [
+            {
+              "value": "already_keep",
+              "label": "We already keep chickens"
+            },
+            {
+              "value": "allowed_and_want",
+              "label": "Allowed here, and we want them"
+            },
+            {
+              "value": "want_need_to_check",
+              "label": "We want them, but need to check rules"
+            },
+            {
+              "value": "not_allowed",
+              "label": "Not allowed"
+            },
+            {
+              "value": "not_interested",
+              "label": "Not interested"
+            }
+          ],
+          "drives": [
+            "gear.chickens",
+            "food.chickens"
+          ]
+        },
+        {
+          "id": "chicken_count",
+          "label": "How many chickens do you keep now?",
+          "help": "Enter 0 if none. Sizes feed (about 0.25 lb per hen per day), oyster shell, waterers, bedding, predator protection and egg storage. A year of feed for 12 hens is about 1,100 lb.",
+          "type": "number",
+          "min": 0,
+          "max": 200,
+          "step": 1,
+          "show_if": {
+            "question": "chickens_allowed_or_wanted",
+            "in": [
+              "already_keep",
+              "allowed_and_want"
+            ]
+          },
+          "drives": [
+            "gear.chickens",
+            "gear.chickens.qty",
+            "food.eggs"
+          ]
+        },
+        {
+          "id": "coop_status",
+          "label": "Do you already have a coop and run?",
+          "help": "If yes, the list skips the coop and shows supplies only. If no, a coop and run stay on the Next tier.",
+          "type": "select",
+          "show_if": {
+            "question": "chicken_count",
+            "gt": 0
+          },
+          "options": [
+            {
+              "value": "coop_and_run",
+              "label": "Coop and run"
+            },
+            {
+              "value": "coop_only",
+              "label": "Coop only"
+            },
+            {
+              "value": "none",
+              "label": "Not yet"
+            }
+          ],
+          "drives": [
+            "gear.chickens"
+          ]
+        },
+        {
+          "id": "beehive_count",
+          "label": "How many beehives do you keep?",
+          "help": "Enter 0 if none. Sizes protective gear (per beekeeper), feed and sugar for winter, varroa tests and treatment, spare frames and supers, and honey-harvest gear.",
+          "type": "number",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "drives": [
+            "gear.bees",
+            "gear.bees.qty"
+          ]
+        },
+        {
+          "id": "beekeeper_count",
+          "label": "How many people work the hives?",
+          "help": "Sets the number of bee jackets, gloves, hive tools and frame grips.",
+          "type": "number",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "show_if": {
+            "question": "beehive_count",
+            "gt": 0
+          },
+          "drives": [
+            "gear.bees.qty"
+          ]
+        },
+        {
+          "id": "shared_livestock_with",
+          "label": "Do you share chickens, bees or equipment with a nearby household?",
+          "help": "If yes, the shared list is shown once for both households so you can buy the extractor, incubator and similar items once.",
+          "type": "multiselect",
+          "show_if": {
+            "any_of": [
+              {
+                "question": "chicken_count",
+                "gt": 0
+              },
+              {
+                "question": "beehive_count",
+                "gt": 0
+              }
+            ]
+          },
+          "options": [
+            {
+              "value": "other",
+              "label": "Another household"
+            }
+          ],
+          "drives": [
+            "gear.livestock.shared_with"
+          ]
+        },
+        {
+          "id": "vehicles",
+          "label": "Vehicles and fuel type",
+          "help": "Used to size fuel cans, a siphon, jumper gear and evacuation planning. Add each vehicle you would rely on.",
+          "type": "repeater",
+          "drives": [
+            "gear.vehicles",
+            "gear.fuel"
+          ],
+          "fields": [
+            {
+              "id": "vehicle_type",
+              "label": "Vehicle type",
+              "type": "select",
+              "options": [
+                {
+                  "value": "car",
+                  "label": "Car"
+                },
+                {
+                  "value": "suv",
+                  "label": "SUV"
+                },
+                {
+                  "value": "truck",
+                  "label": "Truck"
+                },
+                {
+                  "value": "van",
+                  "label": "Van"
+                },
+                {
+                  "value": "motorcycle",
+                  "label": "Motorcycle"
+                },
+                {
+                  "value": "tractor",
+                  "label": "Tractor"
+                },
+                {
+                  "value": "other",
+                  "label": "Other"
+                }
+              ],
+              "drives": [
+                "gear.vehicles"
+              ]
+            },
+            {
+              "id": "vehicle_fuel_type",
+              "label": "Fuel type",
+              "type": "select",
+              "options": [
+                {
+                  "value": "gasoline",
+                  "label": "Gasoline"
+                },
+                {
+                  "value": "diesel",
+                  "label": "Diesel"
+                },
+                {
+                  "value": "hybrid",
+                  "label": "Hybrid"
+                },
+                {
+                  "value": "plug_in_hybrid",
+                  "label": "Plug-in hybrid"
+                },
+                {
+                  "value": "ev",
+                  "label": "Electric"
+                },
+                {
+                  "value": "propane",
+                  "label": "Propane"
+                },
+                {
+                  "value": "other",
+                  "label": "Other"
+                }
+              ],
+              "drives": [
+                "gear.fuel",
+                "gear.vehicles"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "power_already_owned",
+          "label": "Generator or solar already owned",
+          "help": "Leave blank if you have neither. Anything you check can be marked already-have on matching gear items.",
+          "type": "multiselect",
+          "options": [
+            {
+              "value": "gas_generator",
+              "label": "Gasoline generator"
+            },
+            {
+              "value": "propane_or_dual_fuel_generator",
+              "label": "Propane or dual-fuel generator"
+            },
+            {
+              "value": "portable_power_station",
+              "label": "Portable power station (Jackery, Bluetti, EcoFlow or similar)"
+            },
+            {
+              "value": "portable_solar_panels",
+              "label": "Portable solar panels"
+            },
+            {
+              "value": "rooftop_solar",
+              "label": "Rooftop solar"
+            }
+          ],
+          "drives": [
+            "gear.generator",
+            "gear.solar",
+            "gear.already_have",
+            "gear.power"
+          ]
+        },
+        {
+          "id": "wind_site",
+          "label": "How windy is your land?",
+          "help": "Needed before any wind turbine recommendation. Open land with steady wind can use a small turbine; a sheltered or wooded lot usually cannot. Small turbines make little power below about 9 to 10 mph average wind, so wind is usually a supplement to solar.",
+          "type": "select",
+          "show_if": {
+            "question": "own_or_rent",
+            "in": [
+              "own",
+              "family_land"
+            ]
+          },
+          "options": [
+            {
+              "value": "open_windy",
+              "label": "Open land, often windy"
+            },
+            {
+              "value": "some_wind",
+              "label": "Some open land, wind now and then"
+            },
+            {
+              "value": "sheltered",
+              "label": "Sheltered or wooded, little wind"
+            },
+            {
+              "value": "unknown",
+              "label": "Not sure"
+            }
+          ],
+          "drives": [
+            "power.wind"
+          ]
+        },
+        {
+          "id": "wind_avg_mph",
+          "label": "Average wind speed where a turbine would stand, in mph (optional)",
+          "help": "Leave this blank to use our estimate for your area (NASA POWER long-term average at 10 m, shown in the Power Planner). If you have a measured yearly average, or a number from the DOE WINDExchange map, enter it. Under about 9 to 10 mph, a small turbine adds very little.",
+          "type": "number",
+          "min": 0,
+          "max": 30,
+          "step": 0.5,
+          "show_if": {
+            "question": "own_or_rent",
+            "in": [
+              "own",
+              "family_land"
+            ]
+          },
+          "drives": [
+            "power.wind"
+          ]
+        },
+        {
+          "id": "panel_brand",
+          "label": "What brand is your electrical panel?",
+          "help": "Look at the label inside the breaker panel door. Needed for a generator interlock kit and the right breakers.",
+          "type": "select",
+          "show_if": {
+            "question": "own_or_rent",
+            "in": [
+              "own",
+              "family_land"
+            ]
+          },
+          "options": [
+            {
+              "value": "square_d",
+              "label": "Square D"
+            },
+            {
+              "value": "siemens",
+              "label": "Siemens"
+            },
+            {
+              "value": "eaton",
+              "label": "Eaton or Cutler-Hammer"
+            },
+            {
+              "value": "ge",
+              "label": "GE"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            },
+            {
+              "value": "unknown",
+              "label": "Not sure"
+            }
+          ],
+          "drives": [
+            "power.transfer_switch"
+          ]
+        },
+        {
+          "id": "climate_priorities",
+          "label": "Climate priorities",
+          "help": "Which season should the list emphasize? Choose both if you need heat and cooling equally.",
+          "type": "select",
+          "options": [
+            {
+              "value": "cold",
+              "label": "Cold weather"
+            },
+            {
+              "value": "hot",
+              "label": "Hot weather"
+            },
+            {
+              "value": "both",
+              "label": "Both cold and hot"
+            }
+          ],
+          "drives": [
+            "gear.season"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garden_seeds",
+      "title": "Garden seeds and plants",
+      "questions": [
+        {
+          "id": "crops_we_eat",
+          "label": "Which of these crops does your family actually eat?",
+          "help": "Check the ones you eat and want seeds for. The Garden Seed Bank list will show only the crops you check. Until you answer, the list shows every crop that grows well in your region. Cannabis seeds are not part of this question.",
+          "type": "multiselect",
+          "options": [
+            {
+              "value": "tomato",
+              "label": "Tomato",
+              "group": "Vegetables",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "pepper_sweet",
+              "label": "Sweet pepper",
+              "group": "Vegetables",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "pepper_hot",
+              "label": "Hot pepper",
+              "group": "Vegetables",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "eggplant",
+              "label": "Eggplant",
+              "group": "Vegetables",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "cucumber",
+              "label": "Cucumber",
+              "group": "Vegetables",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "squash_summer",
+              "label": "Summer squash and zucchini",
+              "group": "Vegetables",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "squash_winter",
+              "label": "Winter squash",
+              "group": "Vegetables",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "pumpkin",
+              "label": "Pumpkin",
+              "group": "Vegetables",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "okra",
+              "label": "Okra",
+              "group": "Vegetables",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "carrot",
+              "label": "Carrot",
+              "group": "Vegetables",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "beet",
+              "label": "Beet",
+              "group": "Vegetables",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "radish",
+              "label": "Radish",
+              "group": "Vegetables",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "lettuce",
+              "label": "Lettuce",
+              "group": "Vegetables",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "spinach",
+              "label": "Spinach",
+              "group": "Vegetables",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "kale",
+              "label": "Kale",
+              "group": "Vegetables",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "collards",
+              "label": "Collards",
+              "group": "Vegetables",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "greens_mustard_turnip",
+              "label": "Mustard and turnip greens",
+              "group": "Vegetables",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "cabbage_broccoli",
+              "label": "Cabbage and broccoli",
+              "group": "Vegetables",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "chard",
+              "label": "Swiss chard",
+              "group": "Vegetables",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "onion",
+              "label": "Onion",
+              "group": "Vegetables",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "garlic",
+              "label": "Garlic",
+              "group": "Vegetables",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "potato",
+              "label": "Potato (seed potatoes)",
+              "group": "Vegetables",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "sweet_potato",
+              "label": "Sweet potato (slips)",
+              "group": "Vegetables",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "bean_snap_pole",
+              "label": "Pole snap bean",
+              "group": "Beans, peas and legumes",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "bean_snap_bush",
+              "label": "Bush snap bean",
+              "group": "Beans, peas and legumes",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "bean_lima",
+              "label": "Lima bean",
+              "group": "Beans, peas and legumes",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "bean_dry",
+              "label": "Dry beans (black, pinto, soup)",
+              "group": "Beans, peas and legumes",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "southern_pea",
+              "label": "Southern pea (cowpea, field pea)",
+              "group": "Beans, peas and legumes",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "pea_garden",
+              "label": "Garden pea (English, snap, snow)",
+              "group": "Beans, peas and legumes",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "peanut",
+              "label": "Peanut",
+              "group": "Beans, peas and legumes",
+              "regions": [
+                "southeast_tx",
+                "se_pa"
+              ]
+            },
+            {
+              "value": "watermelon",
+              "label": "Watermelon",
+              "group": "Melons and seed-grown fruit",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "cantaloupe",
+              "label": "Cantaloupe and muskmelon",
+              "group": "Melons and seed-grown fruit",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "corn_dent",
+              "label": "Dent / meal corn (grain)",
+              "group": "Grains and corn",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "corn_sweet",
+              "label": "Sweet corn",
+              "group": "Grains and corn",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "corn_pop",
+              "label": "Popcorn",
+              "group": "Grains and corn",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "sorghum",
+              "label": "Sorghum (grain and syrup)",
+              "group": "Grains and corn",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "basil",
+              "label": "Basil",
+              "group": "Herbs",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "herbs_cool",
+              "label": "Cilantro, parsley and dill (older combined entry)",
+              "group": "Herbs",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "oregano",
+              "label": "Oregano",
+              "group": "Herbs",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "thyme",
+              "label": "Thyme",
+              "group": "Herbs",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "rosemary",
+              "label": "Rosemary",
+              "group": "Herbs",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "sage",
+              "label": "Sage",
+              "group": "Herbs",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "parsley",
+              "label": "Parsley",
+              "group": "Herbs",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "cilantro",
+              "label": "Cilantro (coriander)",
+              "group": "Herbs",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "dill",
+              "label": "Dill",
+              "group": "Herbs",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "chives",
+              "label": "Chives",
+              "group": "Herbs",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "mint",
+              "label": "Mint",
+              "group": "Herbs",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "lemon_balm_seed",
+              "label": "Lemon balm",
+              "group": "Herbs",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "chamomile",
+              "label": "Chamomile (German)",
+              "group": "Herbs",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "lavender",
+              "label": "Lavender",
+              "group": "Herbs",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "tarragon",
+              "label": "Tarragon",
+              "group": "Herbs",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "marjoram",
+              "label": "Marjoram",
+              "group": "Herbs",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "fennel",
+              "label": "Fennel",
+              "group": "Herbs",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "bay_laurel",
+              "label": "Bay laurel",
+              "group": "Herbs",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "garlic_chives",
+              "label": "Garlic chives",
+              "group": "Herbs",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "echinacea_seed",
+              "label": "Echinacea (purple coneflower)",
+              "group": "Herbs",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "calendula",
+              "label": "Calendula (pot marigold)",
+              "group": "Herbs",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            }
+          ],
+          "options_filter": "regions",
+          "default_when_unanswered": "show_all",
+          "drives": [
+            "seedbank.crops"
+          ],
+          "required": false
+        },
+        {
+          "id": "plants_we_want",
+          "label": "Which trees, bushes and perennials would you like to grow?",
+          "help": "Fruit and nut trees, berries, and edible or medicinal perennials. Check what you want tips for; you can buy started plants or grow from seed. Until you answer, the list shows every plant that suits your region.",
+          "type": "multiselect",
+          "options": [
+            {
+              "value": "apple",
+              "label": "Apple",
+              "group": "Trees, bushes and perennials",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "pear",
+              "label": "Pear",
+              "group": "Trees, bushes and perennials",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "peach",
+              "label": "Peach",
+              "group": "Trees, bushes and perennials",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "fig",
+              "label": "Fig",
+              "group": "Trees, bushes and perennials",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc"
+              ]
+            },
+            {
+              "value": "persimmon",
+              "label": "Asian persimmon",
+              "group": "Trees, bushes and perennials",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc"
+              ]
+            },
+            {
+              "value": "pawpaw",
+              "label": "Pawpaw",
+              "group": "Trees, bushes and perennials",
+              "regions": [
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "pecan",
+              "label": "Pecan",
+              "group": "Trees, bushes and perennials",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc"
+              ]
+            },
+            {
+              "value": "chestnut",
+              "label": "Chestnut (blight-resistant)",
+              "group": "Trees, bushes and perennials",
+              "regions": [
+                "piedmont_nc"
+              ]
+            },
+            {
+              "value": "citrus",
+              "label": "Citrus (satsuma, kumquat)",
+              "group": "Trees, bushes and perennials",
+              "regions": [
+                "southeast_tx"
+              ]
+            },
+            {
+              "value": "plum",
+              "label": "Plum",
+              "group": "Trees, bushes and perennials",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc"
+              ]
+            },
+            {
+              "value": "blueberry",
+              "label": "Blueberry",
+              "group": "Trees, bushes and perennials",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "blackberry",
+              "label": "Blackberry",
+              "group": "Trees, bushes and perennials",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "raspberry",
+              "label": "Raspberry",
+              "group": "Trees, bushes and perennials",
+              "regions": [
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "strawberry",
+              "label": "Strawberry",
+              "group": "Trees, bushes and perennials",
+              "regions": [
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "grape",
+              "label": "Grape and muscadine",
+              "group": "Trees, bushes and perennials",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "elderberry",
+              "label": "Elderberry",
+              "group": "Trees, bushes and perennials",
+              "regions": [
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "asparagus",
+              "label": "Asparagus (crowns)",
+              "group": "Trees, bushes and perennials",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "rhubarb",
+              "label": "Rhubarb (crowns)",
+              "group": "Trees, bushes and perennials",
+              "regions": [
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "echinacea",
+              "label": "Purple coneflower (Echinacea)",
+              "group": "Trees, bushes and perennials",
+              "regions": [
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "comfrey",
+              "label": "Comfrey",
+              "group": "Trees, bushes and perennials",
+              "regions": [
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "yarrow",
+              "label": "Yarrow",
+              "group": "Trees, bushes and perennials",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "lemon_balm",
+              "label": "Lemon balm",
+              "group": "Trees, bushes and perennials",
+              "regions": [
+                "southeast_tx",
+                "piedmont_nc",
+                "se_pa",
+                "blue_ridge_va"
+              ]
+            },
+            {
+              "value": "aloe",
+              "label": "Aloe vera",
+              "group": "Trees, bushes and perennials",
+              "regions": [
+                "southeast_tx"
+              ]
+            }
+          ],
+          "options_filter": "regions",
+          "default_when_unanswered": "show_all",
+          "drives": [
+            "seedbank.plants"
+          ],
+          "required": false
+        },
+        {
+          "id": "garden_compost",
+          "label": "Do you compost?",
+          "help": "This shapes the garden gear list and the Seed Bank notes. Kitchen scraps and yard waste belong in a pile, bin, tumbler, or worm bin. Keep pet waste and human waste out of compost you will put on a food garden, unless you are following proper hot-composting guidance for humanure.",
+          "type": "select",
+          "options": [
+            {
+              "value": "no",
+              "label": "No"
+            },
+            {
+              "value": "want_to_start",
+              "label": "Want to start"
+            },
+            {
+              "value": "pile_or_bin",
+              "label": "Have a pile or bin"
+            },
+            {
+              "value": "tumbler",
+              "label": "Have a tumbler"
+            },
+            {
+              "value": "worm_bin",
+              "label": "Have a worm bin"
+            }
+          ],
+          "drives": [
+            "gear.garden",
+            "seedbank.compost"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "title": "Skills and experience",
+      "questions": [
+        {
+          "id": "hunting_experience",
+          "label": "Hunting experience or interest",
+          "help": "Interested or experienced households get hunting gear and wild-game food notes. Choose none to keep that category off the first-buy list.",
+          "type": "select",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "interested",
+              "label": "Interested, still learning"
+            },
+            {
+              "value": "some_experience",
+              "label": "Some experience"
+            },
+            {
+              "value": "experienced",
+              "label": "Experienced"
+            }
+          ],
+          "drives": [
+            "gear.hunting",
+            "food.hunting"
+          ]
+        },
+        {
+          "id": "fishing_experience",
+          "label": "Fishing experience or interest",
+          "type": "select",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "interested",
+              "label": "Interested, still learning"
+            },
+            {
+              "value": "some_experience",
+              "label": "Some experience"
+            },
+            {
+              "value": "experienced",
+              "label": "Experienced"
+            }
+          ],
+          "drives": [
+            "gear.fishing",
+            "food.fishing"
+          ]
+        },
+        {
+          "id": "firearms_experience",
+          "label": "Firearms experience or interest",
+          "help": "Used only to include or skip related safety, storage and hunting items.",
+          "type": "select",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "interested",
+              "label": "Interested, still learning"
+            },
+            {
+              "value": "some_experience",
+              "label": "Some experience"
+            },
+            {
+              "value": "experienced",
+              "label": "Experienced"
+            }
+          ],
+          "drives": [
+            "gear.firearms"
+          ]
+        },
+        {
+          "id": "firearms_owned",
+          "label": "Do you already own firearms? Which?",
+          "type": "multiselect",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "handgun_9mm",
+              "label": "9mm or other handgun"
+            },
+            {
+              "value": "shotgun_12ga",
+              "label": "12 gauge shotgun"
+            },
+            {
+              "value": "rifle_22lr",
+              "label": ".22 rifle"
+            },
+            {
+              "value": "deer_rifle",
+              "label": "Deer rifle"
+            },
+            {
+              "value": "ar_style",
+              "label": "AR-style rifle"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ],
+          "help": "Used only to include or skip firearm, ammo and storage items on the Hunting & Defense list. Leave blank if you have not answered yet. Never shown to other households.",
+          "drives": [
+            "defense.items",
+            "defense.applies_if"
+          ],
+          "required": false
+        },
+        {
+          "id": "deer_rifle_preference",
+          "label": "Deer rifle preference",
+          "type": "select",
+          "options": [
+            {
+              "value": "bolt_action",
+              "label": "Bolt action"
+            },
+            {
+              "value": "ar_style",
+              "label": "AR-style (not for Virginia)"
+            },
+            {
+              "value": "no_preference",
+              "label": "No preference"
+            }
+          ],
+          "show_if": {
+            "question": "hunting_experience",
+            "in": [
+              "interested",
+              "some_experience",
+              "experienced"
+            ]
+          },
+          "drives": [
+            "defense.deer_rifle"
+          ],
+          "required": false,
+          "help": "Used with your hunting experience answer to pick a deer-rifle suggestion. AR-style is flagged in Virginia; North Carolina households may choose it. Leave blank if you have no preference yet."
+        }
+      ]
+    },
+    {
+      "id": "budgets",
+      "title": "Budgets and list focus",
+      "questions": [
+        {
+          "id": "budget_monthly_gear",
+          "label": "Monthly gear budget",
+          "help": "How much this household can spend on tools and gear each month. Each household starts with its own amount (the demo household starts at $350). Drag to adjust.",
+          "type": "slider",
+          "min": 0,
+          "max": 1000,
+          "step": 25,
+          "unit": "USD",
+          "drives": [
+            "gear.budget"
+          ]
+        },
+        {
+          "id": "budget_weekly_food",
+          "label": "Weekly food budget",
+          "help": "Cash for the food stockpile each week, separate from the gear budget. It starts at $50 unless you change it.",
+          "type": "slider",
+          "min": 0,
+          "max": 300,
+          "step": 5,
+          "unit": "USD",
+          "drives": [
+            "food.budget"
+          ]
+        },
+        {
+          "id": "budget_weekly_health",
+          "label": "Weekly health budget",
+          "help": "Cash for first aid, hygiene, OTC and related health items each week, separate from food and gear. It starts at $50 unless you change it.",
+          "type": "slider",
+          "min": 0,
+          "max": 300,
+          "step": 5,
+          "unit": "USD",
+          "drives": [
+            "health.budget"
+          ]
+        },
+        {
+          "id": "tiers_to_show",
+          "label": "Tiers to show",
+          "help": "Essential is the buy-first set. Next is the following wave. Full is longer-term self-sufficiency (wood stove, generator, larger tools).",
+          "type": "multiselect",
+          "options": [
+            {
+              "value": "essential",
+              "label": "Essential"
+            },
+            {
+              "value": "next_tier",
+              "label": "Next"
+            },
+            {
+              "value": "full_self_sufficiency",
+              "label": "Full self-sufficiency"
+            }
+          ],
+          "drives": [
+            "gear.tier"
+          ]
+        },
+        {
+          "id": "scenario_focus",
+          "label": "Scenario focus",
+          "help": "Power means items that need or work better with solar, a battery or a generator. No power means primitive living. Both keeps the full list.",
+          "type": "select",
+          "options": [
+            {
+              "value": "power",
+              "label": "With power"
+            },
+            {
+              "value": "no_power",
+              "label": "No power / primitive"
+            },
+            {
+              "value": "both",
+              "label": "Both"
+            }
+          ],
+          "drives": [
+            "gear.scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "already_have",
+      "title": "What you already have",
+      "questions": [
+        {
+          "id": "already_owned_photos",
+          "label": "Photos of supplies you already own",
+          "help": "Take pictures of food, gear, tools, medical supplies and pet items you already have. We will check those off so they drop off the buying schedule and do not get bought twice.",
+          "type": "photo",
+          "drives": [
+            "gear.already_have",
+            "food.already_have",
+            "health.already_have",
+            "dog.already_have",
+            "library.already_have"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notes",
+      "title": "Notes",
+      "questions": [
+        {
+          "id": "notes",
+          "label": "Anything else this household wants us to know?",
+          "help": "Use this space for other allergies, medical details, landlord rules, storage limits, or family notes.",
+          "type": "text"
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "tier",
+      "label": "Tier",
+      "type": "multiselect",
+      "options": [
+        {
+          "value": "essential",
+          "label": "Essential"
+        },
+        {
+          "value": "next_tier",
+          "label": "Next"
+        },
+        {
+          "value": "full_self_sufficiency",
+          "label": "Full self-sufficiency"
+        }
+      ]
+    },
+    {
+      "id": "scenario",
+      "label": "Power scenario",
+      "type": "select",
+      "options": [
+        {
+          "value": "power",
+          "label": "With power"
+        },
+        {
+          "value": "no_power",
+          "label": "No power / primitive"
+        },
+        {
+          "value": "both",
+          "label": "Both"
+        }
+      ]
+    },
+    {
+      "id": "season",
+      "label": "Season",
+      "type": "select",
+      "options": [
+        {
+          "value": "all_year",
+          "label": "Year-round"
+        },
+        {
+          "value": "cold",
+          "label": "Cold weather"
+        },
+        {
+          "value": "hot",
+          "label": "Hot weather"
+        }
+      ]
+    },
+    {
+      "id": "category",
+      "label": "Category",
+      "type": "multiselect",
+      "options": [
+        {
+          "value": "food",
+          "label": "Food"
+        },
+        {
+          "value": "health",
+          "label": "Health"
+        },
+        {
+          "value": "gear",
+          "label": "Gear and skills"
+        },
+        {
+          "value": "library",
+          "label": "Library"
+        },
+        {
+          "value": "entertainment",
+          "label": "Entertainment"
+        },
+        {
+          "value": "dog",
+          "label": "Pets"
+        },
+        {
+          "value": "water",
+          "label": "Water"
+        },
+        {
+          "value": "food_gear",
+          "label": "Food gear and preservation"
+        },
+        {
+          "value": "cooking_and_fuel",
+          "label": "Cooking and fuel"
+        },
+        {
+          "value": "power_and_light",
+          "label": "Power and light"
+        },
+        {
+          "value": "heat_cooling_shelter",
+          "label": "Heat, cooling and shelter"
+        },
+        {
+          "value": "medical",
+          "label": "Medical, prescriptions and CPAP"
+        },
+        {
+          "value": "hygiene_and_sanitation",
+          "label": "Hygiene and sanitation"
+        },
+        {
+          "value": "gardening",
+          "label": "Gardening"
+        },
+        {
+          "value": "hunting_and_fishing",
+          "label": "Hunting and fishing"
+        },
+        {
+          "value": "foraging",
+          "label": "Foraging"
+        },
+        {
+          "value": "tools_and_repair",
+          "label": "Tools and repair"
+        },
+        {
+          "value": "communications",
+          "label": "Communications"
+        },
+        {
+          "value": "security_and_safety",
+          "label": "Security and safety"
+        },
+        {
+          "value": "navigation",
+          "label": "Navigation"
+        },
+        {
+          "value": "clothing_and_footwear",
+          "label": "Clothing and footwear"
+        },
+        {
+          "value": "documents_and_cash",
+          "label": "Documents and cash"
+        },
+        {
+          "value": "morale_and_education",
+          "label": "Morale and education"
+        },
+        {
+          "value": "chickens",
+          "label": "Chickens"
+        },
+        {
+          "value": "grains_and_starches",
+          "label": "Grains and starches"
+        },
+        {
+          "value": "legumes",
+          "label": "Legumes"
+        },
+        {
+          "value": "sweeteners_and_salt",
+          "label": "Sweeteners and salt"
+        },
+        {
+          "value": "dairy_and_fats",
+          "label": "Dairy and fats"
+        },
+        {
+          "value": "proteins",
+          "label": "Proteins"
+        },
+        {
+          "value": "vegetables_and_fruit",
+          "label": "Vegetables and fruit"
+        },
+        {
+          "value": "soups",
+          "label": "Soups"
+        },
+        {
+          "value": "snacks_and_comfort",
+          "label": "Snacks and comfort"
+        },
+        {
+          "value": "baking_and_pantry",
+          "label": "Baking and pantry"
+        },
+        {
+          "value": "first_aid",
+          "label": "First aid"
+        },
+        {
+          "value": "otc_meds",
+          "label": "OTC meds"
+        },
+        {
+          "value": "vitamins",
+          "label": "Vitamins"
+        },
+        {
+          "value": "body",
+          "label": "Body"
+        },
+        {
+          "value": "paper_and_wipes",
+          "label": "Paper and wipes"
+        },
+        {
+          "value": "dental",
+          "label": "Dental"
+        },
+        {
+          "value": "sun_and_bug",
+          "label": "Sun and bug"
+        },
+        {
+          "value": "cleaning",
+          "label": "Cleaning"
+        },
+        {
+          "value": "prescriptions",
+          "label": "Prescriptions"
+        },
+        {
+          "value": "cpap",
+          "label": "CPAP"
+        },
+        {
+          "value": "hearing_aids",
+          "label": "Hearing aids"
+        },
+        {
+          "value": "oxygen",
+          "label": "Oxygen"
+        },
+        {
+          "value": "mobility_aids",
+          "label": "Mobility aids"
+        },
+        {
+          "value": "dentures",
+          "label": "Dentures"
+        },
+        {
+          "value": "pets",
+          "label": "Pets"
+        }
+      ]
+    },
+    {
+      "id": "budget_pace",
+      "label": "Budget pace",
+      "type": "select",
+      "options": [
+        {
+          "value": "at_budget",
+          "label": "Stay within this week's and month's budgets"
+        },
+        {
+          "value": "essentials_first",
+          "label": "Essentials first"
+        },
+        {
+          "value": "sales_first",
+          "label": "Sales first"
+        },
+        {
+          "value": "ahead_of_budget",
+          "label": "Buy ahead when there is leftover budget or a sale"
+        }
+      ]
+    },
+    {
+      "id": "already_have",
+      "label": "Already owned",
+      "type": "select",
+      "options": [
+        {
+          "value": "show_all",
+          "label": "Show all items"
+        },
+        {
+          "value": "hide_owned",
+          "label": "Hide items we already have"
+        },
+        {
+          "value": "owned_only",
+          "label": "Show owned items only"
+        }
+      ]
+    },
+    {
+      "id": "on_sale",
+      "label": "On sale",
+      "type": "select",
+      "options": [
+        {
+          "value": "show_all",
+          "label": "Show all items"
+        },
+        {
+          "value": "on_sale_only",
+          "label": "On sale only"
+        }
+      ]
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-05",
+      "by": "the content team",
+      "change": "Pets are a repeater with 8 species plus free text and a fractional weight; added pet_count, pet_notes; added medical questions prescription_users, has_oxygen, oxygen_equipment, has_mobility_aids, mobility_aids, uses_dentures; added applies_if_syntax notes.",
+      "backward_compatible": true
+    },
+    {
+      "date": "2026-12-05",
+      "by": "the content team",
+      "change": "Added firearms_owned (multiselect) and deer_rifle_preference (select) to the skills section, using the keys and values already expected by shared/defense.json.",
+      "backward_compatible": true
+    },
+    {
+      "date": "2026-12-05",
+      "by": "Grok Bot (seed bank)",
+      "change": "Added garden_seeds section with crops_we_eat and plants_we_want (multiselect). Options carry a regions list; a null answer means show all (handled in site code, not applies_if). Seed items use applies_if {question: crops_we_eat|plants_we_want, includes_any: [id]}. Catalog is shared/seed-bank.json.",
+      "backward_compatible": true
+    },
+    {
+      "date": "2026-12-06",
+      "by": "Grok Bot (v23)",
+      "change": "wood_stove_or_fireplace now reads as a heating question: added central_air_heat and central_plus_wood (existing answers keep working). Added small_space_backup (select, shown for the central options) and wind_avg_mph (optional number, shown for owners). Seed options regenerated: 19 herbs added to crops_we_eat and region se_pa added.",
+      "backward_compatible": true
+    },
+    {
+      "date": "2026-12-06",
+      "by": "Grok Bot (v27)",
+      "change": "Added bathroom_setup (multiselect: flush toilet, bidet seat or attachment, handheld sprayer, outhouse, portable or bucket toilet, composting toilet) and toilet_paper_with_bidet follow-up to the home section, after heating. Added garden_compost (no / want to start / have a pile or bin / tumbler / worm bin) to garden_seeds. Site code applies list and space effects immediately from these answers; unanswered keeps current lists.",
+      "backward_compatible": true
+    }
+  ],
+  "applies_if_syntax": {
+    "note": "Used in applies_if (items) and show_if (questions). Existing operators: equals, in, includes_any, contains_any (with field), count_gte, any_of, all_of. New on 2026-12-05: gt/gte/lt/lte for numbers, between [lo, hi] for numbers, and match_entry for repeaters.",
+    "repeater_field": {
+      "example": {
+        "question": "pets",
+        "field": "pet_species",
+        "in": [
+          "dog"
+        ]
+      },
+      "meaning": "true if ANY entry of the repeater has that field value (same form already used for members.member_is_child and cpaps.cpap_model)."
+    },
+    "match_entry": {
+      "example": {
+        "question": "pets",
+        "match_entry": {
+          "pet_species": {
+            "in": [
+              "dog"
+            ]
+          },
+          "pet_weight_lb": {
+            "between": [
+              26,
+              50
+            ]
+          }
+        }
+      },
+      "meaning": "true if ONE entry satisfies ALL the listed field tests (so a 10 lb cat and a 40 lb dog do not combine into a 40 lb cat). The number of matching entries is the multiplier for per_pet quantities."
+    },
+    "count_gte": {
+      "example": {
+        "question": "pets",
+        "count_gte": 1
+      },
+      "meaning": "repeater has at least that many entries (already used for cpaps)."
+    },
+    "numbers": {
+      "example": {
+        "question": "prescription_count",
+        "gt": 0
+      },
+      "meaning": "same form already used by show_if for chicken_count."
+    },
+    "qty_formula": {
+      "example": {
+        "sum_over": "pets",
+        "where": {
+          "pet_species": [
+            "dog"
+          ]
+        },
+        "per_pet": "450 * (pet_weight_lb / 100) ** 0.75",
+        "per_pet_unit": "lb/year",
+        "pack_units": 50
+      },
+      "meaning": "new optional item key next to the text qty_rule: total = sum of per_pet over matching entries, then packs = ceil(total / pack_units). pet_count multiplies a repeater entry if present."
+    },
+    "unknown_answers": "null means not answered. A null answer never satisfies equals/in/includes_any/gt, so conditional items stay hidden until the household answers."
+  }
+}

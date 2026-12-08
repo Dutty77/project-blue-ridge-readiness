@@ -1,0 +1,4402 @@
+{
+  "title": "Power: solar, batteries, CPAP power, generators and no-power alternatives",
+  "household_id": "shared",
+  "schema": "gear.json item schema (key, name, pick, rating, year_qty, add_more, unit, price, est_cost, best_store, url, price_status, rotation, ebt_eligible, tier, scenario, season, already_have, notes) plus: generic_name, applies_if, also_in, alternative_to, count_in_totals, price_checked, sale, qty_rule, already_have_by_household.",
+  "updated": "2026-12-06",
+  "priced": "Dec 4, 2026 (ProductSearch listings, not re-opened); ratings as shown in those listings",
+  "price_checked": "2026-12-04",
+  "status_codes": {
+    "listed": "price seen in a product search result on Dec 4, 2026; not re-opened",
+    "sale": "listed below a was/list price on Dec 4, 2026",
+    "not_priced": "no price checked; buy locally or depends on the model"
+  },
+  "tiers": [
+    "essential",
+    "next_tier",
+    "full_self_sufficiency"
+  ],
+  "scenarios": {
+    "both": "useful with or without power",
+    "power": "needs or benefits from solar, battery or generator",
+    "no_power": "primitive living, no electricity"
+  },
+  "seasons": {
+    "all_year": "year-round",
+    "cold": "cold weather (NC and VA winter)",
+    "hot": "hot weather (TX, and NC and VA summers)"
+  },
+  "already_have": "All items start false. Extension cords (pw056) are marked owned for Example Town only in already_have_by_household: reported owned, confirm.",
+  "questions_used": [
+    "beehive_count",
+    "chicken_count",
+    "climate_priorities",
+    "cpaps",
+    "has_cpap",
+    "has_pets",
+    "members",
+    "own_or_rent",
+    "pets",
+    "power_already_owned",
+    "refrigerated_meds",
+    "scenario_focus",
+    "shared_livestock_with",
+    "small_space_backup",
+    "vehicles",
+    "water_source",
+    "wind_avg_mph",
+    "wind_site",
+    "wood_stove_or_fireplace"
+  ],
+  "questions_suggested_new": [
+    "Average wind at your site (open land or sheltered?): needed before any wind turbine recommendation.",
+    "Is the generator panel brand known (Square D, Siemens, Eaton, other)? Needed for interlock kits and breakers."
+  ],
+  "categories": [
+    {
+      "category": "Solar generators and power stations",
+      "category_filter": "power_and_light",
+      "note": "Battery power stations that recharge from solar, a wall outlet or a car. Silent, no fumes, safe indoors. A power station is the first power buy for every household; size it with sizing.formulas.",
+      "items": [
+        {
+          "key": "pw001",
+          "name": "Starter solar generator (300 Wh station with a 100 W panel)",
+          "generic_name": "300 Wh power station with 100 W solar panel",
+          "pick": "Jackery Solar Generator 300",
+          "rating": "4.9 (84)",
+          "year_qty": 1,
+          "add_more": "+1 for a second room or second CPAP",
+          "unit": "each",
+          "price": 289,
+          "est_cost": 289,
+          "best_store": "Jackery",
+          "url": "https://www.jackery.com/products/jackery-explorer-300-solarsaga-100w-solar-generator",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "essential",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Runs one CPAP (dry, no humidifier) about 2 nights, plus phones, lamps and a fan. Price kept from the demo gear list p024 (re-seen at $289 on Jackery today).",
+          "applies_if": null,
+          "also_in": [
+            {
+              "household": "demo",
+              "file": "households/demo/gear.json",
+              "key": "p024"
+            }
+          ],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "qty_rule": "1 per household; +1 per additional CPAP sleeper if you do not use a dedicated CPAP battery",
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw002",
+          "name": "Compact station alternative (268 Wh, LiFePO4)",
+          "generic_name": "268 Wh LiFePO4 power station",
+          "pick": "BLUETTI EB3A 600 W",
+          "rating": "4.7 (1,228)",
+          "year_qty": 1,
+          "add_more": "alternative, not additional",
+          "unit": "each",
+          "price": 198,
+          "est_cost": 198,
+          "best_store": "Outstanding Power",
+          "url": "https://outstandingpower.com/products/bluetti-eb3a-portable-power-station-600w-268wh",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "essential",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Lower-cost alternative to pw001 (no panel included). Long-life LiFePO4. Not counted in totals.",
+          "applies_if": null,
+          "also_in": [],
+          "alternative_to": "pw001",
+          "count_in_totals": false,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw003",
+          "name": "Mid-size power station (about 1 kWh) for two CPAPs, a 12 V fridge and fans",
+          "generic_name": "1,000 Wh power station",
+          "pick": "Jackery Explorer 1000 v2",
+          "rating": "4.6 (1,015)",
+          "year_qty": 1,
+          "add_more": "+1 for a second household sharing",
+          "unit": "each",
+          "price": 427.49,
+          "est_cost": 427.49,
+          "best_store": "ennoki",
+          "url": "https://ennoki.com/product/jackery-explorer-1000-v2-portable-power-station-1070wh-1500w-400w-solar-input/",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Price and link kept from the demo gear list p025. Outbound Power listed it at $559 (20% off $699) today; the $427.49 listing is cheaper, so hold off on the sale price. Save across two months of a $350 budget.",
+          "applies_if": null,
+          "also_in": [
+            {
+              "household": "demo",
+              "file": "households/demo/gear.json",
+              "key": "p025"
+            }
+          ],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "qty_rule": "size to the Wh/day total in sizing.formulas.daily_wh; 1 kWh covers 2 CPAP nights + fridge half-day",
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw004",
+          "name": "Mid-size alternative: EcoFlow RIVER 2 Pro (768 Wh, 800 W)",
+          "generic_name": "768 Wh LiFePO4 power station",
+          "pick": "EcoFlow RIVER 2 Pro",
+          "rating": "4.9 (242)",
+          "year_qty": 1,
+          "add_more": "alternative to pw003",
+          "unit": "each",
+          "price": 369,
+          "est_cost": 369,
+          "best_store": "EcoFlow",
+          "url": "https://us.ecoflow.com/products/river-2-pro-portable-power-station?variant=54320636198985",
+          "price_status": "sale",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Sale: $369 vs $529 list at EcoFlow today. Fast wall charge (about 70 min) helps between outages. Not counted in totals.",
+          "applies_if": null,
+          "also_in": [],
+          "alternative_to": "pw003",
+          "count_in_totals": false,
+          "price_checked": "2026-12-04",
+          "sale": {
+            "seller": "EcoFlow",
+            "sale_price": 369,
+            "was_price": 529,
+            "savings": 160,
+            "url": "https://us.ecoflow.com/products/river-2-pro-portable-power-station?variant=54320636198985",
+            "checked": "2026-12-04",
+            "price_status": "sale",
+            "notes": "EcoFlow.com listing showed 30% off $529 list on 2026-12-04; ProductSearch listing, not re-opened."
+          }
+        },
+        {
+          "key": "pw005",
+          "name": "Mid-size alternative: EcoFlow DELTA 3 Classic (1,024 Wh, 1,800 W)",
+          "generic_name": "1,024 Wh LiFePO4 power station",
+          "pick": "EcoFlow DELTA 3 Classic",
+          "rating": "4.8 (85)",
+          "year_qty": 1,
+          "add_more": "alternative to pw003",
+          "unit": "each",
+          "price": 459,
+          "est_cost": 459,
+          "best_store": "EcoFlow",
+          "url": "https://us.ecoflow.com/products/delta-3-classic-portable-power-station?variant=67639241736265",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Best Buy listed it at $479. Not counted in totals.",
+          "applies_if": null,
+          "also_in": [],
+          "alternative_to": "pw003",
+          "count_in_totals": false,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw006",
+          "name": "Mid-size alternative: Anker SOLIX C1000X Gen 2 (1,024 Wh, 2,000 W)",
+          "generic_name": "1,024 Wh LiFePO4 power station",
+          "pick": "Anker SOLIX C1000X Gen 2",
+          "rating": "4.8 (54)",
+          "year_qty": 1,
+          "add_more": "alternative to pw003",
+          "unit": "each",
+          "price": 549.99,
+          "est_cost": 549.99,
+          "best_store": "Outbound Power",
+          "url": "https://outboundpower.com/products/anker-solix-c1000x-gen-2-portable-power-station-1024wh-2000w-600w-solar-input",
+          "price_status": "sale",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Sale: $549.99 vs $800 list. Not counted in totals.",
+          "applies_if": null,
+          "also_in": [],
+          "alternative_to": "pw003",
+          "count_in_totals": false,
+          "price_checked": "2026-12-04",
+          "sale": {
+            "seller": "Outbound Power",
+            "sale_price": 549.99,
+            "was_price": 800,
+            "savings": 250.01,
+            "url": "https://outboundpower.com/products/anker-solix-c1000x-gen-2-portable-power-station-1024wh-2000w-600w-solar-input",
+            "checked": "2026-12-04",
+            "price_status": "sale",
+            "notes": "Outbound Power listing showed 31% off $800 on 2026-12-04; Solar Guys Pro also $549.99; RV Parts Giant $522.49 (not re-opened)."
+          }
+        },
+        {
+          "key": "pw007",
+          "name": "Large station (about 2 kWh) for fridge, freezer days and well-pump surge",
+          "generic_name": "2,048 Wh power station",
+          "pick": "EcoFlow DELTA 2 Max",
+          "rating": "4.8 (154)",
+          "year_qty": 1,
+          "add_more": "+ extra battery later",
+          "unit": "each",
+          "price": 1029,
+          "est_cost": 1029,
+          "best_store": "EcoFlow",
+          "url": "https://us.ecoflow.com/products/delta-2-max-portable-power-station?variant=54615943512137",
+          "price_status": "sale",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "full_self_sufficiency",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Sale: $1,029 vs $1,299 list. 2,400 W output; check a well pump surge before relying on it.",
+          "applies_if": {
+            "question": "water_source",
+            "in": [
+              "well",
+              "both"
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04",
+          "sale": {
+            "seller": "EcoFlow",
+            "sale_price": 1029,
+            "was_price": 1299,
+            "savings": 270,
+            "url": "https://us.ecoflow.com/products/delta-2-max-portable-power-station?variant=54615943512137",
+            "checked": "2026-12-04",
+            "price_status": "sale",
+            "notes": "EcoFlow.com listing showed 20% off $1,299 on 2026-12-04; ProductSearch listing, not re-opened."
+          }
+        },
+        {
+          "key": "pw008",
+          "name": "12 V 100 Ah LiFePO4 battery for a fixed solar bank (self-heating)",
+          "generic_name": "12 V 100 Ah LiFePO4 deep-cycle battery",
+          "pick": "Renogy Core Mini 12 V 100 Ah DuoHeat",
+          "rating": "4.9 (163)",
+          "year_qty": 1,
+          "add_more": "+1 per extra day of storage",
+          "unit": "each",
+          "price": 356.99,
+          "est_cost": 356.99,
+          "best_store": "Renogy",
+          "url": "https://www.renogy.com/products/duoheat-tech-core-mini-12v-100ah-lithium-iron-phosphate-battery?variant=43178667442291",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "full_self_sufficiency",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "1.28 kWh nominal. ResMed advises a deep-cycle battery with its DC/DC converter. Self-heating helps in a VA winter. Needs a controller, fuse and wiring (see Solar panels and Maintenance).",
+          "applies_if": {
+            "question": "own_or_rent",
+            "in": [
+              "own",
+              "family_land"
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw009",
+          "name": "1,000 W pure sine inverter with UPS transfer for the 12 V bank",
+          "generic_name": "1,000 W pure sine wave inverter, 12 V",
+          "pick": "Renogy 1,000 W Pure Sine with UPS transfer switch",
+          "rating": "4.7 (19)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 269.99,
+          "est_cost": 269.99,
+          "best_store": "Renogy",
+          "url": "https://www.renogy.com/products/1000w-12v-pure-sine-wave-inverter-with-ups-transfer-switch-and-built-in-bluetooth?variant=43178657448051",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "full_self_sufficiency",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "For a fixed 12 V bank. ResMed prefers a DC/DC converter over an inverter for CPAP; use the inverter for lamps, a fridge or tools.",
+          "applies_if": {
+            "question": "own_or_rent",
+            "in": [
+              "own",
+              "family_land"
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "category": "Solar panels and cabling",
+      "category_filter": "power_and_light",
+      "note": "Panels and cabling to recharge stations and 12 V banks. Match plug type and voltage to your station (Anderson, XT60, DC8020 or MC4).",
+      "items": [
+        {
+          "key": "pw010",
+          "name": "Foldable 100 W panels (check plug and voltage match your station)",
+          "generic_name": "100 W flexible solar panel",
+          "pick": "Renogy 100 W flexible panel",
+          "rating": "4.8 (100)",
+          "year_qty": 2,
+          "add_more": "+1 per extra station",
+          "unit": "each",
+          "price": 149.99,
+          "est_cost": 299.98,
+          "best_store": "Renogy",
+          "url": "https://www.renogy.com/products/100-watt-12-volt-flexible-monocrystalline-solar-panel",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Price and link kept from the demo gear list p026. Pw001 already includes one 100 W panel.",
+          "applies_if": null,
+          "also_in": [
+            {
+              "household": "demo",
+              "file": "households/demo/gear.json",
+              "key": "p026"
+            }
+          ],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "qty_rule": "panel watts = daily_wh / (peak_sun_hours x 0.75)",
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw011",
+          "name": "160 W portable panel for EcoFlow stations",
+          "generic_name": "160 W portable folding solar panel",
+          "pick": "EcoFlow 160 W portable panel",
+          "rating": "4.7 (271)",
+          "year_qty": 1,
+          "add_more": "alternative to pw010 for EcoFlow owners",
+          "unit": "each",
+          "price": 152.14,
+          "est_cost": 152.14,
+          "best_store": "326 Energy",
+          "url": "https://326energy.com/product/ecoflow-160w",
+          "price_status": "sale",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Sale: $152.14 vs $179 list. Fits EcoFlow stations (pw004, pw005, pw007). Not counted in totals.",
+          "applies_if": null,
+          "also_in": [],
+          "alternative_to": "pw010",
+          "count_in_totals": false,
+          "price_checked": "2026-12-04",
+          "sale": {
+            "seller": "326 Energy",
+            "sale_price": 152.14,
+            "was_price": 179,
+            "savings": 26.86,
+            "url": "https://326energy.com/product/ecoflow-160w",
+            "checked": "2026-12-04",
+            "price_status": "sale",
+            "notes": "326 Energy listing showed 15% off $179 on 2026-12-04; FireFold lists it at $278.86 (not re-opened)."
+          }
+        },
+        {
+          "key": "pw012",
+          "name": "100 W rigid panel kit with charge controller for a fixed 12 V bank",
+          "generic_name": "100 W rigid solar panel kit with charge controller",
+          "pick": "Renogy 100 W 12 V kit",
+          "rating": "4.1 (9)",
+          "year_qty": 2,
+          "add_more": "+1 panel per 400 Wh/day needed",
+          "unit": "each",
+          "price": 159.99,
+          "est_cost": 319.98,
+          "best_store": "Renogy",
+          "url": "https://www.renogy.com/products/100w-12v-solar-panel-kit?variant=45276322660467",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "full_self_sufficiency",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Few reviews returned. Buy the kit that matches your battery chemistry and confirm the controller supports LiFePO4.",
+          "applies_if": {
+            "question": "own_or_rent",
+            "in": [
+              "own",
+              "family_land"
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw013",
+          "name": "Solar extension cable, 10 AWG MC4 pair, 25 ft (put panels in sun, station in the shade)",
+          "generic_name": "10 AWG MC4 solar extension cable, 25 ft",
+          "pick": "Off Grid Gear 2 Go EXMC4-10-25",
+          "rating": "5.0 (1)",
+          "year_qty": 1,
+          "add_more": "+1 per extra panel run",
+          "unit": "each",
+          "price": 42.99,
+          "est_cost": 42.99,
+          "best_store": "Off Grid Gear 2 Go",
+          "url": "https://www.offgridgear2go.com/products/copy-of-exmc4-10-10-mc4-solar-extension-cable-pair-10-gauge-10-feet-1?variant=32484622565447",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Few reviews returned. Spare MC4 cable also covers the maintenance list.",
+          "applies_if": null,
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "qty_rule": "1 per panel run over 10 ft",
+          "price_checked": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "category": "CPAP power",
+      "category_filter": "medical",
+      "note": "Batteries, cable kits and DC converters keyed to each CPAP make and model (questions: cpaps[].cpap_make / cpap_model / cpap_humidifier). Turn the humidifier and heated tube off on battery: it multiplies the draw.",
+      "items": [
+        {
+          "key": "pw020",
+          "name": "Dedicated CPAP battery for the first machine (24 V, 95 Wh; ResMed AirSense 10 cable included)",
+          "generic_name": "95 Wh 24 V CPAP backup battery",
+          "pick": "Medistrom Pilot-24 Lite",
+          "rating": "4.6 (66)",
+          "year_qty": 1,
+          "add_more": "+1 per additional CPAP user",
+          "unit": "each",
+          "price": 335,
+          "est_cost": 335,
+          "best_store": "CPAP Ninja",
+          "url": "https://www.cpapninja.com/products/backup-power-supply-cpap-battery-pilot-24-lite-medistrom",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "essential",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Price and link kept from the demo gear list p055 (CPAP Ninja $335 re-seen today). $314 at 1800cpap.com was seen earlier and not re-checked. 95 Wh is about one night dry (humidifier and heated tube off). AirSense 10 and AirMini cables are in the box; AirSense 11 needs pw022. For 12 V Philips DreamStation machines use pw024 instead.",
+          "applies_if": {
+            "question": "has_cpap",
+            "equals": true
+          },
+          "also_in": [
+            {
+              "household": "demo",
+              "file": "households/demo/gear.json",
+              "key": "p055"
+            }
+          ],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "qty_rule": "1 per CPAP user",
+          "price_checked": "2026-12-04",
+          "capacity_wh": 95
+        },
+        {
+          "key": "pw021",
+          "name": "Second CPAP battery (two users, or a spare to rotate)",
+          "generic_name": "95 Wh 24 V CPAP backup battery",
+          "pick": "Medistrom Pilot-24 Lite",
+          "rating": "4.6 (66)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 335,
+          "est_cost": 335,
+          "best_store": "CPAP Ninja",
+          "url": "https://www.cpapninja.com/products/backup-power-supply-cpap-battery-pilot-24-lite-medistrom",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Kept from the demo gear list p056. Counted only when 2 or more people use CPAP.",
+          "applies_if": {
+            "question": "cpaps",
+            "count_gte": 2
+          },
+          "also_in": [
+            {
+              "household": "demo",
+              "file": "households/demo/gear.json",
+              "key": "p056"
+            }
+          ],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw022",
+          "name": "AirSense 11 cable kit for the Pilot-24 Lite (not in the box)",
+          "generic_name": "CPAP battery cable kit for ResMed AirSense 11",
+          "pick": "Medistrom AirSense 11 adapter kit for Pilot-24 Lite",
+          "rating": "4.8 (22)",
+          "year_qty": 1,
+          "add_more": "+1 per AirSense 11",
+          "unit": "each",
+          "price": 25,
+          "est_cost": 25,
+          "best_store": "1800cpap.com",
+          "url": "https://1800cpap.com/products/medistrom-pilot-24-lite-battery-cable-for-airsense-11",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "essential",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Only for AirSense 11 machines. Sleeplay also $25; RespShop $29.",
+          "applies_if": {
+            "all_of": [
+              {
+                "question": "has_cpap",
+                "equals": true
+              },
+              {
+                "question": "cpaps",
+                "field": "cpap_model",
+                "contains_any": [
+                  "AirSense 11",
+                  "AirCurve 11"
+                ]
+              }
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "qty_rule": "1 per AirSense 11",
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw023",
+          "name": "Spare AirSense 10 cable for the Pilot-24 Lite",
+          "generic_name": "CPAP battery cable kit for ResMed AirSense 10",
+          "pick": "Medistrom AirSense 10 kit for Pilot-24 Lite",
+          "rating": "3.0 (2)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 25,
+          "est_cost": 25,
+          "best_store": "Sleeplay",
+          "url": "https://sleeplay.com/products/resmed-airsense-10-kit-for-pilot-24-lite?variant=43290106888323",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "A first cable ships with the Pilot-24 Lite; this is a spare. Few reviews returned.",
+          "applies_if": {
+            "all_of": [
+              {
+                "question": "has_cpap",
+                "equals": true
+              },
+              {
+                "question": "cpaps",
+                "field": "cpap_model",
+                "contains_any": [
+                  "AirSense 10",
+                  "AirCurve 10"
+                ]
+              }
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw024",
+          "name": "12 V CPAP battery for Philips DreamStation machines (use instead of pw020)",
+          "generic_name": "CPAP backup battery, 12 V",
+          "pick": "Medistrom Pilot-12 Lite",
+          "rating": "4.9 (349 ratings, SleepRestfully)",
+          "year_qty": 1,
+          "add_more": "+1 per DreamStation user",
+          "unit": "each",
+          "price": 339,
+          "est_cost": 339,
+          "best_store": "Heartwell Medical",
+          "url": "https://heartwellmed.com/products/medistrom-p12mplbp1-medistrom-pilot-12-lite-backup-power-supply-cpap-battery",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "essential",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Alternative to pw020 for 12 V Philips Respironics machines. Confirm your exact model on the maker compatibility chart. Not counted in totals.",
+          "applies_if": {
+            "all_of": [
+              {
+                "question": "has_cpap",
+                "equals": true
+              },
+              {
+                "question": "cpaps",
+                "field": "cpap_make",
+                "contains_any": [
+                  "Philips",
+                  "Respironics"
+                ]
+              }
+            ]
+          },
+          "also_in": [],
+          "alternative_to": "pw020",
+          "count_in_totals": false,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw025",
+          "name": "DreamStation 2 cable for the Pilot-12 Lite",
+          "generic_name": "CPAP battery cable kit for Philips DreamStation 2",
+          "pick": "Medistrom DreamStation 2 cable for Pilot-12 Lite",
+          "rating": "4.6 (16)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 5.99,
+          "est_cost": 5.99,
+          "best_store": "CPAPXchange",
+          "url": "https://cpapx.com/products/dreamstation-2-adapter-cable-for-pilot-12-lite-cpap-battery-packs?variant=42489206636700",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "essential",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Sleeplay lists it at $15. Original DreamStation (1) may need a different cable: confirm. Not counted in totals (goes with pw024).",
+          "applies_if": {
+            "all_of": [
+              {
+                "question": "has_cpap",
+                "equals": true
+              },
+              {
+                "question": "cpaps",
+                "field": "cpap_model",
+                "contains_any": [
+                  "DreamStation"
+                ]
+              }
+            ]
+          },
+          "also_in": [],
+          "alternative_to": "pw020",
+          "count_in_totals": false,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw026",
+          "name": "DC cord to run a DreamStation from a power station 12 V port or a car",
+          "generic_name": "12 V DC power cord for Philips DreamStation",
+          "pick": "Pwron 12 V car cord for DreamStation (80 W, 6.67 A)",
+          "rating": "",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 23.99,
+          "est_cost": 23.99,
+          "best_store": "Pwron",
+          "url": "https://www.pwronusa.com/products/12v-car-dc-power-cord-for-philips-dreamstation-80w-cpap-12v-6-67a-auto-charger?variant=41670565494864",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Third-party part; confirm it matches your DreamStation generation before buying.",
+          "applies_if": {
+            "all_of": [
+              {
+                "question": "has_cpap",
+                "equals": true
+              },
+              {
+                "question": "cpaps",
+                "field": "cpap_make",
+                "contains_any": [
+                  "Philips",
+                  "Respironics"
+                ]
+              }
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw027",
+          "name": "DC converter so an AirSense 10 can run from a 12 V battery, car or power station DC port",
+          "generic_name": "ResMed AirSense 10 DC/DC converter",
+          "pick": "ResMed Air10 DC converter",
+          "rating": "",
+          "year_qty": 1,
+          "add_more": "+1 per AirSense 10",
+          "unit": "each",
+          "price": 95,
+          "est_cost": 95,
+          "best_store": "USA Medical Supply",
+          "url": "https://usamedicalsupply.com/products/resmed-air10-dc-converter-1?variant=43514375110896",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "ResMed recommends a DC/DC converter over an inverter for CPAP. CPAP Ninja lists it at $125.",
+          "applies_if": {
+            "all_of": [
+              {
+                "question": "has_cpap",
+                "equals": true
+              },
+              {
+                "question": "cpaps",
+                "field": "cpap_model",
+                "contains_any": [
+                  "AirSense 10",
+                  "AirCurve 10"
+                ]
+              }
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw028",
+          "name": "DC converter so an AirSense 11 can run from a 12 V or 24 V battery, car or station",
+          "generic_name": "ResMed AirSense 11 DC/DC converter",
+          "pick": "ResMed AirSense 11 DC/DC converter",
+          "rating": "4.8 (20)",
+          "year_qty": 1,
+          "add_more": "+1 per AirSense 11",
+          "unit": "each",
+          "price": 95,
+          "est_cost": 95,
+          "best_store": "1800cpap.com",
+          "url": "https://1800cpap.com/products/airsense-11-series-dc-converter",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "ResMed says the converter accepts 12 V or 24 V and supports the heated humidifier; it shuts off below 10.5 V (12 V battery). RespShop $96.75.",
+          "applies_if": {
+            "all_of": [
+              {
+                "question": "has_cpap",
+                "equals": true
+              },
+              {
+                "question": "cpaps",
+                "field": "cpap_model",
+                "contains_any": [
+                  "AirSense 11",
+                  "AirCurve 11"
+                ]
+              }
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw029",
+          "name": "DC converter for a ResMed AirMini (travel or backup)",
+          "generic_name": "ResMed AirMini DC converter",
+          "pick": "ResMed AirMini DC converter",
+          "rating": "4.8 (54)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 89,
+          "est_cost": 89,
+          "best_store": "The CPAP Shop",
+          "url": "https://www.thecpapshop.com/products/resmed-airmini-dc-converter",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Price and link kept from the demo gear list p057. Only if the machine is an AirMini.",
+          "applies_if": {
+            "all_of": [
+              {
+                "question": "has_cpap",
+                "equals": true
+              },
+              {
+                "question": "cpaps",
+                "field": "cpap_model",
+                "contains_any": [
+                  "AirMini"
+                ]
+              }
+            ]
+          },
+          "also_in": [
+            {
+              "household": "demo",
+              "file": "households/demo/gear.json",
+              "key": "p057"
+            }
+          ],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw030",
+          "name": "12 V DC charger so the CPAP battery recharges from a car, station or solar bank",
+          "generic_name": "DC charger for Pilot CPAP battery",
+          "pick": "Medistrom DC charger for Pilot-24 Lite or Pilot-12 Lite",
+          "rating": "5.0 (3)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 35,
+          "est_cost": 35,
+          "best_store": "The CPAP Shop",
+          "url": "https://www.thecpapshop.com/products/dc-charger-for-pilot-24-lite-or-pilot-12-lite-battery?variant=50519237656804",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Lets you recharge the CPAP battery from solar without an AC outlet.",
+          "applies_if": {
+            "question": "has_cpap",
+            "equals": true
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw031",
+          "name": "Larger CPAP lithium battery bank for multi-night grid-down use",
+          "generic_name": "multi-night CPAP lithium battery bank",
+          "pick": "EXP Pro lithium battery bank (EXP48 Pro / EXP96 Pro)",
+          "rating": "4.4 (151)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 399,
+          "est_cost": 399,
+          "best_store": "cpap.com",
+          "url": "https://www.cpap.com/products/exp-pro-lithium-ion-phosphate-battery-bank?variant=49040392978748",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "full_self_sufficiency",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Price shown is the starting listing; the bigger EXP96 Pro costs more. Confirm which cable your machine needs.",
+          "applies_if": {
+            "question": "has_cpap",
+            "equals": true
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw032",
+          "name": "Distilled water for the humidifier, stored and rotated (needed when the power is on)",
+          "generic_name": "distilled water, 1 gal",
+          "pick": "Any grocery-store distilled gallon; rotate",
+          "rating": "",
+          "year_qty": 12,
+          "add_more": "+12 per extra humidifier user",
+          "unit": "each",
+          "price": null,
+          "est_cost": null,
+          "best_store": "Local grocery",
+          "url": "",
+          "price_status": "not_priced",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "essential",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Kept from the demo gear list p060. Not needed on battery (humidifier off).",
+          "applies_if": {
+            "question": "cpaps",
+            "field": "cpap_humidifier",
+            "in": [
+              "unheated",
+              "heated"
+            ]
+          },
+          "also_in": [
+            {
+              "household": "demo",
+              "file": "households/demo/gear.json",
+              "key": "p060"
+            }
+          ],
+          "alternative_to": null,
+          "count_in_totals": true
+        },
+        {
+          "key": "pw033",
+          "name": "No-power sleep plan: talk to the sleep doctor about sleeping elevated, side-sleeping or a mandibular device",
+          "generic_name": "sleep-doctor plan for nights without CPAP power",
+          "pick": "Sleep doctor conversation (no purchase)",
+          "rating": "",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": null,
+          "est_cost": null,
+          "best_store": "",
+          "url": "",
+          "price_status": "not_priced",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "essential",
+          "scenario": "no_power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Do not skip therapy on advice from a web page. Ask the prescriber what is safe for each person for 1-3 nights without power.",
+          "applies_if": {
+            "question": "has_cpap",
+            "equals": true
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true
+        }
+      ]
+    },
+    {
+      "category": "Fuel generators",
+      "category_filter": "power_and_light",
+      "note": "Gasoline and dual-fuel (gasoline plus propane) generators. Outdoors only, 20 feet or more from the home. Look for CO shut-off and UL 2201 models (CPSC).",
+      "items": [
+        {
+          "key": "pw040",
+          "name": "Quiet inverter generator for CPAP, fridge and lights (2,500 W dual fuel)",
+          "generic_name": "2,500 W dual-fuel inverter generator",
+          "pick": "Champion 2500 W Dual Fuel Inverter with CO Shield",
+          "rating": "4.4 (28)",
+          "year_qty": 1,
+          "add_more": "+1 for a second household sharing",
+          "unit": "each",
+          "price": 488.6,
+          "est_cost": 488.6,
+          "best_store": "Champion HSB Dealer Store",
+          "url": "https://dealerstore.championpowerequipment.com/products/2500w-dual-fuel-inverter-with-co-shield%C2%AE?variant=43106837397551",
+          "price_status": "sale",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Sale: $488.60 vs $649 list. Propane keeps for years; gasoline needs stabilizer. CO shut-off. Camping World listed $399 (not re-opened).",
+          "applies_if": {
+            "any_of": [
+              {
+                "question": "power_already_owned",
+                "includes_any": [
+                  "gas_generator",
+                  "propane_or_dual_fuel_generator"
+                ]
+              },
+              {
+                "question": "scenario_focus",
+                "in": [
+                  "power",
+                  "both"
+                ]
+              }
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "qty_rule": "running watts of all loads + 25% headroom; see sizing.formulas.generator_watts",
+          "price_checked": "2026-12-04",
+          "sale": {
+            "seller": "Champion HSB Dealer Store",
+            "sale_price": 488.6,
+            "was_price": 649,
+            "savings": 160.4,
+            "url": "https://dealerstore.championpowerequipment.com/products/2500w-dual-fuel-inverter-with-co-shield%C2%AE?variant=43106837397551",
+            "checked": "2026-12-04",
+            "price_status": "sale",
+            "notes": "Champion dealer store listing showed 24% off $649 on 2026-12-04; Home Depot $579, FactoryPure $569 (not re-opened)."
+          }
+        },
+        {
+          "key": "pw041",
+          "name": "Bigger dual-fuel generator for a freezer, well pump or transfer switch (3,500 W)",
+          "generic_name": "3,500 W dual-fuel generator",
+          "pick": "Champion 3500 W dual fuel, wireless start",
+          "rating": "4.8 (5)",
+          "year_qty": 1,
+          "add_more": "upsize alternative to pw040",
+          "unit": "each",
+          "price": 589,
+          "est_cost": 589,
+          "best_store": "Norwall",
+          "url": "https://norwall.com/products/champion-generator-3500-watt-portable-with-remote-start-co-shield-201489/",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "full_self_sufficiency",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Price and link kept from the demo gear list p031. If you buy this, skip pw040. Not counted in totals.",
+          "applies_if": null,
+          "also_in": [
+            {
+              "household": "demo",
+              "file": "households/demo/gear.json",
+              "key": "p031"
+            }
+          ],
+          "alternative_to": "pw040",
+          "count_in_totals": false,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw042",
+          "name": "Quiet 4,500 W dual-fuel inverter generator (step-up alternative)",
+          "generic_name": "4,500 W dual-fuel inverter generator",
+          "pick": "WEN DF450i",
+          "rating": "5.0 (1)",
+          "year_qty": 1,
+          "add_more": "upsize alternative to pw040",
+          "unit": "each",
+          "price": 699.99,
+          "est_cost": 699.99,
+          "best_store": "WEN",
+          "url": "https://wenproducts.com/products/wen-df450i-super-quiet-4500-watt-dual-fuel-rv-ready-portable-inverter-generator-with-fuel-shut-off?variant=50087565066515",
+          "price_status": "sale",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "full_self_sufficiency",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Sale: $699.99 vs $829.77 list. Very few reviews returned. Not counted in totals.",
+          "applies_if": null,
+          "also_in": [],
+          "alternative_to": "pw040",
+          "count_in_totals": false,
+          "price_checked": "2026-12-04",
+          "sale": {
+            "seller": "WEN",
+            "sale_price": 699.99,
+            "was_price": 829.77,
+            "savings": 129.78,
+            "url": "https://wenproducts.com/products/wen-df450i-super-quiet-4500-watt-dual-fuel-rv-ready-portable-inverter-generator-with-fuel-shut-off?variant=50087565066515",
+            "checked": "2026-12-04",
+            "price_status": "sale",
+            "notes": "WEN listing showed 15% off $829.77 on 2026-12-04; ProductSearch listing, not re-opened."
+          }
+        },
+        {
+          "key": "pw043",
+          "name": "Whole-house open-frame generator (7,500 W dual fuel, electric start)",
+          "generic_name": "7,500 W dual-fuel portable generator",
+          "pick": "Champion 7500 W dual fuel electric start",
+          "rating": "4.5 (2)",
+          "year_qty": 1,
+          "add_more": "upsize alternative to pw040",
+          "unit": "each",
+          "price": 898,
+          "est_cost": 898,
+          "best_store": "Core Ranger",
+          "url": "https://shop.coreranger.com/product/champion-power-equipment-9375-7500-watt-electric-start-dual-fuel-portable-generator-with-free-3-year-331628287",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "full_self_sufficiency",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "For a transfer switch or interlock feeding a whole panel. Very few reviews returned; louder and thirstier than an inverter. Not counted in totals.",
+          "applies_if": {
+            "question": "own_or_rent",
+            "in": [
+              "own",
+              "family_land"
+            ]
+          },
+          "also_in": [],
+          "alternative_to": "pw040",
+          "count_in_totals": false,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw044",
+          "name": "20-lb propane tank, refilled locally (never fill indoors)",
+          "generic_name": "20 lb propane cylinder (refill)",
+          "pick": "Refill at Walmart, Tractor Supply or a propane dealer",
+          "rating": "",
+          "year_qty": 2,
+          "add_more": "+1 per week of runtime",
+          "unit": "each",
+          "price": null,
+          "est_cost": null,
+          "best_store": "Local",
+          "url": "",
+          "price_status": "not_priced",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Kept from the demo gear list p017. Needed for dual-fuel generators and propane heaters.",
+          "applies_if": {
+            "any_of": [
+              {
+                "question": "power_already_owned",
+                "includes_any": [
+                  "gas_generator",
+                  "propane_or_dual_fuel_generator"
+                ]
+              },
+              {
+                "question": "scenario_focus",
+                "in": [
+                  "power",
+                  "both"
+                ]
+              }
+            ]
+          },
+          "also_in": [
+            {
+              "household": "demo",
+              "file": "households/demo/gear.json",
+              "key": "p017"
+            }
+          ],
+          "alternative_to": null,
+          "count_in_totals": true
+        }
+      ]
+    },
+    {
+      "category": "Transfer switch, inlet and heavy cords",
+      "category_filter": "power_and_light",
+      "note": "Connecting a generator to the house. Installation by a licensed electrician; a permit is usually required; never backfeed through a wall outlet. These are separate lines on purpose.",
+      "items": [
+        {
+          "key": "pw050",
+          "name": "Manual transfer switch, 6-circuit, 30 A (installed by an electrician)",
+          "generic_name": "30 A 6-circuit manual transfer switch",
+          "pick": "Reliance Controls 306A Pro/Tran",
+          "rating": "4.7 (17)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 299,
+          "est_cost": 299,
+          "best_store": "Home Depot",
+          "url": "https://www.homedepot.com/p/Reliance-Controls-30-Amp-6-Circuit-Manual-Transfer-Switch-306A/206499418",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "full_self_sufficiency",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Needs a generator of about 3,000 W or more (pw041). Electrician labor not priced.",
+          "applies_if": {
+            "question": "own_or_rent",
+            "in": [
+              "own",
+              "family_land"
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw051",
+          "name": "Interlock kit (cheaper panel-based alternative; panel brand specific)",
+          "generic_name": "generator interlock kit for breaker panel",
+          "pick": "GenInterlock SD-200A (Square D QO and Homeline panels)",
+          "rating": "5.0 (1)",
+          "year_qty": 1,
+          "add_more": "alternative to pw050",
+          "unit": "each",
+          "price": 49.95,
+          "est_cost": 49.95,
+          "best_store": "Generator Factory Outlet",
+          "url": "https://www.generatorfactoryoutlet.com/products/generator-interlock-kit-sd-200a-150-200-amp-panels-square-d-qo-and-homeline?variant=39372863111212",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "full_self_sufficiency",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Fits only certain panels. Check your panel brand first; electrician and permit apply. Not counted in totals.",
+          "applies_if": {
+            "question": "own_or_rent",
+            "in": [
+              "own",
+              "family_land"
+            ]
+          },
+          "also_in": [],
+          "alternative_to": "pw050",
+          "count_in_totals": false,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw052",
+          "name": "30 A power inlet box with generator cord (L14-30)",
+          "generic_name": "30 A generator power inlet box with cord kit",
+          "pick": "CircleCord 15 ft 30 A cord and inlet box",
+          "rating": "4.8 (1,142)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 131.99,
+          "est_cost": 131.99,
+          "best_store": "CircleCord",
+          "url": "https://circlecords.com/products/circlecord-4-prong-15-feet-30-amp-generator-extension-cord-and-inlet-box-with-locking-connector-heavy-duty-nema-l14-30pl14-30r-125250v-7500w-10-gauge-sjtw-generator-to-house-power-cord?variant=49732163338482",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "full_self_sufficiency",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Goes with pw050 or pw051. Mount the inlet outside, with the generator 20 ft or more away (pw053 for the extra length).",
+          "applies_if": {
+            "question": "own_or_rent",
+            "in": [
+              "own",
+              "family_land"
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw053",
+          "name": "Longer 30 A generator cord (25 ft) so the generator sits 20 ft from the house",
+          "generic_name": "30 A generator extension cord, 25 ft, L14-30",
+          "pick": "oviitech 25 ft L14-30P/R",
+          "rating": "4.9 (9)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 66.99,
+          "est_cost": 66.99,
+          "best_store": "Newegg (Oviitech)",
+          "url": "https://www.newegg.com/p/0PY-00X2-00013",
+          "price_status": "sale",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "full_self_sufficiency",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Sale: $66.99 vs $82. Few reviews returned. Not counted in totals (optional length).",
+          "applies_if": {
+            "question": "own_or_rent",
+            "in": [
+              "own",
+              "family_land"
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": false,
+          "price_checked": "2026-12-04",
+          "sale": {
+            "seller": "Newegg (Oviitech)",
+            "sale_price": 66.99,
+            "was_price": 82,
+            "savings": 15.01,
+            "url": "https://www.newegg.com/p/0PY-00X2-00013",
+            "checked": "2026-12-04",
+            "price_status": "sale",
+            "notes": "Newegg listing showed 18% off $82 on 2026-12-04; ProductSearch listing, not re-opened."
+          }
+        },
+        {
+          "key": "pw054",
+          "name": "Heavy-duty outdoor extension cords, 12/3, 50 ft (generator to appliances)",
+          "generic_name": "12-gauge 50 ft outdoor extension cord (SJTW)",
+          "pick": "Southwire 12/3 SJTW 50 ft",
+          "rating": "5.0 (1)",
+          "year_qty": 2,
+          "add_more": "+1 per extra room",
+          "unit": "each",
+          "price": 57.65,
+          "est_cost": 115.3,
+          "best_store": "Toolup",
+          "url": "https://toolup.com/products/southwire-529-50-extension-cord-12-3-gauge-sjtw-outdoor-15a-orange-color?variant=47691334058275",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Few reviews returned. Do not use thin indoor cords on a generator.",
+          "applies_if": {
+            "any_of": [
+              {
+                "question": "power_already_owned",
+                "includes_any": [
+                  "gas_generator",
+                  "propane_or_dual_fuel_generator"
+                ]
+              },
+              {
+                "question": "scenario_focus",
+                "in": [
+                  "power",
+                  "both"
+                ]
+              }
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw055",
+          "name": "Triple-tap generator distribution cord, 12-gauge, 50 ft",
+          "generic_name": "12-gauge triple-tap extension cord, 50 ft",
+          "pick": "DuroMax XPC12050C",
+          "rating": "4.3 (7)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 69.99,
+          "est_cost": 69.99,
+          "best_store": "DuroMax",
+          "url": "https://www.duromaxpower.com/products/duromax-xpc12050c-50-foot-12-gauge-triple-tap-extension-power-cord?variant=41452695126193",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Feeds three loads from one outlet. Few reviews returned. Optional; not counted in totals.",
+          "applies_if": {
+            "any_of": [
+              {
+                "question": "power_already_owned",
+                "includes_any": [
+                  "gas_generator",
+                  "propane_or_dual_fuel_generator"
+                ]
+              },
+              {
+                "question": "scenario_focus",
+                "in": [
+                  "power",
+                  "both"
+                ]
+              }
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": false,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw056",
+          "name": "Everyday extension cords and power strips (indoor and outdoor, general purpose)",
+          "generic_name": "extension cords, general purpose",
+          "pick": "Existing household cords",
+          "rating": "",
+          "year_qty": 3,
+          "add_more": "",
+          "unit": "each",
+          "price": null,
+          "est_cost": null,
+          "best_store": "",
+          "url": "",
+          "price_status": "not_priced",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "essential",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Reported owned, confirm. Marked owned for Example Town only.",
+          "applies_if": null,
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "already_have_by_household": {
+            "demo": true
+          },
+          "already_have_note": "reported owned, confirm"
+        }
+      ]
+    },
+    {
+      "category": "Small device charging, batteries and lighting",
+      "category_filter": "power_and_light",
+      "note": "Phones, radios, lanterns and rechargeable batteries: the cheapest layer of backup power.",
+      "items": [
+        {
+          "key": "pw060",
+          "name": "Rechargeable AA batteries, 16-pack (needs a charger)",
+          "generic_name": "rechargeable AA batteries, 16-pack",
+          "pick": "Panasonic eneloop AA",
+          "rating": "5.0 (17)",
+          "year_qty": 2,
+          "add_more": "+1 pack per extra adult",
+          "unit": "each",
+          "price": 57.95,
+          "est_cost": 115.9,
+          "best_store": "Battery Junction",
+          "url": "https://www.batteryjunction.com/products/eneloop-sec-hr3u16n-16aa",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "essential",
+          "scenario": "both",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Kept from the demo gear list p027.",
+          "applies_if": null,
+          "also_in": [
+            {
+              "household": "demo",
+              "file": "households/demo/gear.json",
+              "key": "p027"
+            }
+          ],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw061",
+          "name": "Smart charger for AA and AAA rechargeables (USB-powered options run off a station)",
+          "generic_name": "AA/AAA rechargeable battery charger",
+          "pick": "Panasonic eneloop BQ-CC55",
+          "rating": "4.9 (97)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 45.39,
+          "est_cost": 45.39,
+          "best_store": "Grooves-Inc",
+          "url": "https://www.grooves-inc.com/eneloop-panasonic-charger-smart-quick-cc55-2000-eneloop-hardware-electronic-pZZa1-2100623037.html",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "essential",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "The charger is the missing piece for pw060.",
+          "applies_if": null,
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw062",
+          "name": "Power bank, 20,000 mAh, USB-C (phones, radios, fans, lanterns)",
+          "generic_name": "20,000 mAh USB-C power bank",
+          "pick": "Anker Zolo 20K 45 W",
+          "rating": "5.0 (3)",
+          "year_qty": 2,
+          "add_more": "+1 per adult",
+          "unit": "each",
+          "price": 45.99,
+          "est_cost": 91.98,
+          "best_store": "Best Buy",
+          "url": "https://www.bestbuy.com/product/anker-zolo-power-bank-20000mah-45w-max-fast-portable-charger-black/JJ858RG7GZ/sku/12165080",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "essential",
+          "scenario": "both",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Few reviews returned for this model; Anker Prime 20K (4.7 from 567 reviews) is $179.99.",
+          "applies_if": null,
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "qty_rule": "1 per adult + 1 spare",
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw063",
+          "name": "Rechargeable lantern",
+          "generic_name": "rechargeable LED lantern",
+          "pick": "Black Diamond Moji R+",
+          "rating": "4.8 (44)",
+          "year_qty": 2,
+          "add_more": "+1 per extra room",
+          "unit": "each",
+          "price": 49.95,
+          "est_cost": 99.9,
+          "best_store": "Black Diamond",
+          "url": "https://blackdiamondequipment.com/products/moji-r-rechargeable-lantern",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "essential",
+          "scenario": "both",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Kept from the demo gear list p028.",
+          "applies_if": null,
+          "also_in": [
+            {
+              "household": "demo",
+              "file": "households/demo/gear.json",
+              "key": "p028"
+            }
+          ],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw064",
+          "name": "Headlamp, one per adult",
+          "generic_name": "LED headlamp, rechargeable or AAA",
+          "pick": "Petzl Tikka",
+          "rating": "4.6 (794)",
+          "year_qty": 2,
+          "add_more": "+1 per extra adult",
+          "unit": "each",
+          "price": 29.99,
+          "est_cost": 59.98,
+          "best_store": "Redding Sports",
+          "url": "https://www.reddingsportsltd.com/tikka-headlamp-68832938.html",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "essential",
+          "scenario": "both",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Kept from the demo gear list p030.",
+          "applies_if": null,
+          "also_in": [
+            {
+              "household": "demo",
+              "file": "households/demo/gear.json",
+              "key": "p030"
+            }
+          ],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw065",
+          "name": "Solar inflatable lantern (kid-safe, no cords, no flame)",
+          "generic_name": "solar inflatable LED lantern",
+          "pick": "MPOWERD Luci Color",
+          "rating": "4.7 (143)",
+          "year_qty": 2,
+          "add_more": "+1 per child",
+          "unit": "each",
+          "price": 29.99,
+          "est_cost": 59.98,
+          "best_store": "Andy Thornal Company",
+          "url": "https://www.andythornal.com/products/lucisolarlantern?variant=43587657662708",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "both",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "A safe night light for the child.",
+          "applies_if": {
+            "question": "members",
+            "field": "member_is_child",
+            "equals": true
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw066",
+          "name": "Spare lantern",
+          "generic_name": "rechargeable LED lantern",
+          "pick": "Black Diamond Moji R+",
+          "rating": "4.8 (44)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 49.95,
+          "est_cost": 49.95,
+          "best_store": "Black Diamond",
+          "url": "https://blackdiamondequipment.com/products/moji-r-rechargeable-lantern",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "both",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Kept from the demo gear list p029.",
+          "applies_if": null,
+          "also_in": [
+            {
+              "household": "demo",
+              "file": "households/demo/gear.json",
+              "key": "p029"
+            }
+          ],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw067",
+          "name": "Hand-crank NOAA weather radio with USB charging",
+          "generic_name": "hand-crank NOAA weather radio",
+          "pick": "Midland ER310",
+          "rating": "4.9 (48)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 69.99,
+          "est_cost": 69.99,
+          "best_store": "PiMall",
+          "url": "https://pimall.com/product/midland-er310-emergency-crank-weather-am-fm-radio-with-noaa-alert/",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "essential",
+          "scenario": "both",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Kept from the demo gear list p093 (rating there 4.9, 48).",
+          "applies_if": null,
+          "also_in": [
+            {
+              "household": "demo",
+              "file": "households/demo/gear.json",
+              "key": "p093"
+            }
+          ],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "category": "Refrigeration and cooling for medicines",
+      "category_filter": "medical",
+      "note": "For refrigerated prescriptions. The FDA says unopened or in-use insulin vials and cartridges can stay at 59-86 F for up to 28 days; ask the pharmacist about each drug. A liquid-cooled wallet buys days; a 12 V fridge buys weeks.",
+      "items": [
+        {
+          "key": "pw070",
+          "name": "Evaporative insulin and medicine cooling wallet (no ice, no power)",
+          "generic_name": "evaporative medication cooling case",
+          "pick": "FRIO Duo insulin pen cooling case",
+          "rating": "4.3 (140)",
+          "year_qty": 2,
+          "add_more": "+1 per person on refrigerated meds",
+          "unit": "each",
+          "price": 34.99,
+          "est_cost": 69.98,
+          "best_store": "Sugar Medical",
+          "url": "https://sugarmedical.com/products/frio-duo-insulin-pen-cooling-case-blue?variant=38999885447353",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "essential",
+          "scenario": "no_power",
+          "season": "hot",
+          "already_have": false,
+          "notes": "Works best in dry air; less effective in humid TX or VA summers. Do not use for drugs the label says to refrigerate for months.",
+          "applies_if": {
+            "question": "refrigerated_meds",
+            "equals": true
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw071",
+          "name": "Wireless fridge and freezer thermometer with alarm",
+          "generic_name": "wireless fridge thermometer with alarm",
+          "pick": "ThermoPro TP210B",
+          "rating": "5.0 (8)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 29.99,
+          "est_cost": 29.99,
+          "best_store": "TempPro",
+          "url": "https://temppro.com/products/tp210b-500-ft-wireless-freezer-refrigerator-thermometer?variant=42720704200740",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "essential",
+          "scenario": "both",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Check the med fridge stays between 36 and 46 F (FDA).",
+          "applies_if": {
+            "question": "refrigerated_meds",
+            "equals": true
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04",
+          "related_in": [
+            {
+              "household": "demo",
+              "file": "households/demo/gear.json",
+              "key": "fp_hygro",
+              "why": "fridge thermometer, different use (food curing chamber)"
+            }
+          ]
+        },
+        {
+          "key": "pw072",
+          "name": "Hard cooler for meds and ice or gel packs (FDA: keep a cooler and ice or frozen gel packs ready)",
+          "generic_name": "50 qt hard cooler",
+          "pick": "Coleman Xtreme 50 qt wheeled",
+          "rating": "3.9 (324)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 38.99,
+          "est_cost": 38.99,
+          "best_store": "Coleman",
+          "url": "https://www.coleman.com/coolers-drinkware/coolers/hard-coolers/coleman-50-quart-xtreme-5-day-hard-cooler-with-wheels/SAP_3000005361.html",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "essential",
+          "scenario": "no_power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Freeze gel packs before storm season. Do not let insulin touch ice directly.",
+          "applies_if": {
+            "question": "refrigerated_meds",
+            "equals": true
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw073",
+          "name": "12 V compressor fridge (20 qt) that runs from a station, solar bank or car",
+          "generic_name": "12 V compressor portable fridge, 20 qt",
+          "pick": "Alpicool X20",
+          "rating": "",
+          "year_qty": 1,
+          "add_more": "+1 per extra household sharing",
+          "unit": "each",
+          "price": 130.99,
+          "est_cost": 130.99,
+          "best_store": "Best Buy",
+          "url": "https://www.bestbuy.com/product/alpicool-x20-portable-fridge-12-volt-car-refrigerator-20-quart-fast-cooling-freezer-for-fishing-camping-truck-rv-blue/J3XQSYZ9LH/sku/11844464",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "hot",
+          "already_have": false,
+          "notes": "No reviews returned for this listing. Set it to 36-40 F and verify with pw071. Runs on pw003-class stations.",
+          "applies_if": {
+            "question": "refrigerated_meds",
+            "equals": true
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "category": "Fans, heat and cooling",
+      "category_filter": "heat_cooling_shelter",
+      "note": "Hot: Example Town TX and VA/NC summers. Cold: VA/NC winters. Keep pets cool; keep every fuel burner away from sleeping areas.",
+      "items": [
+        {
+          "key": "pw080",
+          "name": "Battery fan with its own power bank",
+          "generic_name": "rechargeable battery fan, 10,000 mAh",
+          "pick": "Solar camping fan, 10,000 mAh",
+          "rating": "4.7 (114)",
+          "year_qty": 2,
+          "add_more": "+1 per bedroom",
+          "unit": "each",
+          "price": 30.99,
+          "est_cost": 61.98,
+          "best_store": "Acruxl",
+          "url": "https://acruxl.com/products/solar-camping-fan-10000mah-rechargeable-battery-portable-fans-with-led-light-6-speeds-powerful-wind-and-4-timer-oscillating-fan-for-picnic-fishing",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "hot",
+          "already_have": false,
+          "notes": "Kept from the demo gear list p043.",
+          "applies_if": {
+            "question": "climate_priorities",
+            "in": [
+              "hot",
+              "both"
+            ]
+          },
+          "also_in": [
+            {
+              "household": "demo",
+              "file": "households/demo/gear.json",
+              "key": "p043"
+            }
+          ],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw081",
+          "name": "12 V heated blanket (adults only; follow label and keep off kids and pets)",
+          "generic_name": "12 V heated blanket",
+          "pick": "Stalwart 12 V heated blanket",
+          "rating": "4.5 (129)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 31.17,
+          "est_cost": 31.17,
+          "best_store": "Wayfair",
+          "url": "https://www.wayfair.com/Stalwart--Stalwart-12Volt-Heated-Blanket-Electric-Blanket-for-Car-Truck-SUV-or-RV-M600079-M600050-M600078-L2239-K~STWT1215.html",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "cold",
+          "already_have": false,
+          "notes": "Check the label for amps before choosing a station. Not for the child.",
+          "applies_if": {
+            "question": "climate_priorities",
+            "in": [
+              "cold",
+              "both"
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw082",
+          "name": "Indoor-safe propane heater (use with a CO alarm, window cracked)",
+          "generic_name": "portable indoor-safe propane heater",
+          "pick": "Mr. Heater Big Buddy",
+          "rating": "4.3 (804), just under our bar",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 129.99,
+          "est_cost": 129.99,
+          "best_store": "Cabela's",
+          "url": "https://www.cabelas.com/shop/en/mr-heater-big-buddy-propane-heater-usa-customers-except-massachusetts-1109703",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "both",
+          "season": "cold",
+          "already_have": false,
+          "notes": "Kept from the demo gear list p035. Use with pw100 and pw101.",
+          "applies_if": {
+            "question": "climate_priorities",
+            "in": [
+              "cold",
+              "both"
+            ]
+          },
+          "also_in": [
+            {
+              "household": "demo",
+              "file": "households/demo/gear.json",
+              "key": "p035"
+            }
+          ],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04",
+          "related_in": [
+            {
+              "household": "demo",
+              "file": "households/demo/gear.json",
+              "key": "p036",
+              "why": "16.4-oz propane cylinders for the heater"
+            }
+          ]
+        },
+        {
+          "key": "pw083",
+          "name": "Hand and toe warmers (no power), 40-pair pack",
+          "generic_name": "air-activated hand warmers, 40 pair",
+          "pick": "HotHands 40-pair value pack",
+          "rating": "",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 26.22,
+          "est_cost": 26.22,
+          "best_store": "Walmart Business",
+          "url": "https://business.walmart.com/ip/HotHands-Hand-Warmers-White-40-Pieces/654354127",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "no_power",
+          "season": "cold",
+          "already_have": false,
+          "notes": "Never in direct contact with a small child's skin.",
+          "applies_if": {
+            "question": "climate_priorities",
+            "in": [
+              "cold",
+              "both"
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "category": "Backup heat and cooling for one room (central air and heat homes)",
+      "category_filter": "heat_cooling_shelter",
+      "note": "For homes with central air and heat, which stop when the power goes out. Pick one small room. Fuel heaters need a CO alarm (pw100, pw101). Electric loads are in the Power Planner: heater 750 W (low) or 1,500 W, window AC about 550 W running plus about 900 W extra to start. Under generator, power station or solar sizing, the heater is the biggest load, so plan on the generator for it.",
+      "items": [
+        {
+          "key": "pw137",
+          "name": "Small indoor-rated propane heater for one room (4,000 to 9,000 BTU), with a CO alarm",
+          "generic_name": "portable indoor-safe propane heater, 4,000-9,000 BTU",
+          "pick": "Mr. Heater Portable Buddy",
+          "rating": "",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 89.99,
+          "est_cost": 89.99,
+          "best_store": "Bass Pro Shops",
+          "url": "https://www.basspro.com/p/mr-heater-portable-buddy-propane-heater",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "both",
+          "season": "cold",
+          "already_have": false,
+          "notes": "Heats one small room (the listing says up to about 225 sq ft), not the whole house. It runs on 1 lb cylinders (pw138) and has a low-oxygen shut-off and a tip-over switch. Run it only with the CO alarms in pw100 and pw101 and a window cracked. Needs no electricity, so it works when the central system is down. Price seen at Bass Pro Shops on Dec 6, 2026.",
+          "applies_if": {
+            "all_of": [
+              {
+                "question": "wood_stove_or_fireplace",
+                "in": [
+                  "central_air_heat",
+                  "central_plus_wood"
+                ]
+              },
+              {
+                "question": "small_space_backup",
+                "in": [
+                  "fuel_heater",
+                  "both",
+                  "not_sure"
+                ]
+              }
+            ]
+          },
+          "also_in": [],
+          "alternative_to": "pw139",
+          "count_in_totals": true,
+          "price_checked": "2026-12-06"
+        },
+        {
+          "key": "pw138",
+          "name": "1 lb propane cylinders for the small heater (starter stock)",
+          "generic_name": "1 lb propane cylinders",
+          "pick": "Any 1 lb camping cylinder; store upright, away from heat",
+          "rating": "",
+          "year_qty": 6,
+          "add_more": "",
+          "unit": "each",
+          "price": null,
+          "est_cost": null,
+          "best_store": "Local hardware or camping store",
+          "url": "",
+          "price_status": "not_priced",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "both",
+          "season": "cold",
+          "already_have": false,
+          "notes": "Not priced: no confirmed listing. Six is a starting stock. One cylinder lasts only a few hours on the high setting, so check the heater label and buy more if you plan to use it for nights.",
+          "applies_if": {
+            "all_of": [
+              {
+                "question": "wood_stove_or_fireplace",
+                "in": [
+                  "central_air_heat",
+                  "central_plus_wood"
+                ]
+              },
+              {
+                "question": "small_space_backup",
+                "in": [
+                  "fuel_heater",
+                  "both",
+                  "not_sure"
+                ]
+              }
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": null
+        },
+        {
+          "key": "pw139",
+          "name": "Alternative: indoor-rated kerosene heater and K-1 kerosene",
+          "generic_name": "indoor-rated kerosene heater",
+          "pick": "Check local rules before you buy",
+          "rating": "",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": null,
+          "est_cost": null,
+          "best_store": "",
+          "url": "",
+          "price_status": "not_priced",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "both",
+          "season": "cold",
+          "already_have": false,
+          "notes": "Not priced: no confirmed listing. Use only the fuel the maker names (K-1 kerosene), never gasoline, store it in an approved container, and run it only with the CO alarms in pw100 and pw101. Some places restrict indoor kerosene heaters, so check local rules. Choose either this or the propane heater, not both. Not counted in totals.",
+          "applies_if": {
+            "all_of": [
+              {
+                "question": "wood_stove_or_fireplace",
+                "in": [
+                  "central_air_heat",
+                  "central_plus_wood"
+                ]
+              },
+              {
+                "question": "small_space_backup",
+                "in": [
+                  "fuel_heater",
+                  "both",
+                  "not_sure"
+                ]
+              }
+            ]
+          },
+          "also_in": [],
+          "alternative_to": "pw137",
+          "count_in_totals": false,
+          "price_checked": null
+        },
+        {
+          "key": "pw140",
+          "name": "Small window air conditioner, 5,000 BTU, to cool one room",
+          "generic_name": "5,000 BTU window air conditioner",
+          "pick": "Frigidaire FHWC054TE1, 5,000 BTU",
+          "rating": "",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 209.5,
+          "est_cost": 209.5,
+          "best_store": "Home Depot",
+          "url": "https://www.homedepot.com/p/Frigidaire-5-000-DOE-BTU-Window-Air-Conditioner-Cools-150-sq-ft-with-Remote-in-White-115V-FHWC054TE1/331515108",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "hot",
+          "already_have": false,
+          "notes": "Cools one room of about 150 sq ft. It runs at roughly 450 to 550 W and needs about 2 to 3 times that for a moment when the compressor starts, so a 2,000 W inverter generator or a power station rated 1,000 W or more can run it. A 1,000 Wh power station runs it about 1.5 hours straight, or about 2.5 hours counting the on and off cycle, so it is mostly a generator or solar job. The Power Planner has it as \"Window air conditioner, 5,000 to 6,000 BTU\". Price seen at Home Depot on Dec 6, 2026.",
+          "applies_if": {
+            "question": "wood_stove_or_fireplace",
+            "in": [
+              "central_air_heat",
+              "central_plus_wood"
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-06"
+        },
+        {
+          "key": "pw141",
+          "name": "Small electric space heater with a 750 W low setting and a 1,500 W high setting",
+          "generic_name": "750/1500 W ceramic space heater with tip-over switch",
+          "pick": "PROAIRA 750/1500 W ceramic heater (HTR30)",
+          "rating": "",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 37.96,
+          "est_cost": 37.96,
+          "best_store": "Home Depot",
+          "url": "https://www.homedepot.com/p/PROAIRA-750-Watt-1500-Watt-in-Black-Portable-Oscillating-Ceramic-Space-Heater-with-Tip-Over-Safety-Switch-HTR30/328261087",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "cold",
+          "already_have": false,
+          "notes": "On backup power use the 750 W setting. A 1,500 W heater empties a 1 to 2 kWh power station in about an hour, so pair it with the generator, or choose a heated blanket (pw081) and heat only the bed. Plug it straight into the generator or station, not a long thin cord. Price seen at Home Depot on Dec 6, 2026.",
+          "applies_if": {
+            "all_of": [
+              {
+                "question": "wood_stove_or_fireplace",
+                "in": [
+                  "central_air_heat",
+                  "central_plus_wood"
+                ]
+              },
+              {
+                "question": "small_space_backup",
+                "in": [
+                  "electric_small",
+                  "both",
+                  "not_sure"
+                ]
+              }
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "category": "Wind power",
+      "category_filter": "power_and_light",
+      "note": "Small wind is a supplement to solar, not a replacement. A small turbine needs steady wind: output is low below about 9 to 10 mph yearly average, so the Power Planner counts only half of the estimated daily output toward your plan. Turbines here are small residential models (400 W to 1.5 kW at 12, 24 or 48 V) and need a charge controller with a dump load, a tower or mast, and heavy fused wiring. Check local zoning and tower height limits first.",
+      "items": [
+        {
+          "key": "pw090",
+          "name": "Small 12 V wind turbine kit with controller (400 W)",
+          "generic_name": "400 W 12 V wind turbine kit with charge controller",
+          "pick": "Pikasola 400 W 12 V, 5-blade",
+          "rating": "4.0 (59 ratings, VXB)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 394.88,
+          "est_cost": 394.88,
+          "best_store": "VXB.com",
+          "url": "https://vxb.com/products/400w-12v-wind-turbine-kit-with-five-blades-and-cha",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "full_self_sufficiency",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Prices for this model range widely by seller. Rated output is at high wind speed; real output is far lower. Budget alternative: VEVOR 500 W 12 V at Target ($133.99, no reviews returned). The Power Planner estimates daily output from your average wind speed and counts only half of it.",
+          "applies_if": {
+            "question": "own_or_rent",
+            "in": [
+              "own",
+              "family_land"
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw091",
+          "name": "Wind and solar hybrid charge controller, 30 A MPPT (to combine turbine and panels)",
+          "generic_name": "wind and solar hybrid charge controller, 30 A",
+          "pick": "30 A MPPT wind-solar hybrid controller",
+          "rating": "4.9 (90)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 119.78,
+          "est_cost": 119.78,
+          "best_store": "Bruceshark",
+          "url": "https://bruceshark.com/products/30a-mppt-auto-dual-usb-wind-solar-hybrid-charge-controller-charger-12v-60v?variant=42887369293978",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "full_self_sufficiency",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Only if you do not use the controller in pw090. A wind turbine needs a dump load or brake; check the manual. Not counted in totals.",
+          "applies_if": {
+            "question": "own_or_rent",
+            "in": [
+              "own",
+              "family_land"
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": false,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw092",
+          "name": "45 ft guyed tower kit for a small turbine (mount or tower)",
+          "generic_name": "45 ft guyed wind turbine tower kit",
+          "pick": "Primus 45 ft guyed tower kit",
+          "rating": "",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 222.5,
+          "est_cost": 222.5,
+          "best_store": "US Fireplace Supply",
+          "url": "https://www.usfireplacesupply.com/products/primus-45-guyed-tower-kit-for-wind-turbines/",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "full_self_sufficiency",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Made for Primus AIR turbines; confirm pipe size and any adapter for your turbine. Check local zoning and tower height limits before you buy.",
+          "applies_if": {
+            "question": "own_or_rent",
+            "in": [
+              "own",
+              "family_land"
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw143",
+          "name": "Small residential wind turbine, 800 W, 24 V, with charge controller",
+          "generic_name": "800 W 24 V small wind turbine kit",
+          "pick": "Choose a model with a hybrid or wind controller and an overspeed brake",
+          "rating": "",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": null,
+          "est_cost": null,
+          "best_store": "",
+          "url": "",
+          "price_status": "not_priced",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "full_self_sufficiency",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Not priced: no confirmed listing with a price and a manual. Rated output is at high wind speed; real output is far lower (see the Power Planner for an estimate at your average wind speed). Needs a dump load (pw145), a tower (pw092 or similar) and wiring (pw146). Not counted in totals.",
+          "applies_if": {
+            "question": "own_or_rent",
+            "in": [
+              "own",
+              "family_land"
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": false,
+          "price_checked": null
+        },
+        {
+          "key": "pw144",
+          "name": "Small residential wind turbine, 1.5 kW, 48 V, with charge controller",
+          "generic_name": "1.5 kW 48 V small wind turbine kit",
+          "pick": "Choose a model with a hybrid or wind controller and an overspeed brake",
+          "rating": "",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": null,
+          "est_cost": null,
+          "best_store": "",
+          "url": "",
+          "price_status": "not_priced",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "full_self_sufficiency",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Not priced: no confirmed listing. Needs a good tower and an installer for the electrical side. It makes useful power only where the yearly average wind is about 10 mph or more at the rotor. Not counted in totals.",
+          "applies_if": {
+            "question": "own_or_rent",
+            "in": [
+              "own",
+              "family_land"
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": false,
+          "price_checked": null
+        },
+        {
+          "key": "pw145",
+          "name": "Dump (diversion) load for the wind charge controller",
+          "generic_name": "wind turbine dump load",
+          "pick": "Sized to the turbine and controller; follow the controller manual",
+          "rating": "",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": null,
+          "est_cost": null,
+          "best_store": "",
+          "url": "",
+          "price_status": "not_priced",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "full_self_sufficiency",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Not priced: depends on the controller and voltage. A turbine must never run unloaded, so the controller needs a dump load or a brake switch to burn off extra power when the battery is full. Not counted in totals.",
+          "applies_if": {
+            "question": "own_or_rent",
+            "in": [
+              "own",
+              "family_land"
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": false,
+          "price_checked": null
+        },
+        {
+          "key": "pw146",
+          "name": "Turbine wiring: fused cable, disconnect switch, surge protection and grounding",
+          "generic_name": "wind turbine wiring kit",
+          "pick": "Cable sized for the run from tower to battery; ask an electrician",
+          "rating": "",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": null,
+          "est_cost": null,
+          "best_store": "",
+          "url": "",
+          "price_status": "not_priced",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "full_self_sufficiency",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Not priced: depends on the distance from the tower to the battery and the voltage. Low voltage (12 V) over a long run needs thick cable, which is one reason 24 V and 48 V turbines suit longer runs. Not counted in totals.",
+          "applies_if": {
+            "question": "own_or_rent",
+            "in": [
+              "own",
+              "family_land"
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": false,
+          "price_checked": null
+        }
+      ]
+    },
+    {
+      "category": "Safety: CO, fire, generator cover and wheels",
+      "category_filter": "security_and_safety",
+      "note": "Generators kill by carbon monoxide: at least 20 ft from the home, exhaust away from openings, CO alarms on every level (CPSC).",
+      "items": [
+        {
+          "key": "pw100",
+          "name": "Battery carbon monoxide alarms, 3-pack",
+          "generic_name": "battery CO alarms, 3-pack",
+          "pick": "Kidde 3-pack CO alarm",
+          "rating": "4.4 (122)",
+          "year_qty": 1,
+          "add_more": "+1 per level or bedroom",
+          "unit": "each",
+          "price": 36.99,
+          "est_cost": 36.99,
+          "best_store": "eBay",
+          "url": "https://www.ebay.com/itm/820259473383",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "essential",
+          "scenario": "both",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Kept from the demo gear list p099. Needed with any heater, stove or generator.",
+          "applies_if": null,
+          "also_in": [
+            {
+              "household": "demo",
+              "file": "households/demo/gear.json",
+              "key": "p099"
+            }
+          ],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw101",
+          "name": "Plug-in CO alarm with AA battery backup (digital display)",
+          "generic_name": "plug-in CO alarm with battery backup",
+          "pick": "Kidde plug-in CO alarm with AA backup",
+          "rating": "4.8 (89)",
+          "year_qty": 1,
+          "add_more": "+1 per bedroom",
+          "unit": "each",
+          "price": 34.97,
+          "est_cost": 34.97,
+          "best_store": "Jackson Systems & Supply",
+          "url": "https://jacksonsystems.com/product/kidde-model-cop-co-alarm-plug-in-2-aa-backup-batteries-ul-2034/",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "essential",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Backup batteries keep it alive in an outage.",
+          "applies_if": null,
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw102",
+          "name": "ABC fire extinguisher near the generator and fuel",
+          "generic_name": "ABC fire extinguisher",
+          "pick": "Kidde Pro 210",
+          "rating": "4.5 (254)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 54.97,
+          "est_cost": 54.97,
+          "best_store": "Home Depot",
+          "url": "https://www.homedepot.com/p/Kidde-Pro-210-Rechargeable-2-A-10-B-C-Class-ABC-4-lb-Fire-Extinguisher-PRO-4MP-1-21033044/332394170",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "essential",
+          "scenario": "both",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Kept from the demo gear list p097/p098. Keep one near the generator and fuel storage.",
+          "applies_if": null,
+          "also_in": [
+            {
+              "household": "demo",
+              "file": "households/demo/gear.json",
+              "key": "p097"
+            },
+            {
+              "household": "demo",
+              "file": "households/demo/gear.json",
+              "key": "p098"
+            }
+          ],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw103",
+          "name": "Generator running cover (NFPA-rated tent) for rain and snow",
+          "generic_name": "inverter generator running cover",
+          "pick": "GenTent Inverter Kit",
+          "rating": "4.8 (301)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 162.49,
+          "est_cost": 162.49,
+          "best_store": "Lowe's",
+          "url": "https://www.lowes.com/pd/GenTent-Generator-Running-Cover-Inverter-Kit-Extreme-Tan-for-Fully-Encased-Inverter-Generators/5013598183",
+          "price_status": "sale",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Sale: $162.49 vs $195. CPSC says follow the maker (a noncombustible tent or wait out the rain).",
+          "applies_if": {
+            "any_of": [
+              {
+                "question": "power_already_owned",
+                "includes_any": [
+                  "gas_generator",
+                  "propane_or_dual_fuel_generator"
+                ]
+              },
+              {
+                "question": "scenario_focus",
+                "in": [
+                  "power",
+                  "both"
+                ]
+              }
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04",
+          "sale": {
+            "seller": "Lowe's",
+            "sale_price": 162.49,
+            "was_price": 195,
+            "savings": 32.51,
+            "url": "https://www.lowes.com/pd/GenTent-Generator-Running-Cover-Inverter-Kit-Extreme-Tan-for-Fully-Encased-Inverter-Generators/5013598183",
+            "checked": "2026-12-04",
+            "price_status": "sale",
+            "notes": "Lowe's listing showed 16% off $195 on 2026-12-04; Home Depot $194.99 (not re-opened)."
+          }
+        },
+        {
+          "key": "pw104",
+          "name": "Generator wheel kit (10 in, heavy duty)",
+          "generic_name": "generator wheel kit",
+          "pick": "Harbor Freight 10 in heavy-duty wheel kit",
+          "rating": "",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 59.99,
+          "est_cost": 59.99,
+          "best_store": "Harbor Freight",
+          "url": "https://www.harborfreight.com/building-construction/generators/accessories/10-in-heavy-duty-generator-wheel-kit-64788.html",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Check fit for your frame. Inverter models often have built-in handles.",
+          "applies_if": {
+            "any_of": [
+              {
+                "question": "power_already_owned",
+                "includes_any": [
+                  "gas_generator",
+                  "propane_or_dual_fuel_generator"
+                ]
+              },
+              {
+                "question": "scenario_focus",
+                "in": [
+                  "power",
+                  "both"
+                ]
+              }
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "category": "No-power alternatives",
+      "category_filter": "power_and_light",
+      "note": "Things that work with no battery, panel or fuel. Keep flame and kerosene away from kids and pets; ventilate; use CO alarms.",
+      "items": [
+        {
+          "key": "pw110",
+          "name": "Long-burn emergency candles, 100 hour",
+          "generic_name": "100-hour emergency candle",
+          "pick": "Ready Hour 100-hour candle",
+          "rating": "4.9 (1,428)",
+          "year_qty": 4,
+          "add_more": "+2 per bedroom",
+          "unit": "each",
+          "price": 9.99,
+          "est_cost": 39.96,
+          "best_store": "My Patriot Supply",
+          "url": "https://www.mypatriotsupply.com/products/100-hour-candle-by-ready-hour",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "no_power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Use in a metal tray, out of reach of the child and the dogs.",
+          "applies_if": null,
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw111",
+          "name": "Kerosene lantern (#76), with lamp oil",
+          "generic_name": "kerosene hurricane lantern",
+          "pick": "Dietz #76 Original",
+          "rating": "",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 43,
+          "est_cost": 43,
+          "best_store": "HLJ at Home",
+          "url": "https://hljathome.com/products/dietz-76-original-oil-burning-lantern",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "no_power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "No reviews returned. Lamp oil not priced. Store oil outside the living space.",
+          "applies_if": null,
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw112",
+          "name": "Cooling towels (wet, wring, wear on the neck); one for the dog",
+          "generic_name": "evaporative cooling towel",
+          "pick": "Frogg Toggs Chilly Pad",
+          "rating": "4.3 (1,049), just under our bar",
+          "year_qty": 4,
+          "add_more": "+1 per person",
+          "unit": "each",
+          "price": 12.99,
+          "est_cost": 51.96,
+          "best_store": "Walmart",
+          "url": "https://www.walmart.com/ip/Frogg-Toggs-Chilly-Pad-Cooling-Towel-Sky-Blue-One-Size/29318653",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "no_power",
+          "season": "hot",
+          "already_have": false,
+          "notes": "Kept from the demo gear list p044.",
+          "applies_if": {
+            "question": "climate_priorities",
+            "in": [
+              "hot",
+              "both"
+            ]
+          },
+          "also_in": [
+            {
+              "household": "demo",
+              "file": "households/demo/gear.json",
+              "key": "p044"
+            }
+          ],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw113",
+          "name": "Wood stove with flue and hearth (installer, permit and insurance check first)",
+          "generic_name": "EPA wood stove",
+          "pick": "Vogelzang Performer, 2,200 sq ft with blower",
+          "rating": "no rating found",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 1240.53,
+          "est_cost": 1240.53,
+          "best_store": "Ingrams Water and Air",
+          "url": "https://iwae.com/shop/2200-sq-ft-vogelzang-tr009-performer-steel-wood-stove-with-blower-ha16320.html",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "full_self_sufficiency",
+          "scenario": "no_power",
+          "season": "cold",
+          "already_have": false,
+          "notes": "Reference only: priced in the demo gear list p037. Not counted in totals here.",
+          "applies_if": {
+            "question": "wood_stove_or_fireplace",
+            "in": [
+              "none",
+              "planning_to_add",
+              "central_air_heat",
+              "central_plus_wood"
+            ]
+          },
+          "also_in": [
+            {
+              "household": "demo",
+              "file": "households/demo/gear.json",
+              "key": "p037"
+            }
+          ],
+          "alternative_to": null,
+          "count_in_totals": false,
+          "price_checked": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "category": "Maintenance and repair supplies",
+      "category_filter": "tools_and_repair",
+      "note": "Gear that fails when you need it most is the real risk. Stock these once and rotate.",
+      "items": [
+        {
+          "key": "pw120",
+          "name": "Generator engine oil, 10W-30 4-stroke (check your manual), 1 qt",
+          "generic_name": "4-stroke generator engine oil, 10W-30",
+          "pick": "Stens Shield 4-cycle 10W-30, 32 oz",
+          "rating": "5.0 (1)",
+          "year_qty": 4,
+          "add_more": "+2 per generator",
+          "unit": "each",
+          "price": 11.99,
+          "est_cost": 47.96,
+          "best_store": "Cigar City Softwash",
+          "url": "https://cigarcitysoftwash.com/products/stens-shield-4-cycle-engine-oil-sae-10w-30-32oz-bottle?variant=41980254715990",
+          "price_status": "listed",
+          "rotation": true,
+          "ebt_eligible": false,
+          "tier": "essential",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Few reviews returned. Always use the viscosity in your owner's manual.",
+          "applies_if": {
+            "any_of": [
+              {
+                "question": "power_already_owned",
+                "includes_any": [
+                  "gas_generator",
+                  "propane_or_dual_fuel_generator"
+                ]
+              },
+              {
+                "question": "scenario_focus",
+                "in": [
+                  "power",
+                  "both"
+                ]
+              }
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw121",
+          "name": "Spare spark plugs (model-specific)",
+          "generic_name": "generator spark plug",
+          "pick": "Spark plug for your exact generator (see manual)",
+          "rating": "",
+          "year_qty": 2,
+          "add_more": "",
+          "unit": "each",
+          "price": null,
+          "est_cost": null,
+          "best_store": "",
+          "url": "",
+          "price_status": "not_priced",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "essential",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Not priced: depends on the engine. Buy two from the dealer or from the manual part number.",
+          "applies_if": {
+            "any_of": [
+              {
+                "question": "power_already_owned",
+                "includes_any": [
+                  "gas_generator",
+                  "propane_or_dual_fuel_generator"
+                ]
+              },
+              {
+                "question": "scenario_focus",
+                "in": [
+                  "power",
+                  "both"
+                ]
+              }
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true
+        },
+        {
+          "key": "pw122",
+          "name": "Spare air filter (model-specific)",
+          "generic_name": "generator air filter",
+          "pick": "Air filter for your exact generator",
+          "rating": "",
+          "year_qty": 2,
+          "add_more": "",
+          "unit": "each",
+          "price": 8.99,
+          "est_cost": 17.98,
+          "best_store": "Walmart (Sigma Powers)",
+          "url": "https://www.walmart.com/ip/Air-Filter-For-Champion-3400-3500-4000-4375-3550-4450-3650-4650-Watts-Generator/327956709",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "essential",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Example price shown fits Champion 3400-4650 W units. Confirm your model.",
+          "applies_if": {
+            "any_of": [
+              {
+                "question": "power_already_owned",
+                "includes_any": [
+                  "gas_generator",
+                  "propane_or_dual_fuel_generator"
+                ]
+              },
+              {
+                "question": "scenario_focus",
+                "in": [
+                  "power",
+                  "both"
+                ]
+              }
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw123",
+          "name": "Tune-up kit (plug, filter, gaskets) for an inverter generator",
+          "generic_name": "generator tune-up kit",
+          "pick": "Honda EU2000i / EU2200i tune-up kit (example; buy the kit for your model)",
+          "rating": "",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 27.45,
+          "est_cost": 27.45,
+          "best_store": "Amazon",
+          "url": "https://www.amazon.com/dp/B0F2DFFNLR",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Example only. Champion maintenance kits listed are for home-standby units, not portables.",
+          "applies_if": {
+            "any_of": [
+              {
+                "question": "power_already_owned",
+                "includes_any": [
+                  "gas_generator",
+                  "propane_or_dual_fuel_generator"
+                ]
+              },
+              {
+                "question": "scenario_focus",
+                "in": [
+                  "power",
+                  "both"
+                ]
+              }
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw124",
+          "name": "Fuel stabilizer, 32 oz (add to every can; follow the label dose)",
+          "generic_name": "gasoline fuel stabilizer",
+          "pick": "STA-BIL 360 Protection, 32 oz",
+          "rating": "",
+          "year_qty": 2,
+          "add_more": "+1 per 40 gal stored",
+          "unit": "each",
+          "price": 15.43,
+          "est_cost": 30.86,
+          "best_store": "Mow More Landscape Supplies",
+          "url": "https://www.mowmore.com/products/sta-bil-360-protection-32oz?variant=38099323683004",
+          "price_status": "listed",
+          "rotation": true,
+          "ebt_eligible": false,
+          "tier": "essential",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Rotate stabilized gasoline every 6-12 months into a car; refill with fresh.",
+          "applies_if": {
+            "any_of": [
+              {
+                "question": "power_already_owned",
+                "includes_any": [
+                  "gas_generator",
+                  "propane_or_dual_fuel_generator"
+                ]
+              },
+              {
+                "question": "scenario_focus",
+                "in": [
+                  "power",
+                  "both"
+                ]
+              }
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw125",
+          "name": "Rotation-dated 5-gallon gas cans (date and mark each fill; keep in a detached shed)",
+          "generic_name": "5-gallon gasoline can",
+          "pick": "Midwest Can 5610 5-gal gas can",
+          "rating": "5.0 (2)",
+          "year_qty": 4,
+          "add_more": "+2 per generator or per extra vehicle",
+          "unit": "each",
+          "price": 18.99,
+          "est_cost": 75.96,
+          "best_store": "Russo Power Equipment",
+          "url": "https://russopower.com/products/midwest-can-5-gallon-gas-can-model-5600?variant=45122493874481",
+          "price_status": "listed",
+          "rotation": true,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Label each can with the fill date and stabilizer added. Follow local fuel-storage limits. Few reviews returned.",
+          "applies_if": {
+            "any_of": [
+              {
+                "question": "power_already_owned",
+                "includes_any": [
+                  "gas_generator",
+                  "propane_or_dual_fuel_generator"
+                ]
+              },
+              {
+                "question": "scenario_focus",
+                "in": [
+                  "power",
+                  "both"
+                ]
+              }
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "qty_rule": "gallons = (gal/hr at 50% load) x hours/day x days; cans = ceil(gallons/5)",
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw126",
+          "name": "Funnel with screen (for gas and oil)",
+          "generic_name": "fuel funnel with screen",
+          "pick": "Hopkins FloTool multi-purpose funnel 10704",
+          "rating": "4.3 (456)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 1.65,
+          "est_cost": 1.65,
+          "best_store": "Advance Auto Parts",
+          "url": "https://shop.advanceautoparts.com/p/flotool-multi-purpose-funnel-with-on-off-spout-and-handle-10704/89011616-P",
+          "price_status": "sale",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "essential",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Sale: $1.65 vs $6.99.",
+          "applies_if": {
+            "any_of": [
+              {
+                "question": "power_already_owned",
+                "includes_any": [
+                  "gas_generator",
+                  "propane_or_dual_fuel_generator"
+                ]
+              },
+              {
+                "question": "scenario_focus",
+                "in": [
+                  "power",
+                  "both"
+                ]
+              }
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04",
+          "sale": {
+            "seller": "Advance Auto Parts",
+            "sale_price": 1.65,
+            "was_price": 6.99,
+            "savings": 5.34,
+            "url": "https://shop.advanceautoparts.com/p/flotool-multi-purpose-funnel-with-on-off-spout-and-handle-10704/89011616-P",
+            "checked": "2026-12-04",
+            "price_status": "sale",
+            "notes": "Advance Auto Parts listing showed 76% off $6.99 on 2026-12-04; ProductSearch listing, not re-opened."
+          }
+        },
+        {
+          "key": "pw127",
+          "name": "Safety siphon kit (move fuel between vehicles and cans)",
+          "generic_name": "fuel siphon hose with valve",
+          "pick": "Original Safety Siphon Kit",
+          "rating": "5.0 (4)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 25.95,
+          "est_cost": 25.95,
+          "best_store": "Jagmte",
+          "url": "https://jagmte.com/products/original-safety-siphon-kit-6-hose-1-2-valve-on-off-valve-9-extension-hose?variant=17017634258995",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Few reviews returned. Pair with vehicles in questions.json.",
+          "applies_if": {
+            "any_of": [
+              {
+                "question": "power_already_owned",
+                "includes_any": [
+                  "gas_generator",
+                  "propane_or_dual_fuel_generator"
+                ]
+              },
+              {
+                "question": "scenario_focus",
+                "in": [
+                  "power",
+                  "both"
+                ]
+              }
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw128",
+          "name": "Dielectric grease (battery posts, plugs, MC4 and cord ends)",
+          "generic_name": "dielectric grease, 3 oz",
+          "pick": "Permatex Dielectric Tune-Up Grease",
+          "rating": "4.9 (1,760)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 6.99,
+          "est_cost": 6.99,
+          "best_store": "Ace Hardware",
+          "url": "https://www.acehardware.com/p/84135",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "essential",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "",
+          "applies_if": null,
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04",
+          "related_in": [
+            {
+              "household": "demo",
+              "file": "households/demo/gear.json",
+              "key": "p090",
+              "why": "mechanics tool set"
+            }
+          ]
+        },
+        {
+          "key": "pw129",
+          "name": "Digital multimeter (volts, amps, continuity)",
+          "generic_name": "digital multimeter",
+          "pick": "Klein Tools MM400",
+          "rating": "4.4 (364)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 54.97,
+          "est_cost": 54.97,
+          "best_store": "Lineroots Supply",
+          "url": "https://linerootsnw.com/products/klein-tools-mm400-digital-multimeter-auto-ranging-600v?variant=46125834207385",
+          "price_status": "sale",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "essential",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Sale: $54.97 vs $79.76. Test batteries, fuses and panel output.",
+          "applies_if": null,
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04",
+          "sale": {
+            "seller": "Lineroots Supply",
+            "sale_price": 54.97,
+            "was_price": 79.76,
+            "savings": 24.79,
+            "url": "https://linerootsnw.com/products/klein-tools-mm400-digital-multimeter-auto-ranging-600v?variant=46125834207385",
+            "checked": "2026-12-04",
+            "price_status": "sale",
+            "notes": "Lineroots Supply listing showed 31% off $79.76 on 2026-12-04; ProductSearch listing, not re-opened."
+          }
+        },
+        {
+          "key": "pw130",
+          "name": "12 V battery load tester",
+          "generic_name": "battery load tester",
+          "pick": "Cen-Tech 100 A 6/12 V load tester",
+          "rating": "4.5 (1,882)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 19.99,
+          "est_cost": 19.99,
+          "best_store": "Harbor Freight",
+          "url": "https://www.harborfreight.com/100-amp-612v-battery-load-tester-61747.html",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "For lead-acid. Do not load-test lithium batteries with this.",
+          "applies_if": null,
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw131",
+          "name": "Panel cleaning kit (soft brush, squeegee, long pole)",
+          "generic_name": "solar panel cleaning kit with pole",
+          "pick": "VEVOR water-fed pole kit with brush and squeegee",
+          "rating": "4.6 (1,374)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 83.9,
+          "est_cost": 83.9,
+          "best_store": "Lowe's",
+          "url": "https://www.lowes.com/pd/VEVOR-Solar-Panel-Cleaning-Kit-15-ft-Water-Fed-Pole-Kit-with-Cleaning-Brush-Squeegee-Soap-Dispenser-Extendable-Aluminum-Telescopic-Pole-180-degrees-Rotatable-Brush-Head-for-Roof-Mounted-Solar-Panels/5018967599",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "full_self_sufficiency",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Only needed for roof or fixed panels. For portable panels use a soft cloth and plain water.",
+          "applies_if": {
+            "question": "own_or_rent",
+            "in": [
+              "own",
+              "family_land"
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw132",
+          "name": "Spare fuses and inline fuse holders (12 V blade)",
+          "generic_name": "assorted blade fuses and inline fuse holders",
+          "pick": "ATC/ATO inline fuse holder kit with assorted fuses",
+          "rating": "",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 11.98,
+          "est_cost": 11.98,
+          "best_store": "Walmart (seller)",
+          "url": "https://www.walmart.com/ip/ATC-ATO-Inline-Blade-Fuse-Holder-Kit-Automotive-Circuit-Protector-Assortment-Mixed-1A-to-50A-Replacement-Fuses-for-Vehicle-Electrical-System/20568316476",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Fuse every battery run. No reviews returned.",
+          "applies_if": null,
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw133",
+          "name": "Spare 30 A 2-pole breaker (panel-brand specific; electrician installs)",
+          "generic_name": "spare 30 A 2-pole circuit breaker",
+          "pick": "Square D QO230 (QO panels only)",
+          "rating": "5.0 (1)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 24.72,
+          "est_cost": 24.72,
+          "best_store": "Essential Electric Supply",
+          "url": "https://essentialparts.com/products/qo230-square-d-30-amp-2-pole-120-240vac-circuit-breaker-qo-series-plug-in-10ka-interrupt-rating?variant=62870039199903",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "full_self_sufficiency",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Shown for Square D QO panels; other brands use their own breakers.",
+          "applies_if": {
+            "question": "own_or_rent",
+            "in": [
+              "own",
+              "family_land"
+            ]
+          },
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw134",
+          "name": "MC4 solar connector crimper kit",
+          "generic_name": "MC4 solar crimping tool kit",
+          "pick": "BougeRV solar crimper tool kit",
+          "rating": "4.3 (32)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 25.99,
+          "est_cost": 25.99,
+          "best_store": "BougeRV",
+          "url": "https://www.bougerv.com/products/mc4-crimping-tool-kit?variant=10700542738474",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Lets you repair or build cables.",
+          "applies_if": null,
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04"
+        },
+        {
+          "key": "pw135",
+          "name": "UV-rated black zip ties, 500-pack",
+          "generic_name": "UV cable ties, 500-pack",
+          "pick": "Utilitech UV nylon zip ties",
+          "rating": "4.7 (924)",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": 29.98,
+          "est_cost": 29.98,
+          "best_store": "Lowe's",
+          "url": "https://www.lowes.com/pd/Utilitech-Multiple-Sizes-Nylon-Zip-Ties-Black-with-Uv-Protection-500-Pack/999971168",
+          "price_status": "listed",
+          "rotation": false,
+          "ebt_eligible": false,
+          "tier": "next_tier",
+          "scenario": "both",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "",
+          "applies_if": null,
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true,
+          "price_checked": "2026-12-04",
+          "related_in": [
+            {
+              "household": "demo",
+              "file": "households/demo/gear.json",
+              "key": "p091",
+              "why": "zip ties are in the hardware-basics line"
+            }
+          ]
+        },
+        {
+          "key": "pw136",
+          "name": "Masking tape and a permanent marker to date every fuel can and stored cell",
+          "generic_name": "dating labels and marker",
+          "pick": "Hardware store basics",
+          "rating": "",
+          "year_qty": 1,
+          "add_more": "",
+          "unit": "each",
+          "price": null,
+          "est_cost": null,
+          "best_store": "",
+          "url": "",
+          "price_status": "not_priced",
+          "rotation": true,
+          "ebt_eligible": false,
+          "tier": "essential",
+          "scenario": "power",
+          "season": "all_year",
+          "already_have": false,
+          "notes": "Not priced.",
+          "applies_if": null,
+          "also_in": [],
+          "alternative_to": null,
+          "count_in_totals": true
+        }
+      ]
+    }
+  ],
+  "maintenance": [
+    {
+      "id": "m01",
+      "task": "Run the generator for 20-30 minutes under load, outdoors, and check oil level before and after",
+      "frequency": "monthly",
+      "season": "all_year",
+      "applies_if": {
+        "any_of": [
+          {
+            "question": "power_already_owned",
+            "includes_any": [
+              "gas_generator",
+              "propane_or_dual_fuel_generator"
+            ]
+          },
+          {
+            "question": "scenario_focus",
+            "in": [
+              "power",
+              "both"
+            ]
+          }
+        ]
+      },
+      "items": [
+        "pw120",
+        "pw124"
+      ],
+      "note": "Follow the owner's manual for starting procedure and load."
+    },
+    {
+      "id": "m02",
+      "task": "Rotate stored gasoline: burn it in a car or the generator and refill with fresh, stabilized fuel; date every can",
+      "frequency": "seasonal",
+      "season": "all_year",
+      "applies_if": {
+        "any_of": [
+          {
+            "question": "power_already_owned",
+            "includes_any": [
+              "gas_generator",
+              "propane_or_dual_fuel_generator"
+            ]
+          },
+          {
+            "question": "scenario_focus",
+            "in": [
+              "power",
+              "both"
+            ]
+          }
+        ]
+      },
+      "items": [
+        "pw124",
+        "pw125",
+        "pw136"
+      ],
+      "note": "Every 6-12 months; do it in spring and fall."
+    },
+    {
+      "id": "m03",
+      "task": "Check charge on every power station, CPAP battery and power bank; top up to about 50-80% for storage per the maker",
+      "frequency": "monthly",
+      "season": "all_year",
+      "items": [
+        "pw001",
+        "pw020",
+        "pw062"
+      ],
+      "note": "Medistrom advises charging periodically when not in use."
+    },
+    {
+      "id": "m04",
+      "task": "Full-night test: run the CPAP on its battery with humidifier off and note how it does",
+      "frequency": "quarterly",
+      "season": "all_year",
+      "applies_if": {
+        "question": "has_cpap",
+        "equals": true
+      },
+      "items": [
+        "pw020"
+      ],
+      "note": "Medistrom and ResMed both suggest a test run before you depend on it."
+    },
+    {
+      "id": "m05",
+      "task": "Clean solar panels (soft cloth or brush, plain water) and check cable ends and MC4 connectors",
+      "frequency": "quarterly",
+      "season": "all_year",
+      "items": [
+        "pw131",
+        "pw128",
+        "pw013"
+      ],
+      "note": "Extra pass after pollen season in spring and after storm debris."
+    },
+    {
+      "id": "m06",
+      "task": "Check 12 V and lithium batteries with the multimeter; log resting voltage",
+      "frequency": "quarterly",
+      "season": "all_year",
+      "items": [
+        "pw129",
+        "pw130"
+      ],
+      "note": "Use the load tester only on lead-acid."
+    },
+    {
+      "id": "m07",
+      "task": "Winterize: fresh stabilized fuel, new CO alarm batteries, test the heater and 12 V blankets, check cords for cracks",
+      "frequency": "seasonal",
+      "season": "cold",
+      "items": [
+        "pw082",
+        "pw081",
+        "pw101",
+        "pw100"
+      ],
+      "note": "Do before the first freeze (Oct-Nov for NC and VA)."
+    },
+    {
+      "id": "m08",
+      "task": "Hot-season prep: test fans and the 12 V med fridge with a thermometer, freeze gel packs, check shade and ventilation",
+      "frequency": "seasonal",
+      "season": "hot",
+      "items": [
+        "pw080",
+        "pw073",
+        "pw071",
+        "pw072"
+      ],
+      "note": "Do in April or May; Example Town before June 1 for hurricane season."
+    },
+    {
+      "id": "m09",
+      "task": "Hurricane pre-season check: full fuel cans dated and stabilized, generator started, stations charged, cords laid out",
+      "frequency": "seasonal",
+      "season": "hot",
+      "applies_if": {
+        "question": "climate_priorities",
+        "in": [
+          "hot",
+          "both"
+        ]
+      },
+      "items": [
+        "pw125",
+        "pw124",
+        "pw001"
+      ],
+      "note": "Ready.gov hurricanes guidance; CPSC advises testing CO alarms before storm season."
+    },
+    {
+      "id": "m10",
+      "task": "Test CO and smoke alarms; replace batteries twice a year; replace the units on the date printed on them",
+      "frequency": "monthly",
+      "season": "all_year",
+      "items": [
+        "pw100",
+        "pw101"
+      ],
+      "note": "CPSC: test monthly."
+    },
+    {
+      "id": "m11",
+      "task": "Check fire extinguisher gauge and fuel storage area",
+      "frequency": "monthly",
+      "season": "all_year",
+      "items": [
+        "pw102"
+      ],
+      "note": ""
+    },
+    {
+      "id": "m12",
+      "task": "Change generator oil and inspect or replace the air filter and spark plug per the manual",
+      "frequency": "seasonal",
+      "season": "all_year",
+      "applies_if": {
+        "any_of": [
+          {
+            "question": "power_already_owned",
+            "includes_any": [
+              "gas_generator",
+              "propane_or_dual_fuel_generator"
+            ]
+          },
+          {
+            "question": "scenario_focus",
+            "in": [
+              "power",
+              "both"
+            ]
+          }
+        ]
+      },
+      "items": [
+        "pw120",
+        "pw121",
+        "pw122",
+        "pw123"
+      ],
+      "note": "Interval is in the manual; many makers say after break-in, then by hours or yearly."
+    },
+    {
+      "id": "m13",
+      "task": "Apply dielectric grease to battery terminals, plugs and MC4 pairs; replace cracked zip ties",
+      "frequency": "seasonal",
+      "season": "all_year",
+      "items": [
+        "pw128",
+        "pw135"
+      ],
+      "note": ""
+    },
+    {
+      "id": "m14",
+      "task": "Recharge or cycle rechargeable AA and lanterns; replace any that will not hold charge",
+      "frequency": "quarterly",
+      "season": "all_year",
+      "items": [
+        "pw060",
+        "pw061",
+        "pw063"
+      ],
+      "note": ""
+    },
+    {
+      "id": "m15",
+      "task": "Inspect the wind turbine, tower and guy wires; lower the turbine if the manual requires",
+      "frequency": "seasonal",
+      "season": "all_year",
+      "applies_if": {
+        "question": "own_or_rent",
+        "in": [
+          "own",
+          "family_land"
+        ]
+      },
+      "items": [
+        "pw090",
+        "pw092"
+      ],
+      "note": "Only if a turbine is installed."
+    },
+    {
+      "id": "m16",
+      "task": "Check propane tank, hose and regulator; swap or refill tanks before cold or storm seasons",
+      "frequency": "seasonal",
+      "season": "cold",
+      "items": [
+        "pw044",
+        "pw082"
+      ],
+      "note": "Never fill or store propane indoors."
+    }
+  ],
+  "sizing": {
+    "purpose": "Rules and formulas so each household can size its own power. Recommendations key off shared/questions.json answers through applies_if on each item. Anything the household has not answered is shown as a question, never assumed.",
+    "applies_if_grammar": {
+      "question": "id from shared/questions.json",
+      "equals": "exact match",
+      "in": "answer is one of these values",
+      "includes_any": "multiselect answer contains any of these",
+      "field": "for repeater questions (members, pets, cpaps): the field id inside each row",
+      "contains_any": "any row's field text contains any of these (case-insensitive)",
+      "count_gte": "repeater has at least N rows",
+      "all_of / any_of": "combine conditions",
+      "unanswered": "a question that has not been answered counts as false for the baseline total but should be shown to the household as an open question"
+    },
+    "formulas": {
+      "daily_wh": {
+        "rule": "daily_wh = sum(watts x hours_per_day) over every load you want powered, x 1.15 for inverter and charging losses",
+        "example": "CPAP dry 11.2 W x 8 h = 90 Wh; 3 LED lamps 5 W x 4 h = 60 Wh; two phones 2 x 15 Wh = 30 Wh; battery fan 8 W x 8 h = 64 Wh (summer). Total 244 Wh; x 1.15 = 281 Wh/day."
+      },
+      "power_station_runtime_hours": {
+        "rule": "hours = rated_wh x 0.85 / load_watts (85% is a planning default for inverter and conversion loss; use the maker spec if it differs)"
+      },
+      "solar_panel_watts": {
+        "rule": "panel_w = daily_wh / (peak_sun_hours x 0.75), where 0.75 covers cable, heat and angle loss. Peak sun hours are planning defaults: winter 3.0, spring/fall 4.0, summer 4.5-5.0 for NC, VA and the Gulf coast. Check NREL PVWatts for the exact address.",
+        "source_ref": "nrel_pvwatts"
+      },
+      "generator_watts": {
+        "rule": "watts = sum(running watts of loads on at once) + the largest start surge (compressors and pumps start at about 2-3x running; read the nameplate). Load the generator to no more than about 75% of its rated watts."
+      },
+      "generator_fuel": {
+        "rule": "gallons = gallons_per_hour_at_50pct_load (spec sheet) x hours_per_day x days. Cans = ceil(gallons / 5). Rotate stabilized gasoline every 6-12 months."
+      },
+      "cpap_wh_per_night": {
+        "rule": "Wh = watts x 8 h (humidifier off). Through an AC power station divide by 0.85. A 24 V CPAP battery (Pilot-24 Lite, 95 Wh) feeds the machine directly. Turn the heated humidifier and heated tube off on any battery.",
+        "table_airsense10_dry_slimline_watts": {
+          "6 cmH2O": 8.4,
+          "8": 9.5,
+          "10": 11.2,
+          "12": 12.7,
+          "16": 14.8,
+          "20": 19.9
+        },
+        "table_airsense10_humidifier_4_watts": {
+          "6": 20.8,
+          "10": 27.6,
+          "20": 50.3
+        },
+        "table_airsense10_humidifier_8_plus_heated_tube_30C_watts": {
+          "6": 56.5,
+          "10": 59.0,
+          "20": 67.3
+        },
+        "note": "From ResMed's battery guide as reported by CPAP Clarity and Camp Gear Experts. ResMed has not published the same table for the AirSense 11; the AirSense 11 user guide lists 56.1 W typical and 73.2 W peak for the power supply with the humidifier. Test your own machine for a night before relying on it."
+      },
+      "cpap_battery_nights": {
+        "rule": "nights = (battery_wh x 0.85) / (dry_watts x 8). Pilot-24 Lite (95 Wh) at 10 cmH2O dry: 95 x 0.85 / 89.6 = 0.9 night. Plan on one night per battery and recharge by day from a station or panel."
+      },
+      "fridge_for_meds": {
+        "rule": "For a 12 V compressor fridge, Wh/day = nameplate watts x 24 h x duty cycle (about 0.3-0.5 in mild weather, higher in a hot room). Confirm with the fridge thermometer; insulin units stay good 28 days at 59-86 F per the FDA, so a cooling wallet may be enough for short outages."
+      },
+      "cords": {
+        "rule": "Use 12-gauge cords for runs up to 50 ft at 15 A; 10-gauge for 30 A generator cords. Never plug a generator into a wall outlet."
+      }
+    },
+    "typical_loads_watts": {
+      "note": "Typical ranges to check against the nameplate or label; not measured on your equipment.",
+      "cpap_dry": "8-20 W",
+      "cpap_heated_humidifier_and_tube": "40-70 W",
+      "led_lantern_or_lamp": "3-10 W",
+      "phone_charge": "10-15 Wh per full charge",
+      "battery_fan": "3-15 W",
+      "12v_20qt_fridge": "check nameplate; duty cycle 30-50%",
+      "full_size_refrigerator": "check the EnergyGuide label (often 1-2 kWh/day)",
+      "well_pump_half_hp": "nameplate; start surge 2-3x running",
+      "furnace_blower": "nameplate; often 300-800 W",
+      "electric_blanket_12v": "check label"
+    },
+    "cpap": {
+      "battery_choice": {
+        "resmed_airsense_10_11_airmini_24v": "Medistrom Pilot-24 Lite (pw020); AirSense 11 also needs cable kit pw022; AirSense 10 and AirMini cables are in the box.",
+        "philips_dreamstation_12v": "Medistrom Pilot-12 Lite (pw024) with the right cable kit (pw025); confirm exact model.",
+        "other_or_unknown": "Ask for make and model (cpaps repeater) before showing a battery; show only the power station plus a note."
+      },
+      "dc_options": {
+        "resmed_airsense_10": "pw027",
+        "resmed_airsense_11": "pw028",
+        "resmed_airmini": "pw029",
+        "philips_dreamstation": "pw026"
+      },
+      "extra_guidance": "ResMed recommends a DC/DC converter over an inverter and a deep-cycle battery for off-grid nights. Humidifier off on battery. Keep the CPAP battery charged and test one night per quarter."
+    },
+    "recommended_by_need": {
+      "every_household": {
+        "items": [
+          "pw001",
+          "pw060",
+          "pw061",
+          "pw062",
+          "pw063",
+          "pw064",
+          "pw067",
+          "pw100",
+          "pw101",
+          "pw102",
+          "pw136"
+        ],
+        "why": "Light, phones, radio and CO alarms before anything else."
+      },
+      "uses_cpap": {
+        "applies_if": {
+          "question": "has_cpap",
+          "equals": true
+        },
+        "items": [
+          "pw020",
+          "pw022",
+          "pw030",
+          "pw024",
+          "pw025",
+          "pw026",
+          "pw027",
+          "pw028",
+          "pw029",
+          "pw021",
+          "pw031",
+          "pw033",
+          "pw032"
+        ],
+        "why": "One 24 V (or 12 V) CPAP battery per user, the right cable for each machine, and a daily recharge from a station or solar."
+      },
+      "two_or_more_cpap_users": {
+        "applies_if": {
+          "question": "cpaps",
+          "count_gte": 2
+        },
+        "items": [
+          "pw021",
+          "pw003"
+        ],
+        "why": "Second CPAP battery plus a 1 kWh station to recharge both in the day."
+      },
+      "refrigerated_meds": {
+        "applies_if": {
+          "question": "refrigerated_meds",
+          "equals": true
+        },
+        "items": [
+          "pw070",
+          "pw071",
+          "pw072",
+          "pw073"
+        ],
+        "why": "Cooling wallet and cooler for days; a 12 V fridge on a station for weeks. CDC: if a life depends on the drug, use it until a replacement is available."
+      },
+      "hot_climate": {
+        "applies_if": {
+          "question": "climate_priorities",
+          "in": [
+            "hot",
+            "both"
+          ]
+        },
+        "items": [
+          "pw080",
+          "pw112"
+        ],
+        "why": "Battery fans and cooling towels first. Heat is the biggest risk for the child, the dogs and refrigerated medicines."
+      },
+      "cold_climate": {
+        "applies_if": {
+          "question": "climate_priorities",
+          "in": [
+            "cold",
+            "both"
+          ]
+        },
+        "items": [
+          "pw081",
+          "pw082",
+          "pw083"
+        ],
+        "why": "Heated blanket for adults, a CO-alarmed propane heater and hand warmers; wool and sleeping bags are in the household gear list."
+      },
+      "owns_or_plans_generator": {
+        "applies_if": {
+          "any_of": [
+            {
+              "question": "power_already_owned",
+              "includes_any": [
+                "gas_generator",
+                "propane_or_dual_fuel_generator"
+              ]
+            },
+            {
+              "question": "scenario_focus",
+              "in": [
+                "power",
+                "both"
+              ]
+            }
+          ]
+        },
+        "items": [
+          "pw040",
+          "pw044",
+          "pw054",
+          "pw103",
+          "pw104",
+          "pw120",
+          "pw121",
+          "pw122",
+          "pw123",
+          "pw124",
+          "pw125",
+          "pw126",
+          "pw127",
+          "pw128"
+        ],
+        "why": "A quiet inverter generator plus fuel and upkeep supplies."
+      },
+      "owns_home_with_electrician": {
+        "applies_if": {
+          "question": "own_or_rent",
+          "in": [
+            "own",
+            "family_land"
+          ]
+        },
+        "items": [
+          "pw050",
+          "pw051",
+          "pw052",
+          "pw053",
+          "pw133"
+        ],
+        "why": "Transfer switch or interlock and an outdoor inlet for safe whole-circuit backup. Electrician and permit required."
+      },
+      "land_and_open_wind": {
+        "applies_if": {
+          "question": "own_or_rent",
+          "in": [
+            "own",
+            "family_land"
+          ]
+        },
+        "items": [
+          "pw090",
+          "pw091",
+          "pw092"
+        ],
+        "why": "Only after solar, and only with a good wind site. Ask a wind-site question."
+      },
+      "no_power_focus": {
+        "applies_if": {
+          "question": "scenario_focus",
+          "in": [
+            "no_power",
+            "both"
+          ]
+        },
+        "items": [
+          "pw033",
+          "pw083",
+          "pw110",
+          "pw111",
+          "pw112",
+          "pw113",
+          "pw070",
+          "pw072"
+        ],
+        "why": "Light, warmth, cooling and medicine storage with nothing to plug in."
+      }
+    },
+    "households": {
+      "demo": {
+        "known": {
+          "adults": [
+            "Adult 2",
+            "Adult 1"
+          ],
+          "children": [
+            {
+              "name": "Child",
+              "age": 3
+            }
+          ],
+          "dogs": [
+            {
+              "breed": "Doberman",
+              "weight_lb": 100,
+              "name": "Buddy"
+            }
+          ],
+          "location": "Example Town, NC",
+          "climate": "both (humid summers, cold winters)",
+          "budget_monthly_gear": 350,
+          "prescriptions": "everyone takes prescriptions (drug names unknown)",
+          "cpap": "some use CPAP; count, make and model unknown. The existing plan assumes 1 machine as a placeholder.",
+          "owned_per_household": "extension cords (reported owned, confirm)"
+        },
+        "ask_in_questions": [
+          "cpaps (make, model, humidifier, and how many)",
+          "refrigerated_meds",
+          "water_source (well pump surge)",
+          "own_or_rent",
+          "wood_stove_or_fireplace",
+          "power_already_owned",
+          "vehicles"
+        ],
+        "sizing_notes": [
+          "Baseline: one CPAP dry at 10 cmH2O needs about 90 Wh per night (about 106 Wh through an AC station).",
+          "pw001 (300 Wh x 0.85 = 255 Wh usable) covers about 2 dry CPAP nights, or 1 night plus lamps and phones.",
+          "Two CPAPs: add pw021 and size the station to 1 kWh (pw003) so both batteries recharge each day.",
+          "Buddy is cold-sensitive in winter: use a heated blanket only on adult beds and warm dog coats; do not plug a pet heater into the generator without supervision."
+        ],
+        "buy_order_hint": [
+          "pw020",
+          "pw001",
+          "pw061",
+          "pw060",
+          "pw062",
+          "pw063",
+          "pw064",
+          "pw101",
+          "pw070/pw071 if refrigerated meds",
+          "pw003",
+          "pw010"
+        ]
+      }
+    },
+    "baseline_totals_by_household": {
+      "note": "Items whose applies_if is true from facts already known (CPAP placeholder, pets, children, climate, chickens). Unanswered conditions count as false. Excludes alternatives and not-counted lines. Prices exclude shipping and tax.",
+      "by_household": {
+        "demo": {
+          "essential": 1296.03,
+          "next_tier": 1387.61,
+          "full_self_sufficiency": 399.0,
+          "all": 3082.64,
+          "items_counted": 31,
+          "months_at_350": {
+            "essential": 4,
+            "essential_plus_next": 8
+          }
+        }
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "ready_power",
+      "title": "Power Outages (Ready.gov)",
+      "url": "https://www.ready.gov/power-outages",
+      "used_for": "Outage planning, generator and CO safety, refrigerated food and medicine basics"
+    },
+    {
+      "id": "ready_hurricanes",
+      "title": "Hurricanes (Ready.gov)",
+      "url": "https://www.ready.gov/hurricanes",
+      "used_for": "Example Town hurricane-season prep"
+    },
+    {
+      "id": "redcross_power",
+      "title": "Power Outage Safety (American Red Cross)",
+      "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/power-outage.html",
+      "used_for": "Outage supplies, generator and CO safety"
+    },
+    {
+      "id": "cpsc_generators",
+      "title": "Generators and Engine-Driven Tools (CPSC)",
+      "url": "https://www.cpsc.gov/Safety-Education/Safety-Guides/Carbon-Monoxide-Home/Generators-and-Engine-Driven-Tools",
+      "used_for": "Outdoors only, 20 ft rule, CO alarms"
+    },
+    {
+      "id": "cpsc_hurricane",
+      "title": "CPSC Warns of Generator, Carbon Monoxide and Fire Hazards Ahead of Hurricane Season (May 27, 2026)",
+      "url": "https://www.cpsc.gov/Newsroom/News-Releases/2026/CPSC-Warns-of-Generator-Carbon-Monoxide-and-Fire-Hazards-Ahead-of-Hurricane-Season",
+      "used_for": "CO shut-off, UL 2201 / PGMA G300-2023 models, monthly CO alarm tests, generator tents"
+    },
+    {
+      "id": "cpsc_winter",
+      "title": "CPSC Winter Weather Safety Tips (Mar 16, 2026)",
+      "url": "https://www.cpsc.gov/Newsroom/News-Releases/2026/CPSC-Issues-Winter-Weather-Safety-Tips-to-Prevent-Fires-and-Carbon-Monoxide-Poisoning",
+      "used_for": "Cold-weather generator and heater safety"
+    },
+    {
+      "id": "fda_insulin",
+      "title": "Information Regarding Insulin Storage and Switching Between Products in an Emergency (FDA)",
+      "url": "https://www.fda.gov/drugs/emergency-preparedness-drugs/information-regarding-insulin-storage-and-switching-between-products-emergency",
+      "used_for": "Insulin 59-86 F for up to 28 days; keep cool, do not freeze"
+    },
+    {
+      "id": "fda_disaster",
+      "title": "Safe Drug Use After a Natural Disaster (FDA)",
+      "url": "https://www.fda.gov/drugs/emergency-preparedness-drugs/safe-drug-use-after-natural-disaster",
+      "used_for": "Cooler with ice or frozen gel packs for medicines needing refrigeration"
+    },
+    {
+      "id": "cdc_refrigerated",
+      "title": "Refrigerated Drugs (CDC)",
+      "url": "https://www.cdc.gov/natural-disasters/psa-toolkit/refrigerated-drugs.html",
+      "used_for": "Power out a day or more: discard refrigerated drugs unless the label says otherwise; life-sustaining drugs may be used until replaced"
+    },
+    {
+      "id": "cdc_insulin",
+      "title": "Managing Insulin in an Emergency (CDC)",
+      "url": "https://www.cdc.gov/diabetes/articles/managing-insulin-in-emergency.html",
+      "used_for": "Insulin in an outage"
+    },
+    {
+      "id": "medistrom_pilot24",
+      "title": "Medistrom Pilot-24 Lite product page and manual",
+      "url": "https://www.medistrom.com/products-pilot24-lite.html",
+      "used_for": "95 Wh capacity, 24 V, disable humidifier and heated tube on battery"
+    },
+    {
+      "id": "resmed_battery_guide",
+      "title": "ResMed Battery Guide: Using Stand-Alone Deep-Cycle Batteries",
+      "url": "https://ap.resmed.com/hubfs/Technical%20Service/198103%20BATTERY%20GUIDE.pdf",
+      "used_for": "Use a DC/DC converter rather than an inverter; deep-cycle battery; converter cutoff at 10.5 V"
+    },
+    {
+      "id": "resmed_airsense11_dcdc",
+      "title": "AirSense 11 DC/DC Converter (ResMed Shop UK)",
+      "url": "https://shop.resmed.com/GB/en/cpap-spare-parts/airsense-11-converter/p/39231",
+      "used_for": "12 V / 24 V input, 24 V 3.75 A output, humidifier support"
+    },
+    {
+      "id": "cpapclarity",
+      "title": "CPAP Travel Battery Guide (CPAP Clarity)",
+      "url": "https://cpapclarity.com/learn/cpap-travel-battery-guide",
+      "used_for": "AirSense 10 dry watts (8.4 W at 6 cmH2O to 19.9 W at 20) and humidifier multipliers; secondary source"
+    },
+    {
+      "id": "campgear",
+      "title": "CPAP on a Battery: Hours by Pressure and Humidifier (Camp Gear Experts)",
+      "url": "https://campgearexperts.com/power-lighting/how-long-will-a-cpap-run-on-a-battery/",
+      "used_for": "Pressure and humidifier table from ResMed current figures; secondary source"
+    },
+    {
+      "id": "airsense11_guide",
+      "title": "AirSense 11 user guide (ResMed)",
+      "url": "https://portalimages.blob.core.windows.net/products/pdfs/e4loigf3_airsense11_user-guide_amer_mul.pdf",
+      "used_for": "65 W power supply: 56.1 W typical, 73.2 W peak"
+    },
+    {
+      "id": "nrel_pvwatts",
+      "title": "PVWatts Calculator (NREL)",
+      "url": "https://pvwatts.nrel.gov/",
+      "used_for": "Peak sun hours and solar sizing for an exact address"
+    }
+  ],
+  "summary": {
+    "catalog_totals_with_duplicates": {
+      "essential": 1558.44,
+      "next_tier": 3137.33,
+      "full_self_sufficiency": 3531.95,
+      "all_priced": 8227.72
+    },
+    "catalog_totals_excluding_items_also_in_demo_gear": {
+      "essential": 496.71,
+      "next_tier": 1691.98,
+      "full_self_sufficiency": 3531.95,
+      "all_priced": 5720.64
+    },
+    "by_category": {
+      "Solar generators and power stations": {
+        "items": 9,
+        "priced": 9,
+        "not_priced": 0
+      },
+      "Solar panels and cabling": {
+        "items": 4,
+        "priced": 4,
+        "not_priced": 0
+      },
+      "CPAP power": {
+        "items": 14,
+        "priced": 12,
+        "not_priced": 2
+      },
+      "Fuel generators": {
+        "items": 5,
+        "priced": 4,
+        "not_priced": 1
+      },
+      "Transfer switch, inlet and heavy cords": {
+        "items": 7,
+        "priced": 6,
+        "not_priced": 1
+      },
+      "Small device charging, batteries and lighting": {
+        "items": 8,
+        "priced": 8,
+        "not_priced": 0
+      },
+      "Refrigeration and cooling for medicines": {
+        "items": 4,
+        "priced": 4,
+        "not_priced": 0
+      },
+      "Fans, heat and cooling": {
+        "items": 4,
+        "priced": 4,
+        "not_priced": 0
+      },
+      "Wind power": {
+        "items": 3,
+        "priced": 3,
+        "not_priced": 0
+      },
+      "Safety: CO, fire, generator cover and wheels": {
+        "items": 5,
+        "priced": 5,
+        "not_priced": 0
+      },
+      "No-power alternatives": {
+        "items": 4,
+        "priced": 4,
+        "not_priced": 0
+      },
+      "Maintenance and repair supplies": {
+        "items": 17,
+        "priced": 15,
+        "not_priced": 2
+      }
+    },
+    "item_count": 84,
+    "priced_items": 78,
+    "not_priced_items": 6,
+    "sale_items": [
+      {
+        "key": "pw004",
+        "name": "EcoFlow RIVER 2 Pro",
+        "price": 369,
+        "was": 529,
+        "url": "https://us.ecoflow.com/products/river-2-pro-portable-power-station?variant=54320636198985"
+      },
+      {
+        "key": "pw006",
+        "name": "Anker SOLIX C1000X Gen 2",
+        "price": 549.99,
+        "was": 800,
+        "url": "https://outboundpower.com/products/anker-solix-c1000x-gen-2-portable-power-station-1024wh-2000w-600w-solar-input"
+      },
+      {
+        "key": "pw007",
+        "name": "EcoFlow DELTA 2 Max",
+        "price": 1029,
+        "was": 1299,
+        "url": "https://us.ecoflow.com/products/delta-2-max-portable-power-station?variant=54615943512137"
+      },
+      {
+        "key": "pw011",
+        "name": "EcoFlow 160 W portable panel",
+        "price": 152.14,
+        "was": 179,
+        "url": "https://326energy.com/product/ecoflow-160w"
+      },
+      {
+        "key": "pw040",
+        "name": "Champion 2500 W Dual Fuel Inverter with CO Shield",
+        "price": 488.6,
+        "was": 649,
+        "url": "https://dealerstore.championpowerequipment.com/products/2500w-dual-fuel-inverter-with-co-shield%C2%AE?variant=43106837397551"
+      },
+      {
+        "key": "pw042",
+        "name": "WEN DF450i",
+        "price": 699.99,
+        "was": 829.77,
+        "url": "https://wenproducts.com/products/wen-df450i-super-quiet-4500-watt-dual-fuel-rv-ready-portable-inverter-generator-with-fuel-shut-off?variant=50087565066515"
+      },
+      {
+        "key": "pw053",
+        "name": "oviitech 25 ft L14-30P/R",
+        "price": 66.99,
+        "was": 82,
+        "url": "https://www.newegg.com/p/0PY-00X2-00013"
+      },
+      {
+        "key": "pw103",
+        "name": "GenTent Inverter Kit",
+        "price": 162.49,
+        "was": 195,
+        "url": "https://www.lowes.com/pd/GenTent-Generator-Running-Cover-Inverter-Kit-Extreme-Tan-for-Fully-Encased-Inverter-Generators/5013598183"
+      },
+      {
+        "key": "pw126",
+        "name": "Hopkins FloTool multi-purpose funnel 10704",
+        "price": 1.65,
+        "was": 6.99,
+        "url": "https://shop.advanceautoparts.com/p/flotool-multi-purpose-funnel-with-on-off-spout-and-handle-10704/89011616-P"
+      },
+      {
+        "key": "pw129",
+        "name": "Klein Tools MM400",
+        "price": 54.97,
+        "was": 79.76,
+        "url": "https://linerootsnw.com/products/klein-tools-mm400-digital-multimeter-auto-ranging-600v?variant=46125834207385"
+      }
+    ],
+    "note": "Catalog totals count each primary line once at year_qty and exclude alternatives and lines marked count_in_totals false. Excludes shipping, tax and electrician labor. Not a household total: see sizing.baseline_totals_by_household."
+  }
+}

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Offline · Project Blue Ridge Readiness</title>
+<style>body{font-family:Georgia,serif;background:#efe6d4;color:#22352a;margin:0;padding:24px;font-size:20px;line-height:1.5}h1{font-size:30px;margin:0 0 12px}a{color:#8a4a24;font-weight:700}.box{background:#fff;border:2px solid #b9a98c;border-radius:6px;padding:18px;max-width:560px}li{margin:6px 0}</style></head>
+<body><div class="box"><h1>You're offline</h1>
+<p>This page (<code>__PATH__</code>) was not saved on this phone yet. Open each page once while you're online and it will work without a connection after that.</p>
+<p>Pages already saved on this phone:</p><ul id="saved"><li>Checking…</li></ul>
+<p><a href="/">Back to the start</a></p></div>
+<script>
+if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+  navigator.serviceWorker.addEventListener("message", function (e) {
+    if (!e.data || e.data.type !== "cached-pages") return;
+    var ul = document.getElementById("saved"); ul.innerHTML = "";
+    e.data.paths.filter(function (p) { return p.indexOf("/h/") === 0 || p === "/"; }).sort().forEach(function (p) { var li = document.createElement("li"); var a = document.createElement("a"); a.href = p; a.textContent = p; li.appendChild(a); ul.appendChild(li); });
+    if (!ul.children.length) ul.innerHTML = "<li>None yet.</li>";
+  });
+  navigator.serviceWorker.controller.postMessage({ type: "cached-pages" });
+} else { document.getElementById("saved").innerHTML = "<li>None yet.</li>"; }
+</script></body></html>

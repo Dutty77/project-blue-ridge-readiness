@@ -1,0 +1,79 @@
+{
+ "_readme": "Mason-jar, band and lid inventory items for every household (Project Blue Ridge Readiness jars feature, Dec 5, 2026). NEW file. Rendered as the 'Jars, bands and lids on hand' block under Food Preservation. Counts are tracking-only (no yearly target, so they do not change plan totals); the plan's own jar-case lines (pints, quarts, lids and bands) stay as they are.",
+ "title": "Jars, bands and lids on hand",
+ "note": "Count what you actually own, by size. Jars and bands are reusable. Flat lids are single-use for canning: once a lid has sealed a processed jar, use a new one for the next batch. A used lid still works for storing dry food in a jar (no heat processing).",
+ "lid_source": "National Center for Home Food Preservation (NCHFP) and the USDA Complete Guide to Home Canning, Guide 1: use new flat lids every time you can; jars and screw bands can be reused when not cracked, chipped or rusted. https://nchfp.uga.edu/",
+ "items": [
+  {
+   "key": "jarsup_halfpint",
+   "name": "Mason jars, half-pint (8 fl oz)",
+   "unit": "jars",
+   "group": "jars",
+   "size": "half_pint",
+   "reusable": true,
+   "single_use": false
+  },
+  {
+   "key": "jarsup_pint",
+   "name": "Mason jars, pint (16 fl oz)",
+   "unit": "jars",
+   "group": "jars",
+   "size": "pint",
+   "reusable": true,
+   "single_use": false
+  },
+  {
+   "key": "jarsup_quart",
+   "name": "Mason jars, quart (32 fl oz)",
+   "unit": "jars",
+   "group": "jars",
+   "size": "quart",
+   "reusable": true,
+   "single_use": false
+  },
+  {
+   "key": "jarsup_halfgal",
+   "name": "Mason jars, half-gallon (64 fl oz)",
+   "unit": "jars",
+   "group": "jars",
+   "size": "half_gallon",
+   "reusable": true,
+   "single_use": false,
+   "notes": "Half-gallon jars are for dry goods and juice. They are not for pressure canning."
+  },
+  {
+   "key": "jarsup_band_reg",
+   "name": "Screw bands (rings), regular mouth",
+   "unit": "bands",
+   "group": "bands",
+   "reusable": true,
+   "single_use": false
+  },
+  {
+   "key": "jarsup_band_wide",
+   "name": "Screw bands (rings), wide mouth",
+   "unit": "bands",
+   "group": "bands",
+   "reusable": true,
+   "single_use": false
+  },
+  {
+   "key": "jarsup_lid_reg",
+   "name": "Canning flat lids, regular mouth",
+   "unit": "lids",
+   "group": "lids",
+   "reusable": false,
+   "single_use": true,
+   "notes": "Single-use for canning. Count new, unused lids."
+  },
+  {
+   "key": "jarsup_lid_wide",
+   "name": "Canning flat lids, wide mouth",
+   "unit": "lids",
+   "group": "lids",
+   "reusable": false,
+   "single_use": true,
+   "notes": "Single-use for canning. Count new, unused lids."
+  }
+ ]
+}

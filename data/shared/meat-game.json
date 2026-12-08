@@ -1,0 +1,210 @@
+{
+ "_readme": "Meat and game entry data for Project Blue Ridge Readiness (jars/meat feature, Dec 5, 2026). NEW file. All shelf-life numbers are quoted from USDA FSIS or NCHFP/USDA canning guidance with the source on the line. Where no official figure exists (fish in the freezer, home cured or smoked meat, freeze-dried meat) the app shows NO date rather than inventing one.",
+ "types": [
+  {
+   "id": "beef",
+   "label": "Beef",
+   "group": "red"
+  },
+  {
+   "id": "pork",
+   "label": "Pork",
+   "group": "red"
+  },
+  {
+   "id": "chicken",
+   "label": "Chicken",
+   "group": "poultry"
+  },
+  {
+   "id": "turkey",
+   "label": "Turkey",
+   "group": "poultry"
+  },
+  {
+   "id": "venison",
+   "label": "Venison (deer)",
+   "group": "game"
+  },
+  {
+   "id": "wild_hog",
+   "label": "Wild hog",
+   "group": "game"
+  },
+  {
+   "id": "fish",
+   "label": "Fish",
+   "group": "fish"
+  },
+  {
+   "id": "other_game",
+   "label": "Other game",
+   "group": "game"
+  }
+ ],
+ "cuts": [
+  {
+   "id": "ground",
+   "label": "Ground"
+  },
+  {
+   "id": "roasts",
+   "label": "Roasts"
+  },
+  {
+   "id": "steaks",
+   "label": "Steaks / chops"
+  },
+  {
+   "id": "stew",
+   "label": "Stew meat"
+  },
+  {
+   "id": "sausage",
+   "label": "Sausage"
+  }
+ ],
+ "storage": [
+  {
+   "id": "frozen",
+   "label": "Frozen",
+   "power": true
+  },
+  {
+   "id": "canned",
+   "label": "Pressure-canned in jars",
+   "jars": true
+  },
+  {
+   "id": "jerky",
+   "label": "Jerky / dehydrated"
+  },
+  {
+   "id": "cured",
+   "label": "Cured / smoked"
+  },
+  {
+   "id": "freeze_dried",
+   "label": "Freeze-dried"
+  }
+ ],
+ "packaged_weight_note": "Enter the packaged (butchered, boneless-or-as-packed) weight. Not live weight or field-dressed weight.",
+ "freezer_months": {
+  "source": "USDA FSIS, Freezing and Food Safety, Freezer Storage Chart (0 \u00b0F), last updated Aug 9, 2024: https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/freezing-and-food-safety",
+  "note": "Quality only. Food held at 0 \u00b0F stays safe indefinitely (FSIS).",
+  "lines": {
+   "ground": {
+    "label": "Meat, uncooked ground",
+    "months": [
+     3,
+     4
+    ]
+   },
+   "roasts_steaks": {
+    "label": "Meat, uncooked roasts / steaks or chops",
+    "months": [
+     4,
+     12
+    ]
+   },
+   "sausage": {
+    "label": "Bacon and sausage",
+    "months": [
+     1,
+     2
+    ]
+   },
+   "poultry_whole": {
+    "label": "Poultry, uncooked whole",
+    "months": [
+     12,
+     12
+    ]
+   },
+   "poultry_parts": {
+    "label": "Poultry, uncooked parts",
+    "months": [
+     9,
+     9
+    ]
+   },
+   "game": {
+    "label": "Wild game, uncooked",
+    "months": [
+     8,
+     12
+    ]
+   }
+  }
+ },
+ "freezer_rules": {
+  "note": "Per type group and cut: which chart line applies. The shortest line among the cuts picked is shown (use the soonest). Poultry has no 'ground' line on the FSIS chart, so ground poultry uses the ground-meat line to stay on the safe side. FSIS does not list stew meat; it is cut-up roast, so it uses the roast line. Fish is not on the FSIS chart, so no date is shown for it. Ground game uses the ground-meat line, which is shorter than the wild game line.",
+  "red": {
+   "ground": "ground",
+   "roasts": "roasts_steaks",
+   "steaks": "roasts_steaks",
+   "stew": "roasts_steaks",
+   "sausage": "sausage"
+  },
+  "poultry": {
+   "ground": "ground",
+   "roasts": "poultry_whole",
+   "steaks": "poultry_parts",
+   "stew": "poultry_parts",
+   "sausage": "sausage"
+  },
+  "game": {
+   "ground": "ground",
+   "roasts": "game",
+   "steaks": "game",
+   "stew": "game",
+   "sausage": "sausage"
+  },
+  "fish": {},
+  "no_cut_default": {
+   "red": null,
+   "poultry": null,
+   "game": "game",
+   "fish": null
+  }
+ },
+ "canned": {
+  "months": [
+   12,
+   12
+  ],
+  "label": "Home-canned meat: best quality within about 1 year",
+  "source": "NCHFP, Storing Home Canned Foods (https://nchfp.uga.edu/how/store/general-information/storing-home-canned-foods/) and USDA/NIFA Canning Meat, Poultry and Game: store sealed jars in a cool, dark, dry place and use within a year for best quality; pressure canning only for meat, poultry and game.",
+  "note": "Sealed, properly processed jars stay safe longer, but quality drops after about a year. Check every seal before opening."
+ },
+ "jerky": {
+  "raw_to_finished": 4,
+  "ounces_finished_per_raw_lb": 4,
+  "source": "USDA FSIS, Jerky and Food Safety: about 1 pound of raw meat makes about 4 ounces of jerky. https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/meat/jerky-and-food-safety",
+  "pantry_months": [
+   1,
+   2
+  ],
+  "pantry_label": "Home-dried jerky: about 1 to 2 months in a sealed container at room temperature; refrigerate or freeze to keep it longer",
+  "pantry_source": "USDA FSIS, Jerky and Food Safety, and University of Kentucky Extension FCS3-594 (Jerky). Freezing is the way to hold it longer."
+ },
+ "cured": {
+  "label": "No single USDA shelf-life for home-cured or smoked meat. Follow your recipe, and keep it cold (refrigerate or freeze) after smoking unless it is a dry-cured product."
+ },
+ "freeze_dried": {
+  "label": "No USDA shelf-life figure for home freeze-dried meat. Follow your freeze-dryer maker's guidance and keep it sealed and dry."
+ },
+ "blackout": {
+  "full_freezer_hours": 48,
+  "half_full_freezer_hours": 24,
+  "source": "USDA FSIS, Freezing and Food Safety (Power Outage in Freezer) and Keeping Food Safe During an Emergency: a full freezer keeps food frozen about 2 days if the door stays shut; a half-full freezer about 1 day. Discard food that has been above 40 \u00b0F for more than 2 hours.",
+  "power_planner_appliances": [
+   "chest_freezer",
+   "meat_freezer"
+  ]
+ },
+ "plan_credit": {
+  "category_match": "Canned meat & fish",
+  "method": "Pounds are counted against the household's canned meat and fish plan items (tuna, chicken, spam and so on), split in proportion to each item's yearly target in pounds (cans x the oz printed on the can). 1 lb of packaged meat counts as 1 lb of the plan. Jerky counts at 4 lb of raw meat per finished lb."
+ }
+}

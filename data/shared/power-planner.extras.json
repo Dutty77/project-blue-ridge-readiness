@@ -1,0 +1,694 @@
+{
+  "title": "Project Blue Ridge Readiness blackout power planner extras",
+  "schema": "power-planner/v1-extras",
+  "updated": "2026-12-05",
+  "for": "power-planner.json",
+  "note": "Docs, worked examples, and source citations. Not required at runtime by plan(). Appliance and formula source[] ids in the main file resolve to sources[].id here.",
+  "reference_impl": {
+    "file": "shared/power-planner.js",
+    "export": "plan",
+    "signature": "plan(input, planner, powerCatalog)",
+    "returns": "{ runningW, surgeW, dailyWh, recommendations[] , tier, tierLabel, generator, generatorRequiredW, batteryWh, solarW, panelCount, fuel{}, gap{}, owned{}, comfort_estimates{}, wind{}, medical{}, shoppingList[], totalCost, budget{}, allWeather{}, explain[], warnings[], breakdown[], by_season{} }",
+    "input_keys": {
+      "household": "demo",
+      "appliances": "[ 'fridge', { id:'cpap_dry', qty:1, hours:8 }, ... ] (also accepted as power_appliances)",
+      "custom_loads": "[{name, running_w, surge_w, hours, duty_cycle}]",
+      "days_offgrid": "3|7|14|30",
+      "budget_total": "number, optional",
+      "budget_monthly_gear": "number, optional",
+      "own_or_rent": "own|rent|family_land|other",
+      "fuel_pref": "either|gas|propane|none",
+      "sun_site": "roof_south_clear|yard_can_aim|partial_shade|mostly_shade|none",
+      "wind_site": "open_windy|some_wind|sheltered|unknown",
+      "climate_priorities": "cold|hot|both",
+      "panel_brand": "square_d|siemens|eaton|ge|other|unknown",
+      "power_already_owned": "array (existing question)",
+      "cpap_make": "resmed_airsense_11|resmed_airsense_10|resmed_airmini|philips_dreamstation|other_or_unknown",
+      "owned_generator_w": "number, optional (legacy: treated as one generator_portable if power_owned_gear has no generator)",
+      "power_owned_gear": "[{type, running_w?, surge_w?, wh?, w?, qty, fuel?}]",
+      "power_comfort": "essentials|comfortable|normal_life (optional; omitted = use the appliance list as-is, for backward compatibility)",
+      "soft_start_ac": "boolean",
+      "stagger": "false to add up every short-use load too"
+    },
+    "source_code": "/* Project Blue Ridge Readiness: blackout power planner (reference implementation).\n *\n * Pure, dependency-free. Works in Node (CommonJS) and in the browser (window.PowerPlanner).\n *\n *   plan(input, planner, powerCatalog) -> {\n *     runningW, surgeW, dailyWh, recommendations[],            // the four keys your assistant asked for\n *     tier, tierLabel, generator, batteryWh, solarW, fuel, shoppingList, explain[], ...\n *   }\n *\n * planner      = parsed shared/power-planner.json\n * powerCatalog = parsed shared/power.json (for product ids, prices and links)\n * Both may be passed as input.planner / input.powerCatalog instead. In Node they are loaded\n * from the JSON files next to this file if omitted.\n * plan() does not load or need power-planner.extras.json (reference_impl, examples, sources).\n *\n * Nothing here gives electrical wiring instructions. Anything that touches the breaker panel\n * says \"have an electrician do it\".\n */\n(function (root, factory) {\n  if (typeof module === 'object' && module.exports) module.exports = factory();\n  else root.PowerPlanner = factory();\n})(typeof self !== 'undefined' ? self : this, function () {\n  'use strict';\n\n  var PANEL_W = 160; // pw011 portable panel, watts\n  var ceil = Math.ceil, max = Math.max, min = Math.min, round = Math.round;\n  function r0(x) { return round(x); }\n  function r1(x) { return round(x * 10) / 10; }\n  function r2(x) { return round(x * 100) / 100; }\n  function ceilTo(x, step) { return ceil(x / step) * step; }\n  function fmt(n) { return String(r0(n)).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ','); }\n  function money(n) { return '$' + (Math.round(n * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }\n\n  var FLAG_TEXT = {\n    needs_240v_outlet: 'Needs a generator or power station with a 240 V outlet (look for a 30 A L14-30 outlet).',\n    needs_transfer_switch_or_inlet: 'Hard-wired: run it through a generator inlet plus an interlock or transfer switch that an electrician installs.',\n    hardwired_needs_transfer_switch: 'Hard-wired: it can only run from a generator through a transfer switch or interlock that an electrician installs.',\n    estimate_from_motor_size: 'This number is an estimate from the motor size. Read the pump nameplate (amps x 240 V) or ask the well installer.',\n    avoid_on_backup: 'Uses a lot of power. A different way to do the same job is cheaper on backup power.',\n    big_generator: 'Needs a large generator (7,500 W or more) or a standby generator an electrician installs.',\n    soft_start_recommended: 'Ask an HVAC technician about a soft-start kit; it greatly reduces the start-up jolt.',\n    life_support_call_supplier: 'Medical oxygen must not stop. Call your equipment supplier and doctor for a backup plan BEFORE an outage; do not depend only on a generator.',\n    battery_only_option: 'Can run on a battery alone (no generator needed): a CPAP battery plus a power station.'\n  };\n\n  function loadDefaults() {\n    var out = {};\n    if (typeof require === 'function') {\n      try {\n        var path = require('path'), fs = require('fs');\n        var cand = [__dirname, path.join(__dirname, '..', 'shared')];\n        for (var i = 0; i < cand.length; i++) {\n          var p = path.join(cand[i], 'power-planner.json');\n          if (!out.planner && fs.existsSync(p)) out.planner = JSON.parse(fs.readFileSync(p, 'utf8'));\n          var q = path.join(cand[i], 'power.json');\n          if (!out.catalog && fs.existsSync(q)) out.catalog = JSON.parse(fs.readFileSync(q, 'utf8'));\n        }\n      } catch (e) { /* ignore */ }\n    }\n    return out;\n  }\n\n  function flattenCatalog(cat) {\n    var m = {};\n    ((cat && cat.categories) || []).forEach(function (c) {\n      (c.items || []).forEach(function (it) { m[it.key] = it; });\n    });\n    return m;\n  }\n\n  /* Accept both short keys and the wizard's power_* answer keys. */\n  function normalize(input) {\n    var i = input || {};\n    function pick() { for (var k = 0; k < arguments.length; k++) if (i[arguments[k]] !== undefined && i[arguments[k]] !== null) return i[arguments[k]]; return undefined; }\n    var owned = pick('power_already_owned', 'already_owned') || [];\n    return {\n      household: pick('household', 'power_household') || 'demo',\n      appliances: pick('appliances', 'power_appliances') || [],\n      custom_loads: pick('custom_loads', 'power_custom_loads') || [],\n      days: Number(pick('days_offgrid', 'power_days_offgrid') || 3),\n      budgetTotal: pick('budget_total', 'power_budget_total'),\n      budgetMonthly: pick('budget_monthly', 'budget_monthly_gear'),\n      ownRent: pick('own_or_rent') || 'own',\n      fuel: pick('fuel_pref', 'power_fuel_pref') || 'either',\n      sun: pick('sun_site', 'power_sun_site') || 'yard_can_aim',\n      wind: pick('wind_site') || 'unknown',\n      climate: pick('climate_priorities') || 'both',\n      panel: pick('panel_brand') || 'unknown',\n      owned: owned,\n      cpapMake: pick('cpap_make', 'power_cpap_make') || 'other_or_unknown',\n      ownedGenW: pick('owned_generator_w', 'power_owned_generator_w'),\n      ownedGear: pick('owned_gear', 'power_owned_gear') || [],\n      comfort: pick('comfort', 'power_comfort'),\n      softStart: !!pick('soft_start_ac', 'power_soft_start_ac'),\n      stagger: i.stagger !== false\n    };\n  }\n\n  function resolveItems(n, P) {\n    var byId = {};\n    P.appliances.forEach(function (a) { byId[a.id] = a; });\n    var items = [], unknown = [];\n    n.appliances.forEach(function (sel) {\n      var id = typeof sel === 'string' ? sel : sel.id;\n      var a = byId[id];\n      if (!a) { unknown.push(id); return; }\n      var qty = (sel && sel.qty) || 1;\n      var hours = (sel && sel.hours !== undefined && sel.hours !== null) ? sel.hours : a.default_hours_per_day;\n      var duty = (sel && sel.duty_cycle !== undefined) ? sel.duty_cycle : a.duty_cycle;\n      var rw = (sel && sel.running_w) || a.running_w;\n      var sw = (sel && sel.surge_w !== undefined) ? sel.surge_w : a.surge_w;\n      items.push({ id: a.id, name: a.name, qty: qty, hours: hours, duty: duty, running_w: rw, surge_w: sw,\n        tags: a.tags || [], voltage: a.voltage, critical: !!a.critical || (a.tags || []).indexOf('medical') >= 0,\n        pattern: a.use_pattern, seasons: a.seasons || ['winter', 'summer'], flags: a.flags || [] });\n    });\n    (n.custom_loads || []).forEach(function (c, k) {\n      items.push({ id: 'custom_' + k, name: c.name || 'Custom load', qty: c.qty || 1, hours: c.hours || 1, duty: c.duty_cycle || 1,\n        running_w: c.running_w || 0, surge_w: c.surge_w || 0, tags: c.tags || [], voltage: c.voltage || '120V',\n        critical: !!c.critical, pattern: c.use_pattern || 'always', seasons: ['winter', 'summer'], flags: [] });\n    });\n    return { items: items, unknown: unknown };\n  }\n\n  function seasonTotals(items, season, K, stagger) {\n    var inS = items.filter(function (it) { return it.seasons.indexOf(season) >= 0; });\n    var always = 0, shorts = [], wh = 0, crit = 0, critRun = 0, surge = 0, has240 = 0;\n    inS.forEach(function (it) {\n      var run = it.running_w * it.qty;\n      var e = run * it.hours * it.duty;\n      wh += e;\n      if (it.critical) { crit += e; critRun += run; }\n      if (it.surge_w > surge) surge = it.surge_w;\n      if (it.voltage === '240V') has240++;\n      if (it.pattern === 'short') shorts.push(run); else always += run;\n    });\n    shorts.sort(function (a, b) { return b - a; });\n    var shortSum = stagger ? shorts.slice(0, 2).reduce(function (s, v) { return s + v; }, 0) : shorts.reduce(function (s, v) { return s + v; }, 0);\n    return {\n      season: season,\n      runningW: r0(always + shortSum),\n      surgeW: r0(surge),\n      dailyWh: r0(wh * K.loss),\n      criticalWh: r0(crit * K.loss),\n      criticalRunningW: r0(critRun),\n      has240: has240,\n      itemCount: inS.length\n    };\n  }\n\n  function evalCond(c, ctx) {\n    if (c.always) return true;\n    if (c.any_of) return c.any_of.some(function (x) { return evalCond(x, ctx); });\n    if (c.all_of) return c.all_of.every(function (x) { return evalCond(x, ctx); });\n    if (c.tags_any) return c.tags_any.some(function (t) { return ctx.tags.indexOf(t) >= 0; });\n    if (c.metric) {\n      var v = ctx.metrics[c.metric];\n      if (c.gte !== undefined && !(v >= c.gte)) return false;\n      if (c.gt !== undefined && !(v > c.gt)) return false;\n      if (c.lte !== undefined && !(v <= c.lte)) return false;\n      if (c.lt !== undefined && !(v < c.lt)) return false;\n      return true;\n    }\n    return false;\n  }\n\n\n  var SOFT_START_REDUCTION = 0.70; // planning figure from maker \"up to 75%\" claims\n\n  function typeLib(P) {\n    var m = {};\n    (P.owned_gear_types || []).forEach(function (ty) { m[ty.type] = ty; });\n    return m;\n  }\n  function isGenType(ty) { return ty && String(ty).indexOf('generator_') === 0; }\n\n  function resolveOwnedGear(n, P) {\n    var lib = typeLib(P);\n    var raw = (n.ownedGear || []).slice();\n    var hasGen = raw.some(function (e) { return e && isGenType(e.type); });\n    if (n.ownedGenW && !hasGen) {\n      raw.push({ type: 'generator_portable', running_w: Number(n.ownedGenW), qty: 1 });\n    }\n    var gens = [], stations = [], panelW = 0, storedWh = 0, gasGal = 0, propLb = 0, entries = [];\n    raw.forEach(function (e) {\n      if (!e || !e.type) return;\n      var T = lib[e.type] || {};\n      var qty = (e.qty != null && e.qty !== '') ? Number(e.qty) : 1;\n      if (!(qty > 0)) qty = 1;\n      var row = { type: e.type, name: T.name || e.type, category: T.category, qty: qty };\n      if (T.category === 'generator' || isGenType(e.type)) {\n        var runGiven = e.running_w != null && e.running_w !== '';\n        var surgeGiven = e.surge_w != null && e.surge_w !== '';\n        row.running_w = Number(runGiven ? e.running_w : T.running_w) || 0;\n        // Type default surge only when they picked a type with no custom running watts.\n        // If they entered running watts (including legacy power_owned_generator_w), scale\n        // starting watts from that figure so a 7,500 W unit is not stuck at the 6,250 W type default.\n        if (surgeGiven) row.starting_w = Number(e.surge_w) || 0;\n        else if (!runGiven && T.surge_w) row.starting_w = Number(T.surge_w) || 0;\n        else row.starting_w = 0;\n        var ratio = (T.running_w && T.surge_w) ? (T.surge_w / T.running_w) : 1.25;\n        if (!row.starting_w && row.running_w) row.starting_w = r0(row.running_w * ratio);\n        else if (!row.running_w && row.starting_w) row.running_w = r0(row.starting_w / ratio);\n        if (row.starting_w < row.running_w) row.starting_w = row.running_w;\n        row.fuel = e.fuel || T.fuel || 'gasoline';\n        row.gal_per_hour_half_load = T.gal_per_hour_half_load;\n        row.lb_per_hour_half_load = T.lb_per_hour_half_load;\n        gens.push(row);\n      } else if (T.category === 'power_station' || e.type === 'power_station') {\n        row.wh = Number(e.wh != null ? e.wh : T.wh) || 0;\n        row.output_w = Number(e.w != null ? e.w : (e.running_w != null ? e.running_w : T.w)) || 0;\n        row.starting_w = Number(e.surge_w != null ? e.surge_w : T.surge_w) || row.output_w;\n        var dodS = T.usable_dod != null ? T.usable_dod : 0.80;\n        row.usable_wh = row.wh * qty * dodS;\n        stations.push(row);\n        storedWh += row.usable_wh;\n      } else if (T.category === 'solar' || e.type === 'solar_panel') {\n        row.w = Number(e.w != null ? e.w : T.w) || 0;\n        panelW += row.w * qty;\n      } else if (T.category === 'battery') {\n        row.wh = Number(e.wh != null ? e.wh : T.wh) || 0;\n        row.chemistry = T.chemistry;\n        var dodB = T.usable_dod != null ? T.usable_dod : 0.50;\n        row.usable_wh = row.wh * qty * dodB;\n        storedWh += row.usable_wh;\n      } else if (e.type === 'fuel_gasoline') {\n        row.gallons = Number(e.gallons != null ? e.gallons : e.qty) || 0;\n        gasGal += row.gallons;\n      } else if (e.type === 'fuel_propane') {\n        row.lb = Number(e.lb != null ? e.lb : e.qty) || 0;\n        propLb += row.lb;\n      }\n      entries.push(row);\n    });\n    var runningW = 0, startingW = 0;\n    gens.forEach(function (g) {\n      runningW += g.running_w * g.qty;\n      if (g.starting_w > startingW) startingW = g.starting_w;\n    });\n    stations.forEach(function (s) {\n      runningW += s.output_w * s.qty;\n      if (s.starting_w > startingW) startingW = s.starting_w;\n    });\n    return {\n      entries: entries, generators: gens, stations: stations,\n      panelW: panelW, storedWh: r0(storedWh),\n      gasoline_gal: gasGal, propane_lb: propLb,\n      runningW: r0(runningW), startingW: r0(startingW),\n      display_w: startingW || runningW,\n      hasGenerator: gens.length > 0,\n      hasStation: stations.length > 0\n    };\n  }\n\n  function comfortInclude(P, level) {\n    var seen = {}, tags = [], tagSeen = {};\n    function walk(lv) {\n      var L = P.comfort_levels && P.comfort_levels[lv];\n      if (!L) return;\n      if (L.inherits) walk(L.inherits);\n      (L.include_ids || []).forEach(function (id) { seen[id] = 1; });\n      (L.include_tags || []).forEach(function (x) { if (!tagSeen[x]) { tagSeen[x] = 1; tags.push(x); } });\n    }\n    walk(level);\n    return { seen: seen, tags: tags, level: P.comfort_levels && P.comfort_levels[level] };\n  }\n\n  function itemInComfort(it, inc) {\n    if (inc.seen[it.id]) return true;\n    return (it.tags || []).some(function (tg) { return inc.tags.indexOf(tg) >= 0; });\n  }\n\n  function comfortAddList(P, level) {\n    var list = [];\n    function walk(lv) {\n      var L = P.comfort_levels && P.comfort_levels[lv];\n      if (!L) return;\n      if (L.inherits) walk(L.inherits);\n      (L.add_appliances || []).forEach(function (x) { list.push(x); });\n    }\n    walk(level);\n    return list;\n  }\n\n  function householdComfortAdd(P, household, level) {\n    var hd = (P.household_defaults || {})[household] || {};\n    var block = ((hd.comfort_add || {})[level]) || [];\n    var add = [], exclude = [];\n    if (Array.isArray(block)) add = block.slice();\n    else if (block && typeof block === 'object') {\n      add = (block.add || []).slice();\n      exclude = (block.exclude || []).slice();\n    }\n    var exKey = (hd.comfort_add || {})[level + '_exclude'];\n    if (Array.isArray(exKey)) exclude = exclude.concat(exKey);\n    return { add: add, exclude: exclude };\n  }\n\n  function mergeComfortItem(items, rec, P) {\n    var resolved = resolveItems({ appliances: [rec], custom_loads: [] }, P);\n    if (!resolved.items.length) return;\n    var neu = resolved.items[0];\n    var existing = null;\n    items.forEach(function (it) { if (it.id === neu.id) existing = it; });\n    if (existing) {\n      if (neu.qty > existing.qty) existing.qty = neu.qty;\n    } else {\n      items.push(neu);\n    }\n  }\n\n  function applyComfortToItems(items, level, P, household) {\n    if (!level || !P.comfort_levels || !P.comfort_levels[level]) return items;\n    var inc = comfortInclude(P, level);\n    var L = inc.level;\n    var keep = items.map(function (it) {\n      var copy = {};\n      Object.keys(it).forEach(function (k) { copy[k] = it[k]; });\n      return copy;\n    });\n    comfortAddList(P, level).forEach(function (rec) { mergeComfortItem(keep, rec, P); });\n    var hh = householdComfortAdd(P, household, level);\n    hh.add.forEach(function (rec) { mergeComfortItem(keep, rec, P); });\n    if (hh.exclude.length) keep = keep.filter(function (it) { return hh.exclude.indexOf(it.id) < 0; });\n    if (level !== 'normal_life') keep = keep.filter(function (it) { return itemInComfort(it, inc); });\n    var ess = comfortInclude(P, 'essentials').seen;\n    var mult = (L && L.hour_multiplier) || 1;\n    var applies = (L && L.hour_multiplier_applies_to) || 'all';\n    return keep.map(function (it) {\n      var copy = {};\n      Object.keys(it).forEach(function (k) { copy[k] = it[k]; });\n      var nonEss = !ess[it.id] && !(it.tags || []).some(function (tg) { return tg === 'medical' || tg === 'critical'; });\n      var use = (applies === 'all') || (applies === 'non_essential' && nonEss);\n      if (use && mult !== 1) copy.hours = min(24, +(copy.hours * mult).toFixed(2));\n      return copy;\n    });\n  }\n\n  function applySoftStartToItems(items, on) {\n    if (!on) return items;\n    return items.map(function (it) {\n      var isAc = (it.tags || []).indexOf('ac') >= 0 || (it.tags || []).indexOf('heat_pump') >= 0 || (it.flags || []).indexOf('soft_start_recommended') >= 0;\n      if (!isAc || !it.surge_w) return it;\n      var c = {};\n      Object.keys(it).forEach(function (k) { c[k] = it[k]; });\n      c.surge_w = r0(it.surge_w * (1 - SOFT_START_REDUCTION));\n      c._soft_start_applied = true;\n      return c;\n    });\n  }\n\n  function pickSoftStartProduct(items, P) {\n    var extras = P.planner_extra_products || [];\n    var ids = {};\n    items.forEach(function (it) { ids[it.id] = true; });\n    var pick = null;\n    extras.forEach(function (pr) {\n      (pr.applies_to || []).forEach(function (a) { if (ids[a] && !pick) pick = pr; });\n    });\n    if (!pick) {\n      var hasAc = items.some(function (it) { return (it.tags || []).indexOf('ac') >= 0 || (it.tags || []).indexOf('heat_pump') >= 0; });\n      if (hasAc && extras.length) pick = extras[0];\n    }\n    return pick;\n  }\n\n  function acNameFromItems(items) {\n    var ac = null;\n    items.forEach(function (it) {\n      if ((it.tags || []).indexOf('ac') >= 0 || (it.tags || []).indexOf('heat_pump') >= 0 || (it.flags || []).indexOf('soft_start_recommended') >= 0) {\n        if (!ac || it.surge_w > ac.surge_w) ac = it;\n      }\n    });\n    if (!ac) return 'air conditioner';\n    var short = (ac.name || '').split(',')[0].trim().toLowerCase();\n    return short || 'air conditioner';\n  }\n\n  function totalsFromItems(items, seasons, K, stagger, clim) {\n    var by = {};\n    seasons.forEach(function (s) { by[s] = seasonTotals(items, s, K, stagger); });\n    var design = seasons[0], best = -1;\n    seasons.forEach(function (s) {\n      var need = by[s].dailyWh / (clim[s] || 1);\n      if (need > best) { best = need; design = s; }\n    });\n    return {\n      runningW: max.apply(null, seasons.map(function (s) { return by[s].runningW; })),\n      surgeW: max.apply(null, seasons.map(function (s) { return by[s].surgeW; })),\n      dailyWh: by[design].dailyWh,\n      designSeason: design\n    };\n  }\n\n  function cpapWatts(items) {\n    var w = 0;\n    items.forEach(function (it) { if (it.tags.indexOf('cpap') >= 0) w = max(w, it.running_w); });\n    return w;\n  }\n\n  function plan(input, planner, powerCatalog) {\n    var n = normalize(input);\n    var defaults = (!planner || !powerCatalog) ? loadDefaults() : {};\n    var P = planner || (input && input.planner) || defaults.planner;\n    var catRaw = powerCatalog || (input && input.powerCatalog) || defaults.catalog;\n    if (!P) throw new Error('plan(): pass the planner JSON (shared/power-planner.json) as the 2nd argument');\n    var CAT = flattenCatalog(catRaw);\n    (P.planner_extra_products || []).forEach(function (it) {\n      var id = it.id || it.key;\n      if (id && !CAT[id]) CAT[id] = it;\n    });\n    var A = P.assumptions, K = {\n      loss: A.inverter_and_charging_losses.value,\n      dod: A.battery_depth_of_discharge.lifepo4,\n      derate: A.solar_panel_derate.value,\n      genLoad: A.generator_max_load.value,\n      cloudy: A.cloudy_day_output_fraction.value,\n      badShare: A.bad_weather_share_of_days.value,\n      reserve: A.fuel_reserve_factor.value,\n      batDays: A.days_of_battery_autonomy,\n      fe: A.fuel_energy_planning,\n      sunF: A.sun_site_factor,\n      cap: A.starter_cap_for_tier_d\n    };\n\n    var explain = [], warnings = [], recs = [];\n    var res = resolveItems(n, P);\n    var poolItems = res.items;\n    if (res.unknown.length) warnings.push('Unknown appliance ids ignored: ' + res.unknown.join(', '));\n    if (!poolItems.length) {\n      return { runningW: 0, surgeW: 0, dailyWh: 0, recommendations: [], tier: null, explain: ['Pick at least one thing you want to keep running.'], warnings: warnings };\n    }\n    var items = n.comfort ? applyComfortToItems(poolItems, n.comfort, P, n.household) : poolItems;\n    if (!items.length) {\n      warnings.push('Nothing on your list fits the \"' + n.comfort + '\" comfort level, so we kept the full list you checked.');\n      items = poolItems;\n    }\n    if (n.softStart) items = applySoftStartToItems(items, true);\n\n    // ---------- seasons ----------\n    var seasons = n.climate === 'cold' ? ['winter'] : n.climate === 'hot' ? ['summer'] : ['winter', 'summer'];\n    var clim = (P.climate.households[n.household] || {}).planning_peak_sun_hours || { winter: 3.5, summer: 5.0 };\n    var sunFactor = K.sunF[n.sun] !== undefined ? K.sunF[n.sun] : 0.9;\n    var by_season = {};\n    seasons.forEach(function (s) { by_season[s] = seasonTotals(items, s, K, n.stagger); });\n    var design = seasons[0], bestNeed = -1;\n    seasons.forEach(function (s) {\n      var need = by_season[s].dailyWh / (clim[s] || 1);\n      if (need > bestNeed) { bestNeed = need; design = s; }\n    });\n    var D = by_season[design];\n    var runningW = max.apply(null, seasons.map(function (s) { return by_season[s].runningW; }));\n    var surgeW = max.apply(null, seasons.map(function (s) { return by_season[s].surgeW; }));\n    var dailyWh = D.dailyWh; // the design (hardest) season: the one that needs the most solar\n    var peakDailyWh = max.apply(null, seasons.map(function (s) { return by_season[s].dailyWh; }));\n    var peakNeed = max.apply(null, seasons.map(function (s) { return by_season[s].runningW + by_season[s].surgeW; }));\n    var runningForGen = max.apply(null, seasons.map(function (s) { return by_season[s].runningW; }));\n    var criticalWh = D.criticalWh, criticalRunW = D.criticalRunningW;\n    var has240 = max.apply(null, seasons.map(function (s) { return by_season[s].has240; }));\n    var tags = []; items.forEach(function (it) { it.tags.forEach(function (t) { if (tags.indexOf(t) < 0) tags.push(t); }); });\n    var medical = tags.indexOf('medical') >= 0;\n    var sunHours = clim[design];\n\n    var comfortEstimates = {};\n    ['essentials', 'comfortable', 'normal_life'].forEach(function (lv) {\n      if (!P.comfort_levels || !P.comfort_levels[lv]) return;\n      var its = applyComfortToItems(poolItems, lv, P, n.household);\n      if (n.softStart) its = applySoftStartToItems(its, true);\n      if (!its.length) { comfortEstimates[lv] = { runningW: 0, surgeW: 0, dailyWh: 0, itemCount: 0 }; return; }\n      var tot = totalsFromItems(its, seasons, K, n.stagger, clim);\n      comfortEstimates[lv] = { runningW: tot.runningW, surgeW: tot.surgeW, dailyWh: tot.dailyWh, itemCount: its.length, designSeason: tot.designSeason, label: P.comfort_levels[lv].label };\n    });\n\n    // ---------- tier ----------\n    var ctx = { tags: tags, metrics: { dailyWh: dailyWh, runningW: runningW, surgeW: surgeW, daysOffgrid: n.days, has240V: has240, criticalWh: criticalWh } };\n    var tier = 'A', tierWhy = '', ruleId = '';\n    for (var ri = 0; ri < P.recommendation_rules.length; ri++) {\n      var rule = P.recommendation_rules[ri];\n      if (evalCond(rule.if, ctx)) { tier = rule.tier; tierWhy = rule.why; ruleId = rule.id; break; }\n    }\n    var T = P.tiers[tier];\n    var rent = n.ownRent === 'rent';\n    var noFuel = n.fuel === 'none';\n    var ownsGen = (n.owned || []).some(function (x) { return x === 'gas_generator' || x === 'propane_or_dual_fuel_generator'; }) || !!n.ownedGenW;\n    var sunUsable = sunFactor >= 0.5;\n\n    // ---------- generator size ----------\n    var genMinRunning = r0(runningForGen / K.genLoad);      // keep the load at 75% of the running rating\n    var genMinStarting = r0(peakNeed);                      // running watts + the biggest single surge\n    var genRequired = r0(max(genMinRunning, genMinStarting / 1.25)); // single \"running-watt class\" number (starting rating is typically about 1.25x running)\n    var generator = null;\n    var wantsGenerator = !noFuel && (tier === 'C' || tier === 'D' || (tier === 'B' && !sunUsable) || (tier === 'A' && sunFactor === 0));\n    var genSizeInfo = { required_running_watts: genRequired, min_running_rating_w: genMinRunning, min_starting_rating_w: genMinStarting, rule: 'running rating >= running W / 0.75 AND starting rating >= running W + biggest surge W', running_w: runningForGen, biggest_surge_w: surgeW };\n    var fuelKind = n.fuel === 'propane' ? 'propane' : n.fuel === 'gas' ? 'gas' : 'either';\n    function genRating(g) {\n      if (fuelKind === 'gas') return g.running_w_gas;\n      if (fuelKind === 'propane') return g.running_w_propane;\n      return min(g.running_w_gas, g.running_w_propane);\n    }\n    if (!noFuel) {\n      var cands = P.generator_catalog.slice().sort(function (a, b) { return a.running_w_gas - b.running_w_gas; });\n      var pick = null;\n      cands.forEach(function (g) {\n        if (pick) return;\n        if (has240 && String(g.outlets).indexOf('240') < 0) return;\n        if (genRating(g) >= genMinRunning && g.starting_w >= genMinStarting) pick = g;\n      });\n      if (!pick) pick = cands[cands.length - 1];\n      generator = { id: pick.id, name: pick.name, class: pick.class, running_w: genRating(pick), starting_w: pick.starting_w, outlets: pick.outlets,\n        big_enough: genRating(pick) >= genMinRunning && pick.starting_w >= genMinStarting, spec_confidence: pick.spec_confidence };\n      if (!generator.big_enough) {\n        warnings.push('Your list needs about ' + fmt(genRequired) + ' W, more than the biggest portable generator in the catalog (' + fmt(generator.running_w) + ' W). Remove the biggest loads (central AC, electric heat) or ask a dealer and an electrician about a standby generator or two generators.');\n      }\n    }\n    // ---------- owned gear and the gap ----------\n    var owned = resolveOwnedGear(n, P);\n    var neededPeak = runningW + surgeW;\n    var runningCovered = owned.runningW >= runningW;\n    var surgeCovered = owned.startingW >= neededPeak;\n    var softStartProduct = null, softStartFixes = false, surgeOnly = false;\n    if (runningCovered && !surgeCovered) {\n      surgeOnly = true;\n      var reducedItems = applySoftStartToItems(items, true);\n      var reduced = totalsFromItems(reducedItems, seasons, K, n.stagger, clim);\n      if (owned.startingW >= reduced.runningW + reduced.surgeW) {\n        softStartFixes = true;\n        softStartProduct = pickSoftStartProduct(items, P);\n      } else {\n        softStartProduct = pickSoftStartProduct(items, P);\n      }\n    }\n    // Size a new generator to the gap (or the full need if they have none).\n    if (owned.hasGenerator && !noFuel) {\n      if (runningCovered && (surgeCovered || softStartFixes)) {\n        generator = { id: null, name: 'Your current generator', class: owned.generators[0] && owned.generators[0].type === 'generator_inverter' ? 'inverter' : 'open_frame', running_w: owned.runningW, starting_w: owned.startingW, outlets: 'see the label', big_enough: true, owned: true, spec_confidence: 'from the gear you entered' };\n        genRequired = 0;\n      } else if (!runningCovered) {\n        var gapRun = max(0, runningW - owned.runningW);\n        var gapStart = max(0, neededPeak - owned.startingW);\n        genMinRunning = r0(gapRun / K.genLoad);\n        genMinStarting = r0(max(gapStart, gapRun + surgeW));\n        genRequired = r0(max(genMinRunning, genMinStarting / 1.25));\n        var cands2 = P.generator_catalog.slice().sort(function (a, b) { return a.running_w_gas - b.running_w_gas; });\n        var pick2 = null;\n        cands2.forEach(function (g) {\n          if (pick2) return;\n          if (has240 && String(g.outlets).indexOf('240') < 0) return;\n          if (genRating(g) >= genMinRunning && g.starting_w >= genMinStarting) pick2 = g;\n        });\n        if (!pick2) pick2 = cands2[cands2.length - 1];\n        generator = { id: pick2.id, name: pick2.name, class: pick2.class, running_w: genRating(pick2), starting_w: pick2.starting_w, outlets: pick2.outlets, big_enough: genRating(pick2) >= genMinRunning && pick2.starting_w >= genMinStarting, sized_to: 'gap', owned: false, spec_confidence: pick2.spec_confidence };\n      }\n    }\n    genSizeInfo.owned_running_w = owned.runningW;\n    genSizeInfo.owned_starting_w = owned.startingW;\n    if (n.ownedGenW) genSizeInfo.owned_generator_w = Number(n.ownedGenW);\n\n    // ---------- solar ----------\n    var solarTarget = tier === 'C' ? criticalWh : dailyWh;\n    var effSun = sunHours * sunFactor;\n    var solarFull = effSun > 0 ? solarTarget / (effSun * K.derate) : 0;\n    var solarCap = { A: 400, B: 800, C: 480, D: K.cap.panels * PANEL_W }[tier];\n    var solarW = effSun > 0 ? min(solarFull, solarCap) : 0;\n    solarW = solarW > 0 ? ceilTo(solarW, 10) : 0;\n    var solarWBeforeOwned = solarW;\n    if (owned.panelW > 0) solarW = max(0, solarW - owned.panelW);\n\n    // ---------- battery ----------\n    var batDays = min(n.days, K.batDays[tier]);\n    var batTarget = tier === 'C' ? criticalWh : dailyWh;\n    var batteryWh = r0(batTarget * batDays / K.dod);\n    var acNeeded = tier === 'C' ? criticalRunW : runningW;\n\n    function pickStations(whNeed, acNeed, maxUnits) {\n      var best = null;\n      P.station_catalog.forEach(function (s) {\n        var p = CAT[s.id] && CAT[s.id].price;\n        if (!p || s.ac_w < acNeed) return;\n        var units = ceil(whNeed / s.wh);\n        if (units > maxUnits) units = maxUnits;\n        var cost = units * p;\n        var score = cost + (units * s.wh < whNeed ? 1e6 : 0);\n        if (!best || score < best.score || (score === best.score && units < best.units)) best = { id: s.id, units: units, cost: cost, score: score, wh: s.wh, ac_w: s.ac_w, includes_panel_w: s.includes_panel_w || 0, short: units * s.wh < whNeed };\n      });\n      return best;\n    }\n    var stationNeedWh = tier === 'C' ? max(batteryWh, 250) : max(batteryWh, 250);\n    stationNeedWh = max(0, stationNeedWh - (owned.storedWh || 0));\n    var stationMax = tier === 'D' ? K.cap.battery_blocks : 4;\n    var station = (stationNeedWh >= 50) ? pickStations(stationNeedWh, min(acNeeded, 2400), stationMax) : null;\n    if (acNeeded > 2400 && (tier === 'A' || tier === 'B')) warnings.push('Some loads (' + fmt(acNeeded) + ' W running) are more than the biggest power station in the catalog can handle (2,400 W). Use the generator for those.');\n\n    // ---------- fuel ----------\n    var genClass = generator ? generator.class : 'inverter';\n    var whPerGal = genClass === 'open_frame' ? K.fe.gasoline_wh_per_gal_open_frame_generator : K.fe.gasoline_wh_per_gal_inverter_generator;\n    var whPerLb = genClass === 'open_frame' ? K.fe.propane_wh_per_lb_open_frame_generator : K.fe.propane_wh_per_lb_inverter_generator;\n    var solarForFuel = (tier === 'D') ? solarFull : solarW;\n    var solarClearWh = solarForFuel * effSun * K.derate;\n    var genWhClear = max(0, dailyWh - solarClearWh);\n    var genWhCloudy = max(0, dailyWh - K.cloudy * solarClearWh);\n    var genWhExpected = (1 - K.badShare) * genWhClear + K.badShare * genWhCloudy;\n    var usesGenerator = !!generator && wantsGenerator;\n    var gasGalDay = genWhExpected / whPerGal, propLbDay = genWhExpected / whPerLb;\n    var fuel = {\n      applies: usesGenerator,\n      generator_wh_per_day_expected: r0(genWhExpected),\n      generator_wh_per_day_cloudy_worst: r0(genWhCloudy),\n      gasoline_gal_per_day: r1(gasGalDay * 10) / 10,\n      propane_lb_per_day: r1(propLbDay),\n      days: n.days,\n      gasoline_gal_storage: ceil(gasGalDay * n.days * K.reserve),\n      propane_lb_storage: ceil(propLbDay * n.days * K.reserve),\n      gasoline_cans_5gal: ceil(gasGalDay * n.days * K.reserve / 5),\n      propane_20lb_cylinders: ceil(propLbDay * n.days * K.reserve / 20),\n      shelf_life: A.fuel_shelf_life,\n      note: 'Planning numbers (about ' + fmt(whPerGal) + ' Wh per gallon of gasoline, ' + fmt(whPerLb) + ' Wh per pound of propane at light loads). A real generator burns more at low load and when cold.'\n    };\n    fuel.gasoline_gal_per_day = r2(gasGalDay);\n    var fuelNotes = [];\n    if (usesGenerator && fuel.gasoline_gal_storage > 25 && fuelKind !== 'propane') fuelNotes.push(A.gasoline_home_storage_note + ' For ' + n.days + ' days you would need about ' + fuel.gasoline_gal_storage + ' gallons: use propane (' + fuel.propane_20lb_cylinders + ' x 20 lb cylinders or a bulk tank) for the long haul.');\n    fuel.notes = fuelNotes;\n\n    var solarDailyOwned = owned.panelW * (sunHours * sunFactor) * K.derate;\n    var genFillWh = owned.hasGenerator ? max(0, dailyWh - solarDailyOwned) : 0;\n    var ownedDailyWh = r0(solarDailyOwned + (owned.hasGenerator ? genFillWh : 0));\n    var fuelDaysOnHand = null;\n    if (owned.hasGenerator && (owned.gasoline_gal > 0 || owned.propane_lb > 0)) {\n      var daysGas = (gasGalDay > 0 && owned.gasoline_gal > 0) ? (owned.gasoline_gal / gasGalDay) : 0;\n      var daysProp = (propLbDay > 0 && owned.propane_lb > 0) ? (owned.propane_lb / propLbDay) : 0;\n      // If the generator can use either fuel, the days add. If it is gas-only or propane-only, count only that fuel.\n      var fuels = owned.generators.map(function (g) { return g.fuel; }).join(' ');\n      var canGas = /gas|either|gasoline/i.test(fuels);\n      var canProp = /propane|either/i.test(fuels);\n      fuelDaysOnHand = r1((canGas ? daysGas : 0) + (canProp ? daysProp : 0));\n    }\n    var dailyCovered = solarDailyOwned >= dailyWh || (owned.hasGenerator && genFillWh >= 0 && (fuelDaysOnHand == null || fuelDaysOnHand >= n.days) && runningCovered && (surgeCovered || softStartFixes));\n    if (!owned.hasGenerator && !owned.hasStation && owned.panelW <= 0 && owned.storedWh <= 0) dailyCovered = false;\n    if (owned.hasGenerator && runningCovered && (surgeCovered || softStartFixes)) dailyCovered = (fuelDaysOnHand == null || fuelDaysOnHand >= n.days);\n    if (!owned.hasGenerator && solarDailyOwned + owned.storedWh / max(n.days, 1) >= dailyWh) dailyCovered = true;\n    var fuelOk = (fuelDaysOnHand == null) || (fuelDaysOnHand >= n.days) || !owned.hasGenerator || (solarDailyOwned >= dailyWh);\n    var gapCovered = runningCovered && (surgeCovered || softStartFixes) && dailyCovered && fuelOk && !(softStartFixes && !n.softStart);\n    // Owned-plus-kit is not yet \"covered\" until they have the kit; electrical coverage without the kit is false.\n    if (softStartFixes && !n.softStart) gapCovered = false;\n    if (fuelDaysOnHand != null && fuelDaysOnHand < n.days && owned.hasGenerator && solarDailyOwned < dailyWh) gapCovered = false;\n    var gapDaily = 0;\n    if (!owned.hasGenerator) gapDaily = max(0, dailyWh - solarDailyOwned);\n    else if (fuelDaysOnHand != null && fuelDaysOnHand < n.days && solarDailyOwned < dailyWh) gapDaily = r0(max(0, dailyWh - solarDailyOwned));\n    var gap = {\n      runningW: max(0, r0(runningW - owned.runningW)),\n      surgeW: max(0, r0(neededPeak - owned.startingW)),\n      dailyWh: r0(gapDaily),\n      fuelDaysOnHand: fuelDaysOnHand,\n      covered: !!gapCovered,\n      runningCovered: runningCovered,\n      surgeCovered: surgeCovered,\n      surgeOnly: surgeOnly,\n      softStartFixes: softStartFixes,\n      dailyCovered: !!dailyCovered\n    };\n    fuel.fuelDaysOnHand = fuelDaysOnHand;\n    owned.solarDailyWh = r0(solarDailyOwned);\n    owned.dailyWh = ownedDailyWh;\n\n    // ---------- wind ----------\n    var windAvg = { open_windy: 12, some_wind: 10, sheltered: 7, unknown: 7 }[n.wind] || 7;\n    var wcf = A.wind_capacity_factor_planning;\n    var cf = windAvg >= 14 ? wcf.over_14_mph : windAvg >= 12 ? wcf['12_to_14_mph'] : windAvg >= 10 ? wcf['10_to_12_mph'] : wcf.under_10_mph;\n    var windWh = r0(400 * cf * 24);\n    var windSuitable = tier === 'D' && !rent && (n.wind === 'open_windy' || n.wind === 'some_wind');\n    var wind = { assumed_avg_mph: windAvg, suitable_to_consider: windSuitable, bonus_wh_per_day_400w_turbine: windWh,\n      note: windSuitable ? 'Only a bonus. Measure your real wind for a year first.' : 'Not recommended for this house (average wind likely under about 10 mph, or not Tier D).' };\n\n    // ---------- shopping list ----------\n    var shop = [];\n    function pname(id) {\n      var c = CAT[id];\n      if (!c) return 'a listed item';\n      return c.generic_name || c.name;\n    }\n    function nightsLabel(n) {\n      if (n == null) return 'about 0.8-1 night dry, depending on pressure';\n      var core = (n === 1) ? 'about 1 night per charge' : (n > 1 ? ('about ' + n + ' nights per charge') : ('about ' + n + ' of a night per charge'));\n      return core + ' with the humidifier off (about 0.8-1 night dry, depending on pressure)';\n    }\n    var PW044_NOTE = 'Not priced: refill or exchange locally at Walmart, Tractor Supply or a propane dealer. Typical cage exchanges in late 2026 were about $20-$27 and often hold 15 lb, not a full 20 lb; a local refill of your own cylinder is often a better value. Check your store. Not included in the total.';\n    function addItem(id, qty, reason, phase, opts) {\n      if (!CAT[id] || qty <= 0) return;\n      opts = opts || {};\n      var c = CAT[id];\n      var priced = (typeof c.price === 'number');\n      var exists = shop.filter(function (s) { return s.id === id; })[0];\n      if (exists) {\n        exists.qty += qty;\n        exists.line_total = priced ? r2(c.price * exists.qty) : null;\n        if (opts.priority != null && (exists.priority == null || opts.priority < exists.priority)) exists.priority = opts.priority;\n        return;\n      }\n      var priceNote = opts.price_note || (!priced ? 'No confirmed online price; not included in the total.' : null);\n      if (id === 'pw044' && !priced) priceNote = PW044_NOTE;\n      shop.push({\n        id: id, name: c.name, generic_name: c.generic_name, qty: qty,\n        price: priced ? c.price : null, price_status: priced ? c.price_status : (c.price_status || 'not_priced'),\n        line_total: priced ? r2(c.price * qty) : null, url: c.url || null,\n        reason: reason, phase: phase, priority: opts.priority != null ? opts.priority : 50,\n        pick_one_of: opts.pick_one_of || undefined, unpriced: !priced, price_note: priceNote\n      });\n    }\n    var cpapQty = 0; items.forEach(function (it) { if (it.tags.indexOf('cpap') >= 0) cpapQty += it.qty; });\n    var med = null;\n    if (medical) {\n      var cw = cpapWatts(items);\n      var make = n.cpapMake;\n      var medItems = [], nightsPer = cw ? r1(95 * 0.85 / (cw * 8)) : null;\n      if (cpapQty > 0) {\n        if (make === 'philips_dreamstation') { medItems.push(['pw024', cpapQty], ['pw025', cpapQty]); }\n        else if (make === 'resmed_airsense_11') { medItems.push(['pw020', cpapQty], ['pw022', cpapQty]); }\n        else if (make === 'resmed_airsense_10') { medItems.push(['pw020', cpapQty], ['pw023', cpapQty]); }\n        else if (make === 'resmed_airmini') { medItems.push(['pw020', cpapQty]); }\n        else { medItems.push(['pw020', cpapQty]); }\n        medItems.push(['pw030', 1]);\n      }\n      if (tags.indexOf('meds') >= 0) { medItems.push(['pw070', 1], ['pw071', 1]); }\n      var unknownMake = (make === 'other_or_unknown');\n      med = { cpap_count: cpapQty, nights_per_battery_estimate: nightsPer, products: medItems.filter(function (m) { return m[1] > 0; }).map(function (m) { return m[0]; }),\n        battery_only_option: 'A 95 Wh CPAP battery runs ' + nightsLabel(nightsPer) + ', with no generator at all. Recharge it by day from the power station or a solar panel. Keep one fully charged battery per CPAP user.',\n        cable_note: unknownMake ? ('Pick the cable that matches your machine. We listed the ' + pname('pw022') + ', and the ' + pname('pw023') + ' is the alternative. A Philips DreamStation uses a ' + pname('pw024') + ' and its cable kit. Tell us the make and model to pick for you.') : null,\n        oxygen_note: tags.indexOf('oxygen') >= 0 ? FLAG_TEXT.life_support_call_supplier : null };\n    }\n    if (med) {\n      med.products.forEach(function (id) {\n        var q = (id === 'pw071' || id === 'pw070' || id === 'pw030') ? 1 : cpapQty;\n        addItem(id, q, 'Battery-only plan for the CPAP and medicines (works with no generator).', 1, { priority: 10 });\n      });\n      if (n.cpapMake === 'other_or_unknown' && cpapQty > 0) {\n        addItem('pw022', 1, 'Pick the cable that matches your machine (this is the ' + pname('pw022') + '; the ' + pname('pw023') + ' is the alternative).', 1, { priority: 12, pick_one_of: ['pw022', 'pw023'] });\n      }\n    }\n    // safety\n    var hasFuel = usesGenerator || (tier === 'C' || tier === 'D');\n    addItem('pw100', 1, 'Carbon monoxide alarms for the sleeping areas.', 1, { priority: 20 });\n    // station + panels\n    var genElectricallyCovers = owned.hasGenerator && runningCovered && (surgeCovered || softStartFixes);\n    if (genElectricallyCovers) { station = null; }\n    var stationUsed = null;\n    if (station && !(tier === 'C' && !criticalWh)) {\n      stationUsed = station;\n      addItem(station.id, station.units, 'Power station(s): about ' + fmt(station.units * station.wh) + ' Wh total for ' + (tier === 'C' ? 'the critical loads (CPAP, phones, lights, medicines)' : 'your loads'), 1, { priority: 30 });\n    }\n    var panelCount = 0;\n    if (solarW > 0 && !genElectricallyCovers) {\n      var bundled = stationUsed ? stationUsed.includes_panel_w * stationUsed.units : 0;\n      panelCount = ceil(max(0, solarW - bundled) / PANEL_W);\n      if (panelCount > 0) addItem('pw011', panelCount, 'About ' + fmt(solarW) + ' W of solar panels (portable, ' + PANEL_W + ' W each' + (bundled ? ', plus ' + bundled + ' W that comes with the station' : '') + ').', 2, { priority: 20 });\n      if (panelCount > 0) addItem('pw013', ceil(panelCount / 2), 'Solar extension cable(s) so the panels sit in the sun, not by the station.', 2, { priority: 25 });\n    }\n    // generator route\n    var skipNewGenerator = (owned.hasGenerator && (gap.covered || (runningCovered && (surgeCovered || softStartFixes)))) || !!(generator && generator.owned);\n    if (usesGenerator && generator && generator.id && !skipNewGenerator) {\n      var reasonGen = owned.hasGenerator ? ('Generator sized for the remaining gap of about ' + fmt(genRequired) + ' W (' + generator.name + '). Your current generator covers about ' + fmt(owned.runningW) + ' running watts.') : ('Generator sized for ' + fmt(genRequired) + ' W (' + generator.name + ').');\n      addItem(generator.id, 1, reasonGen, 2, { priority: 10 });\n    }\n    if (softStartFixes && softStartProduct && !n.softStart) {\n      addItem(softStartProduct.id || softStartProduct.key, 1, 'Soft-start kit for the ' + acNameFromItems(items) + ': cuts the start-up jolt so your current generator can start it. An HVAC technician should install a kit on a central AC.', 2, { priority: 15 });\n    }\n    var fuelAlreadyCovers = (fuelDaysOnHand != null && fuelDaysOnHand >= n.days);\n    if (usesGenerator && !fuelAlreadyCovers) {\n      var daysStillNeeded = (fuelDaysOnHand != null) ? max(0, n.days - fuelDaysOnHand) : n.days;\n      var cans = max(1, min(ceil(gasGalDay * daysStillNeeded * K.reserve / 5) || 1, 5));\n      var props = max(1, min(ceil(propLbDay * daysStillNeeded * K.reserve / 20) || 1, 4));\n      if (daysStillNeeded > 0.05) {\n      if (fuelKind !== 'propane') { addItem('pw125', cans, 'Gasoline cans (store outdoors; rotate every 6-12 months)' + (fuelDaysOnHand != null ? ': enough for the remaining ' + r1(daysStillNeeded) + ' days.' : '.'), 2, { priority: 40 }); addItem('pw124', ceil(cans / 2) || 1, 'Fuel stabilizer for stored gasoline.', 2, { priority: 45 }); addItem('pw126', 1, 'Funnel with screen.', 3, { priority: 30 }); }\n      if (fuelKind !== 'gas') { addItem('pw044', props, 'Propane cylinders (stores for years; refill or exchange locally)' + (fuelDaysOnHand != null ? ': enough for the remaining ' + r1(daysStillNeeded) + ' days.' : '.'), 2, { priority: 42, price_note: PW044_NOTE }); }\n      }\n    }\n    if (usesGenerator && !(generator && generator.owned && (rent))) {\n      if (!rent && (tier === 'C' || tier === 'D') && !owned.generators.some(function (g) { return g.type === 'generator_standby'; })) {\n        var interlockOk = ['square_d', 'unknown'].indexOf(n.panel) >= 0;\n        if (n.panel === 'square_d') addItem('pw051', 1, 'Interlock kit for a Square D panel (an electrician installs it; permit may apply).', 3, { priority: 10 });\n        else addItem('pw050', 1, 'Transfer switch (an electrician installs it). An interlock kit only fits certain panels (the ' + pname('pw051') + ' fits Square D).', 3, { priority: 10 });\n        addItem('pw052', 1, 'Outdoor generator inlet box with cord (electrician mounts it).', 3, { priority: 12 });\n        addItem('pw053', 1, 'Heavy 30 A generator cord (keeps the generator 20 ft from the house).', 2, { priority: 30 });\n      } else if (rent && (tier === 'C' || tier === 'D' || usesGenerator)) {\n        addItem('pw054', 2, 'Heavy 12-gauge outdoor extension cords (renters: no panel work; run cords from the generator outdoors).', 2, { priority: 35 });\n      }\n      if (!skipNewGenerator) {\n        addItem('pw103', 1, 'Generator cover/tent for rain and snow (follow the maker).', 3, { priority: 20 });\n        if (generator && generator.class === 'open_frame') addItem('pw104', 1, 'Wheel kit for a heavy generator.', 3, { priority: 22 });\n      }\n      ['pw120', 'pw122', 'pw128'].forEach(function (id) { addItem(id, 1, 'Upkeep supplies for the generator.', 3, { priority: 30 }); });\n      addItem('pw129', 1, 'Multimeter for checking batteries, fuses and cords.', 3, { priority: 40 });\n    }\n    // tier D extras\n    if (tier === 'D') {\n      addItem('pw131', 1, 'Panel cleaning kit.', 3, { priority: 45 }); addItem('pw134', 1, 'MC4 crimp tool for solar wiring.', 3, { priority: 40 });\n      if (windSuitable) { addItem('pw090', 1, 'Small wind turbine kit (only if your measured wind averages 10+ mph).', 3, { priority: 50 }); addItem('pw091', 1, 'Wind and solar controller.', 3, { priority: 52 }); addItem('pw092', 1, 'Guyed tower kit.', 3, { priority: 54 }); }\n    }\n    shop.sort(function (a, b) {\n      if (a.phase !== b.phase) return a.phase - b.phase;\n      var pa = a.priority != null ? a.priority : 50, pb = b.priority != null ? b.priority : 50;\n      if (pa !== pb) return pa - pb;\n      return a.id < b.id ? -1 : (a.id > b.id ? 1 : 0);\n    });\n    var priced = shop.filter(function (s) { return s.line_total !== null; });\n    var totalCost = r2(priced.reduce(function (s, x) { return s + x.line_total; }, 0));\n    var unpricedItems = shop.filter(function (s) { return s.line_total === null; });\n    var unpriced = unpricedItems.map(function (s) { return s.id; });\n    var phaseTotals = { 1: 0, 2: 0, 3: 0 };\n    priced.forEach(function (s) { phaseTotals[s.phase] += s.line_total; });\n    var budgetInfo = null;\n    var bt = Number(n.budgetTotal) || null, bm = Number(n.budgetMonthly) || null;\n    if (bt || bm) {\n      budgetInfo = { total_cost: totalCost, phase_totals: { phase1_safety_and_medical_and_station: r2(phaseTotals[1]), phase2_solar_generator_cords: r2(phaseTotals[2]), phase3_electrician_upkeep_extras: r2(phaseTotals[3]) } };\n      if (bt) { budgetInfo.budget_total = bt; budgetInfo.fits = totalCost <= bt; var cum = 0, fitPh = 0; [1, 2, 3].forEach(function (p) { cum += phaseTotals[p]; if (cum <= bt) fitPh = p; }); budgetInfo.phases_that_fit = fitPh; }\n      if (bm) { budgetInfo.budget_monthly = bm; budgetInfo.months_to_buy_everything = ceil(totalCost / bm); }\n    }\n\n    if (budgetInfo && budgetInfo.budget_total && !budgetInfo.fits) {\n      budgetInfo.advice = 'This plan costs about ' + money(totalCost) + ', more than your ' + money(budgetInfo.budget_total) + ' budget. Buy in phases: phase 1 (safety, medical battery and power station) is about ' + money(phaseTotals[1]) + '; phase 2 (solar, generator, cords) about ' + money(phaseTotals[2]) + '; phase 3 (electrician work, upkeep supplies, extras) about ' + money(phaseTotals[3]) + '. You can also drop loads from the list (electric heat, dryer, central AC are the most expensive) and the plan will shrink.';\n    }\n    // ---------- plain-English explanation ----------\n    var kwh = r1(dailyWh / 1000);\n    explain.push('Together, the things you picked use about ' + fmt(dailyWh) + ' watt-hours a day (about ' + kwh + ' kWh). That is the \"fuel tank\" your backup power has to fill every day.');\n    explain.push(surgeW > 0 ? 'At the same moment they pull about ' + fmt(runningW) + ' watts, and the biggest motor needs an extra ' + fmt(surgeW) + ' watts for a couple of seconds to start. So the generator or power station has to deliver about ' + fmt(runningW + surgeW) + ' watts at its peak.' : 'At the same moment they pull about ' + fmt(runningW) + ' watts, and nothing on your list needs a big start-up jolt.');\n    explain.push(tierWhy);\n    var solarCover = (effSun > 0 && dailyWh > 0) ? min(100, r0(100 * solarW * effSun * K.derate / dailyWh)) : 0;\n    explain.push('Your best fit is ' + T.label + '.');\n    if (design === 'summer' && seasons.length > 1) explain.push('Summer (fans and air conditioning) is the heavier season for this house, so solar is sized for summer.');\n    else if (seasons.length > 1) explain.push('Winter (short days and heat) is the hardest season for this house, so solar is sized for winter.');\n    var ownedCoversElec = owned.hasGenerator && runningCovered && (surgeCovered || softStartFixes);\n    if (tier === 'A' && !ownedCoversElec) explain.push('You do not need a generator. A power station of about ' + fmt(batteryWh) + ' Wh (' + batDays + ' day' + (batDays > 1 ? 's' : '') + ' of your loads) plus about ' + fmt(solarW) + ' W of solar panels keeps phones, lights and the CPAP going.');\n    if (tier === 'B' && !ownedCoversElec) explain.push(usesGenerator ? 'Your sun is limited, so a small quiet generator (' + (generator ? generator.name : 'about 2,000 W') + ') is the better choice, with a power station for night.' : 'A power station of about ' + fmt(batteryWh) + ' Wh with about ' + fmt(solarW) + ' W of solar panels covers about ' + solarCover + '% of your daily need on a clear day. A small generator is the backup for cloudy weeks.');\n    if (tier === 'C' && !ownedCoversElec) explain.push('Because of the ' + (tags.indexOf('well_pump') >= 0 ? 'well pump' : tags.indexOf('ac') >= 0 ? 'air conditioner' : 'heat or large loads') + ', you need a generator of about ' + fmt(genRequired) + ' watts' + (generator ? ' (' + generator.name + ')' : '') + ', connected safely by an electrician, plus a power station of about ' + fmt(batteryWh) + ' Wh for the critical items.');\n    if (tier === 'D' && !ownedCoversElec) explain.push('For ' + n.days + '+ days you need to make your own power: about ' + fmt(solarFull) + ' W of solar panels (' + ceil(solarFull / PANEL_W) + ' panels), a battery bank of about ' + fmt(batteryWh) + ' Wh, and a generator of about ' + fmt(genRequired) + ' W for bad-weather days. The shopping list below is a starter (up to ' + K.cap.panels + ' portable panels and ' + K.cap.battery_blocks + ' battery blocks); a system this big is normally quoted by an installer.');\n    if (usesGenerator && !ownedCoversElec) explain.push('On a typical bad-weather mix, the generator burns about ' + fuel.gasoline_gal_per_day + ' gallons of gasoline or ' + fuel.propane_lb_per_day + ' lb of propane a day. For ' + n.days + ' days, store about ' + fuel.gasoline_gal_storage + ' gal of gasoline or ' + fuel.propane_20lb_cylinders + ' propane 20 lb cylinders.');\n    if (usesGenerator && ownedCoversElec) explain.push('On a typical day the generator would burn about ' + fuel.gasoline_gal_per_day + ' gallons of gasoline or ' + fuel.propane_lb_per_day + ' lb of propane at this load.');\n    fuelNotes.forEach(function (x) { explain.push(x); });\n    if (owned.hasGenerator || owned.hasStation || owned.panelW || owned.storedWh) {\n      if (gap.covered) {\n        explain.push('Your current generator covers it' + (owned.display_w ? ' (about ' + fmt(owned.runningW) + ' running watts)' : '') + '.');\n        if (fuelDaysOnHand != null) explain.push('The fuel you already have on hand would last about ' + fuelDaysOnHand + ' days at this load.');\n      } else if (surgeOnly && softStartFixes) {\n        explain.push('Your ' + fmt(owned.display_w) + ' W generator runs everything except the ' + acNameFromItems(items) + '\\'s startup; a soft-start kit fixes that.');\n        explain.push('Starting motors one at a time also helps, but the air conditioner\\'s start-up jolt is still the one to fix.');\n      } else if (surgeOnly) {\n        explain.push('Your ' + fmt(owned.display_w) + ' W generator can keep everything running, but it may not handle the ' + acNameFromItems(items) + '\\'s start-up jolt. A soft-start kit or starting motors one at a time may help; if not, you need a generator with a higher starting rating.');\n      } else if (fuelDaysOnHand != null && fuelDaysOnHand < n.days && runningCovered && (surgeCovered || softStartFixes)) {\n        explain.push('Your current generator can run this list, but the fuel you have on hand would last about ' + fuelDaysOnHand + ' days, short of the ' + n.days + ' days you wanted.');\n      } else if (owned.hasGenerator && !runningCovered) {\n        explain.push('Your ' + fmt(owned.display_w) + ' W generator covers about ' + fmt(owned.runningW) + ' of the ' + fmt(runningW) + ' running watts this list needs. We sized a generator for the remaining gap.');\n      } else if (!owned.hasGenerator && (owned.hasStation || owned.panelW)) {\n        var ess = comfortEstimates.essentials || {};\n        var comf = comfortEstimates.comfortable || {};\n        if (n.comfort === 'comfortable' || !n.comfort) {\n          if (owned.solarDailyWh + owned.storedWh >= (ess.dailyWh || 0) && owned.solarDailyWh + owned.storedWh < dailyWh) {\n            explain.push('The power station and solar you already have would cover an essentials-only day, but not this comfortable-level day (about ' + fmt(dailyWh) + ' watt-hours).');\n          }\n        }\n        if (owned.solarDailyWh) explain.push('Your panels would make about ' + fmt(owned.solarDailyWh) + ' watt-hours on a clear ' + (design === 'summer' ? 'summer' : 'winter') + ' day.');\n      }\n    }\n    if (n.comfort && P.comfort_levels && P.comfort_levels[n.comfort]) {\n      explain.push('These totals are for the \"' + P.comfort_levels[n.comfort].label + '\" comfort level. Essentials would be about ' + fmt((comfortEstimates.essentials || {}).dailyWh || 0) + ' watt-hours a day; comfortable about ' + fmt((comfortEstimates.comfortable || {}).dailyWh || 0) + '; normal life about ' + fmt((comfortEstimates.normal_life || {}).dailyWh || 0) + '.');\n    }\n    if (med) explain.push(med.battery_only_option);\n    if (unpricedItems.length) {\n      explain.push('These items have no confirmed online price and are not in the total: ' + unpricedItems.map(function (s) { return s.generic_name || s.name; }).join('; ') + '.');\n    }\n    if (budgetInfo && budgetInfo.advice) explain.push(budgetInfo.advice);\n    if (noFuel && (has240 || tier === 'C' || tier === 'D')) explain.push('You chose no generator. Without one, a 240 V well pump, a central AC and electric heat will not run from portable batteries. Consider a hand pump, a window AC and wood or propane heat.');\n    if (rent && (tier === 'C' || tier === 'D')) explain.push('You rent, so we skipped the electrician items. Run the generator outdoors and use cords to power the things you can plug in; hard-wired items cannot run from it.');\n    if (!sunUsable) explain.push('Your spot has little or no sun, so solar is not practical there: use a generator and keep the battery charged from it.');\n    var flagSet = {};\n    items.forEach(function (it) { it.flags.forEach(function (f) { if (FLAG_TEXT[f] && !flagSet[f]) { flagSet[f] = it.name; } }); });\n    Object.keys(flagSet).forEach(function (f) { if (f !== 'battery_only_option') warnings.push(flagSet[f] + ': ' + FLAG_TEXT[f]); });\n    if (items.some(function (it) { return it.id === 'central_ac_2ton' || it.id === 'central_ac_3_4ton'; }) && !n.softStart) warnings.push('Central AC: ask an HVAC technician about a soft-start kit; it greatly reduces the start-up jolt and the generator size.');\n\n    // ---------- recommendations[] ----------\n    var sysIds = (T.products.core || []).slice();\n    recs.push({ id: 'system', kind: 'system', tier: tier, title: T.label, plain: T.one_line,\n      product_ids: shop.filter(function (s) { return s.phase <= 2; }).map(function (s) { return s.id; }), why: tierWhy,\n      cost_estimate: totalCost, cost_range_for_tier: T.cost_range_usd });\n    if (med) recs.push({ id: 'medical', kind: 'medical', title: 'Battery-only plan for the CPAP and medicines', plain: med.battery_only_option, product_ids: med.products, note: med.cable_note });\n    if (solarW > 0) recs.push({ id: 'solar', kind: 'solar', title: 'Solar: about ' + fmt(solarW) + ' W of panels', plain: 'Sized for ' + (design === 'summer' ? 'summer' : 'winter') + ' sun (' + sunHours + ' peak sun hours at your location, x ' + sunFactor + ' for your site, x 0.75 for real-world losses).', product_ids: ['pw011', 'pw013', 'pw001'].filter(function (x) { return CAT[x]; }), watts_full_need: r0(solarFull) });\n    if (usesGenerator) recs.push({ id: 'fuel', kind: 'fuel', title: 'Fuel to store for ' + n.days + ' days', plain: fuel.gasoline_gal_storage + ' gal of stabilized gasoline or ' + fuel.propane_20lb_cylinders + ' x 20 lb propane cylinders (planning numbers).', product_ids: ['pw124', 'pw125', 'pw044'] });\n    recs.push({ id: 'safety', kind: 'safety', title: 'Safety', plain: T.safety.join(' '), product_ids: ['pw100', 'pw101', 'pw102'] });\n    if (usesGenerator) recs.push({ id: 'maintenance', kind: 'maintenance', title: 'Upkeep', plain: T.maintenance.join(' '), product_ids: ['pw120', 'pw122', 'pw124', 'pw128', 'pw129'] });\n    if (windSuitable) recs.push({ id: 'wind', kind: 'wind', title: 'Wind (bonus only)', plain: wind.note, product_ids: ['pw090', 'pw091', 'pw092'] });\n    var avoid = items.filter(function (it) { return it.flags.indexOf('avoid_on_backup') >= 0; }).map(function (it) { return it.id; });\n    if (avoid.length) recs.push({ id: 'avoid', kind: 'avoid', title: 'Think twice about these on backup power', plain: 'These use a lot of power: ' + avoid.join(', ') + '. See each item for a cheaper way (propane heater, camp stove, fans, a closed-off room).', appliance_ids: avoid });\n\n    // all-weather\n    var hh = P.climate.households[n.household] || {};\n    var allWeather = JSON.parse(JSON.stringify(T.all_weather));\n    if (hh.all_weather_notes) allWeather.household_notes = hh.all_weather_notes;\n    if (windSuitable) allWeather.calm = allWeather.calm + ' Wind (if your site is windy) can add power on stormy nights, but never count on it.';\n\n    return {\n      runningW: runningW, surgeW: surgeW, dailyWh: dailyWh, recommendations: recs,\n      tier: tier, tierLabel: T.label, tierRule: ruleId, tierSummary: T.one_line,\n      generatorRequiredW: genRequired, generator: generator, generatorSizing: genSizeInfo,\n      batteryWh: batteryWh, batteryDays: batDays, station: stationUsed ? { id: stationUsed.id, units: stationUsed.units, wh_each: stationUsed.wh, ac_w_each: stationUsed.ac_w } : null,\n      solarW: solarW, solarCoveragePct: solarCover, peakDailyWh: peakDailyWh, solarWFullNeed: r0(solarFull), panelCount: panelCount, sunHoursUsed: sunHours, sunFactor: sunFactor, designSeason: design,\n      fuel: fuel, gap: gap, owned: owned, comfort_estimates: comfortEstimates, comfort: n.comfort || null, wind: wind, medical: med,\n      shoppingList: shop, totalCost: totalCost, unpricedIds: unpriced, unpriced: unpricedItems.map(function (s) { return { id: s.id, name: s.generic_name || s.name, price_note: s.price_note }; }), budget: budgetInfo,\n      criticalWh: criticalWh, by_season: by_season,\n      suggestedProductIds: shop.map(function (s) { return s.id; }),\n      allWeather: allWeather, explain: explain, warnings: warnings,\n      breakdown: items.map(function (it) { return { id: it.id, name: it.name, qty: it.qty, running_w: it.running_w, hours: it.hours, duty_cycle: it.duty, wh_per_day: r0(it.running_w * it.qty * it.hours * it.duty * K.loss) }; }),\n      assumptions_used: { loss_factor: K.loss, battery_dod: K.dod, solar_derate: K.derate, generator_max_load: K.genLoad, cloudy_fraction: K.cloudy, bad_weather_share: K.badShare, fuel_reserve: K.reserve, sun_hours_planning: clim, sun_site_factor: sunFactor }\n    };\n  }\n\n  return { plan: plan };\n});\n"
+  },
+  "examples": [
+    {
+      "label": "EXAMPLE ONLY (not a real household): renter with a small apartment, phones, lights, CPAP and a fan",
+      "expected_tier": "A",
+      "input": {
+        "household": "demo",
+        "appliances": [
+          {
+            "id": "cpap_dry"
+          },
+          {
+            "id": "led_lights"
+          },
+          {
+            "id": "phones"
+          },
+          {
+            "id": "router_modem"
+          },
+          {
+            "id": "box_fan",
+            "hours": 6
+          }
+        ],
+        "days_offgrid": 3,
+        "own_or_rent": "rent",
+        "fuel_pref": "none",
+        "sun_site": "yard_can_aim",
+        "wind_site": "sheltered",
+        "climate_priorities": "both",
+        "cpap_make": "resmed_airsense_11",
+        "budget_total": 800
+      }
+    },
+    {
+      "label": "EXAMPLE ONLY: example winter ice storm, city water, fridge + freezer + furnace fan, 7 days (a stand-in, not a real household's answers)",
+      "expected_tier": "C",
+      "input": {
+        "household": "demo",
+        "appliances": [
+          "fridge",
+          "chest_freezer",
+          "led_lights",
+          "phones",
+          "router_modem",
+          "laptop",
+          "tv",
+          "baby_monitor",
+          "furnace_blower_half",
+          "microwave",
+          "coffee_maker"
+        ],
+        "days_offgrid": 7,
+        "own_or_rent": "own",
+        "fuel_pref": "either",
+        "sun_site": "yard_can_aim",
+        "wind_site": "sheltered",
+        "climate_priorities": "cold",
+        "panel_brand": "unknown",
+        "budget_monthly_gear": 350
+      }
+    },
+    {
+      "label": "EXAMPLE ONLY: example home on a well with one CPAP (battery-only option), hearing aids and the coop waterer, 7 days",
+      "expected_tier": "C",
+      "input": {
+        "household": "demo",
+        "appliances": [
+          "cpap_dry",
+          "hearing_aid_charger",
+          "fridge",
+          "chest_freezer",
+          "led_lights",
+          "phones",
+          "router_modem",
+          "well_pump_half",
+          "furnace_blower_half",
+          "coop_waterer",
+          "microwave"
+        ],
+        "days_offgrid": 7,
+        "own_or_rent": "own",
+        "fuel_pref": "either",
+        "sun_site": "yard_can_aim",
+        "wind_site": "unknown",
+        "climate_priorities": "cold",
+        "panel_brand": "square_d",
+        "cpap_make": "other_or_unknown"
+      }
+    },
+    {
+      "label": "EXAMPLE ONLY: example hurricane week, one window AC and fans, fridge, sump pump",
+      "expected_tier": "C",
+      "input": {
+        "household": "demo",
+        "appliances": [
+          {
+            "id": "fridge"
+          },
+          {
+            "id": "chest_freezer"
+          },
+          {
+            "id": "led_lights"
+          },
+          {
+            "id": "phones"
+          },
+          {
+            "id": "router_modem"
+          },
+          {
+            "id": "tv"
+          },
+          {
+            "id": "window_ac_10k"
+          },
+          {
+            "id": "box_fan",
+            "qty": 2
+          },
+          {
+            "id": "sump_pump"
+          },
+          {
+            "id": "microwave"
+          }
+        ],
+        "days_offgrid": 7,
+        "own_or_rent": "own",
+        "fuel_pref": "propane",
+        "sun_site": "yard_can_aim",
+        "wind_site": "sheltered",
+        "climate_priorities": "hot",
+        "panel_brand": "siemens",
+        "budget_total": 3000
+      }
+    },
+    {
+      "label": "EXAMPLE ONLY: fridge-and-basics home (no pump, heat or AC) that wants a quiet solar setup, 7 days",
+      "expected_tier": "B",
+      "input": {
+        "household": "demo",
+        "appliances": [
+          "fridge",
+          "led_lights",
+          "phones",
+          "router_modem",
+          "laptop",
+          "box_fan",
+          "cpap_dry"
+        ],
+        "days_offgrid": 7,
+        "own_or_rent": "own",
+        "fuel_pref": "either",
+        "sun_site": "roof_south_clear",
+        "wind_site": "unknown",
+        "climate_priorities": "both",
+        "cpap_make": "resmed_airsense_10"
+      }
+    },
+    {
+      "label": "EXAMPLE ONLY: homestead aiming for 30+ days self-sufficiency with well, freezers, wood-stove house, open windy ridge",
+      "expected_tier": "D",
+      "input": {
+        "household": "demo",
+        "appliances": [
+          "cpap_dry",
+          "fridge",
+          "chest_freezer",
+          "meat_freezer",
+          "led_lights",
+          "phones",
+          "router_modem",
+          "laptop",
+          "well_pump_half",
+          "washing_machine",
+          "coop_waterer",
+          "box_fan",
+          "microwave"
+        ],
+        "days_offgrid": 30,
+        "own_or_rent": "family_land",
+        "fuel_pref": "either",
+        "sun_site": "roof_south_clear",
+        "wind_site": "open_windy",
+        "climate_priorities": "both",
+        "panel_brand": "square_d",
+        "cpap_make": "resmed_airsense_11",
+        "budget_total": 6000
+      }
+    },
+    {
+      "id": "owned_covers_all",
+      "group": "owned_gear",
+      "label": "EXAMPLE ONLY: owned 7,500 W dual-fuel generator with a full propane stock covers fridge, lights, furnace and a well pump",
+      "expected_tier": "C",
+      "input": {
+        "household": "demo",
+        "appliances": [
+          "fridge",
+          "led_lights",
+          "phones",
+          "router_modem",
+          "furnace_blower_half",
+          "well_pump_half"
+        ],
+        "days_offgrid": 7,
+        "own_or_rent": "own",
+        "fuel_pref": "propane",
+        "sun_site": "yard_can_aim",
+        "climate_priorities": "cold",
+        "panel_brand": "square_d",
+        "power_owned_gear": [
+          {
+            "type": "generator_dual_fuel",
+            "running_w": 7500,
+            "surge_w": 9375,
+            "qty": 1,
+            "fuel": "either"
+          },
+          {
+            "type": "fuel_propane",
+            "qty": 200
+          }
+        ]
+      }
+    },
+    {
+      "id": "owned_surge_only_ac",
+      "group": "owned_gear",
+      "label": "EXAMPLE ONLY: owned 2,500 W inverter covers running watts but not a window AC's startup (surge-only gap)",
+      "expected_tier": "C",
+      "input": {
+        "household": "demo",
+        "appliances": [
+          "fridge",
+          "led_lights",
+          "phones",
+          "window_ac_10k"
+        ],
+        "days_offgrid": 3,
+        "own_or_rent": "own",
+        "fuel_pref": "gas",
+        "sun_site": "yard_can_aim",
+        "climate_priorities": "hot",
+        "power_owned_gear": [
+          {
+            "type": "generator_inverter",
+            "running_w": 1850,
+            "surge_w": 2500,
+            "qty": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "owned_fuel_short",
+      "group": "owned_gear",
+      "label": "EXAMPLE ONLY: owned 7,500 W generator covers the electrical load, but 2 gallons of gasoline will not last 7 days",
+      "expected_tier": "C",
+      "input": {
+        "household": "demo",
+        "appliances": [
+          "fridge",
+          "chest_freezer",
+          "led_lights",
+          "phones",
+          "router_modem",
+          "furnace_blower_half",
+          "microwave"
+        ],
+        "days_offgrid": 7,
+        "own_or_rent": "own",
+        "fuel_pref": "gas",
+        "sun_site": "yard_can_aim",
+        "climate_priorities": "cold",
+        "power_owned_gear": [
+          {
+            "type": "generator_dual_fuel",
+            "running_w": 7500,
+            "surge_w": 9375,
+            "qty": 1,
+            "fuel": "gasoline"
+          },
+          {
+            "type": "fuel_gasoline",
+            "qty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "owned_station_solar_essentials_not_comfortable",
+      "group": "owned_gear",
+      "label": "EXAMPLE ONLY: owned 2 kWh station plus 800 W of solar covers essentials but not the comfortable level",
+      "expected_tier": "C",
+      "input": {
+        "household": "demo",
+        "appliances": [
+          "fridge",
+          "led_lights",
+          "phones",
+          "router_modem",
+          "chest_freezer",
+          "tv",
+          "laptop",
+          "microwave",
+          "box_fan"
+        ],
+        "power_comfort": "comfortable",
+        "days_offgrid": 7,
+        "own_or_rent": "own",
+        "fuel_pref": "none",
+        "sun_site": "yard_can_aim",
+        "climate_priorities": "cold",
+        "power_owned_gear": [
+          {
+            "type": "power_station",
+            "wh": 2000,
+            "w": 1500,
+            "surge_w": 3000,
+            "qty": 1
+          },
+          {
+            "type": "solar_panel",
+            "w": 800,
+            "qty": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "owned_legacy_watts",
+      "group": "owned_gear",
+      "label": "EXAMPLE ONLY: legacy power_owned_generator_w only (7,500 running watts), fridge and lights",
+      "expected_tier": "B",
+      "input": {
+        "household": "demo",
+        "appliances": [
+          "fridge",
+          "led_lights",
+          "phones",
+          "router_modem"
+        ],
+        "days_offgrid": 3,
+        "own_or_rent": "own",
+        "fuel_pref": "either",
+        "sun_site": "yard_can_aim",
+        "power_owned_generator_w": 7500
+      }
+    },
+    {
+      "id": "owned_three_comforts",
+      "group": "owned_gear",
+      "label": "EXAMPLE ONLY: one example household compared at all three comfort levels",
+      "expected_tier": "C",
+      "input": {
+        "household": "demo",
+        "appliances": [
+          "fridge",
+          "chest_freezer",
+          "led_lights",
+          "phones",
+          "router_modem",
+          "laptop",
+          "tv",
+          "window_ac_10k",
+          "box_fan",
+          "ceiling_fan",
+          "sump_pump",
+          "microwave",
+          "coffee_maker",
+          "washing_machine"
+        ],
+        "days_offgrid": 7,
+        "own_or_rent": "own",
+        "fuel_pref": "propane",
+        "sun_site": "yard_can_aim",
+        "climate_priorities": "hot"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "generac_buyers_guide",
+      "title": "Generac: Your Guide to Home Standby Generator Ownership, 'Typical Power Needs by Appliance' (2024)",
+      "url": "https://www.generac.com/globalassets/residential/home-standby-generators/buyers-guide/hsb_buyersguide_brochure_2024_v6.pdf",
+      "used_for": "Running and starting watts for fridge, sump pump, well pump, furnace blower, window and central AC, water heater, space heater, heat pump",
+      "verified": "read in search excerpt Dec 5, 2026"
+    },
+    {
+      "id": "generac_portable",
+      "title": "Generac portable generator wattage charts (Generac_Portables.pdf)",
+      "url": "https://nngenerator.com/wp-content/uploads/2015/02/Generac_Portables.pdf",
+      "used_for": "Washing machine, 1/2 hp well pump, furnace blower, sump pump values; 'one starting load at a time' method",
+      "verified": "read in search excerpt Dec 5, 2026"
+    },
+    {
+      "id": "generac_worksheet",
+      "title": "Generac generator wattage worksheet",
+      "url": "https://dam.generac.com/ImConvServlet/imconv/b807fd2cc096c5464d1d28bc6f16d391f505a6b5/original",
+      "used_for": "TV 120 W, coffee maker 1,200 W, microwave 1,500 W, laptop 75 W; total = all running watts + the single biggest starting watts",
+      "verified": "read in search excerpt Dec 5, 2026"
+    },
+    {
+      "id": "generac_sizing",
+      "title": "Generac: What size generator do I need?",
+      "url": "https://www.generac.com/resources/home-management/what-size-generator-do-i-need/",
+      "used_for": "Running vs starting watts explained; start surge often 2-3x running",
+      "verified": "read in search excerpt Dec 5, 2026"
+    },
+    {
+      "id": "doe_appliance",
+      "title": "U.S. Dept. of Energy, Energy Saver: Estimating Appliance and Home Electronic Energy Use (copy hosted by Virginia Tech)",
+      "url": "https://vtechworks.lib.vt.edu/server/api/core/bitstreams/c2c35242-84dc-4f8e-8af6-4f81b5f24005/content",
+      "canonical_url": "https://www.energy.gov/energysaver/estimating-appliance-and-home-electronic-energy-use",
+      "used_for": "Formula Wh = watts x hours; fridge runs about 1/3 of the time; coffee maker 900-1,200 W; laptop 50 W; water heater 4,500-5,500 W; deep-well pump 250-1,100 W",
+      "verified": "VT copy opened Dec 5, 2026; the energy.gov URL returned 404 to our fetcher that day"
+    },
+    {
+      "id": "doe_calculator_samples",
+      "title": "DOE Energy Saver appliance calculator sample wattages (as compiled by WattsBack, Nov 2026)",
+      "url": "https://wattsback.com/tools/appliance-energy-use-chart",
+      "used_for": "Well pump 725 W, space heater 1,320 W, router/modem 6 W, LCD TV 150 W, notebook PC 25 W, water heater 4,500 W",
+      "verified": "compilation page read Dec 5, 2026; second-hand"
+    },
+    {
+      "id": "honda_power",
+      "title": "Honda Power Equipment: how much power do I need",
+      "url": "https://direct.powerequipment.honda.com/generators/generator-how-much-power",
+      "used_for": "Refrigerator 200 W typical (to 725 W), furnace blower, garage door opener, circular saw",
+      "verified": "cited by RuntimeWise compilation; not opened directly"
+    },
+    {
+      "id": "champion_wattage_chart",
+      "title": "Champion Power Equipment wattage reference chart",
+      "url": "https://help.championpowerequipment.com/article/zt6fnwr4gk-wattage-reference-chart",
+      "used_for": "Microwave, slow cooker, sump pump, well pump, router, corded drill",
+      "verified": "the page itself returned 403 to our fetcher; values read via the RuntimeWise and PlugCount compilations"
+    },
+    {
+      "id": "vt_ext_appliance",
+      "title": "Virginia Cooperative Extension: appliance wattage table (publication 2901-9014)",
+      "url": "https://www.pubs.ext.vt.edu/2901/2901-9014/2901-9014.html",
+      "used_for": "Space heater 750-1,500 W, box fan, ceiling fan, dehumidifier, hair dryer, electric blanket 60-100 W",
+      "verified": "cited by RuntimeWise compilation; not opened directly"
+    },
+    {
+      "id": "runtimewise_csv",
+      "title": "RuntimeWise appliance wattage chart (CSV, cites the maker/DOE/VT documents)",
+      "url": "https://www.runtimewise.com/data/appliance-wattage-chart/appliance-wattage-chart.csv",
+      "used_for": "Cross-check of typical, low and high watts and duty cycles",
+      "verified": "opened Dec 5, 2026"
+    },
+    {
+      "id": "plugcount",
+      "title": "PlugCount appliance wattage chart (DOE, ENERGY STAR, maker data)",
+      "url": "https://www.plugcount.com/watts/",
+      "used_for": "Chest freezer 80 W (50-150), sump pump 1,000 W, well pump 1,000 W (670-1,600), router 15 W (6-35)",
+      "verified": "opened Dec 5, 2026"
+    },
+    {
+      "id": "energystar_fridge",
+      "title": "Typical ENERGY STAR refrigerator and chest freezer energy use (Fridge.com index; ENERGY STAR product data)",
+      "url": "https://data.energystar.gov/api/views/8t9c-g3tn/rows.csv?accessType=DOWNLOAD",
+      "used_for": "Fridge about 360-640 kWh/yr (1.0-1.75 kWh/day); chest freezer about 220-280 kWh/yr (0.6-0.8 kWh/day)",
+      "verified": "figures read in search excerpt Dec 5, 2026"
+    },
+    {
+      "id": "energystar_led",
+      "title": "ENERGY STAR: LED light bulbs (a 60 W-equivalent 800-lumen LED uses about 8-10 W)",
+      "url": "https://www.energystar.gov/products/lighting_fans/light_bulbs",
+      "used_for": "LED lighting watts",
+      "verified": "general ENERGY STAR guidance; page not opened this session"
+    },
+    {
+      "id": "resmed_airsense11_guide",
+      "title": "ResMed AirSense 11 user guide (power consumption: 56.1 W typical and 73.2 W peak with humidifier)",
+      "url": "https://nihstrokenet.uc.edu/docs/default-source/default-document-library/airsense11_user-guide-english.pdf?sfvrsn=0",
+      "used_for": "CPAP with heated humidifier",
+      "verified": "already cited in shared/power.json (airsense11_guide)"
+    },
+    {
+      "id": "resmed_battery_guide",
+      "title": "ResMed battery guide table (AirSense 10 dry about 8-20 W by pressure; with humidifier 21-67 W), as already used in shared/power.json sizing.cpap",
+      "url": "https://www.resmed.com",
+      "used_for": "CPAP dry and humidified watts",
+      "verified": "values copied from shared/power.json sizing.formulas.cpap_wh_per_night"
+    },
+    {
+      "id": "cpap_overview_power_json",
+      "title": "shared/power.json sizing.formulas (CPAP, fridge-for-meds, cords)",
+      "url": "shared/power.json",
+      "used_for": "CPAP, medication fridge and cord rules already in the site data",
+      "verified": "internal"
+    },
+    {
+      "id": "oxygen_everflo",
+      "title": "Philips EverFlo 5 L/min stationary oxygen concentrator, about 350 W (via RuntimeWise)",
+      "url": "https://www.runtimewise.com/data/appliance-wattage-chart/appliance-wattage-chart.csv",
+      "used_for": "Oxygen concentrator watts",
+      "verified": "second-hand; check your own machine's label"
+    },
+    {
+      "id": "starlink_specs",
+      "title": "Starlink equipment specifications (Standard kit 75-100 W, Mini 25-60 W), as compiled by RuntimeWise",
+      "url": "https://puc.bz/wp-content/uploads/2024/10/Starlink-Equipment-Specifications.pdf",
+      "used_for": "Satellite internet watts",
+      "verified": "second-hand"
+    },
+    {
+      "id": "flockguide_waterers",
+      "title": "FlockGuide: best heated chicken waterers (60 W for mild freezes, 125 W near 10 F)",
+      "url": "https://www.flockguide.com/articles/best-heated-chicken-waterers",
+      "used_for": "Heated poultry waterer watts",
+      "verified": "read in search excerpt Dec 5, 2026"
+    },
+    {
+      "id": "backyardchickenbasics_brooder",
+      "title": "Backyard Chicken Basics: coop heater guide (40 W brooder plate vs 250 W heat lamp)",
+      "url": "https://backyardchickenbasics.com/blog/ultimate-chicken-coop-heater-buying-guide-2025/",
+      "used_for": "Brooder plate and heat lamp watts",
+      "verified": "read in search excerpt Dec 5, 2026"
+    },
+    {
+      "id": "nrel_pvwatts",
+      "title": "NREL (now NLR) PVWatts v8 and the NSRDB typical-year weather data",
+      "url": "https://pvwatts.nlr.gov",
+      "used_for": "Peak sun hours (kWh per square meter per day) by month",
+      "verified": "monthly tables read from Liventolife and Wattcellar pages that run PVWatts v8 (NSRDB typical year)"
+    },
+    {
+      "id": "liventolife_greensboro",
+      "title": "Peak Sun Hours in Greensboro, NC (NSRDB typical year, PVWatts v8, tilt at latitude 36 deg)",
+      "url": "https://liventolife.com/solar/north-carolina/greensboro/",
+      "used_for": "Example Town NC planning sun hours (Greensboro is the nearest large city with a published table, roughly 20-25 miles NE)",
+      "verified": "opened Dec 5, 2026"
+    },
+    {
+      "id": "liventolife_roanoke",
+      "title": "Peak Sun Hours in Roanoke, VA (NSRDB typical year, PVWatts v8)",
+      "url": "https://liventolife.com/solar/virginia/roanoke/",
+      "used_for": "Example Town VA planning sun hours (nearest city with a published monthly table, about 75 miles NE)",
+      "verified": "opened Dec 5, 2026"
+    },
+    {
+      "id": "liventolife_southeast_tx",
+      "title": "Peak Sun Hours in Example Town, TX (NSRDB typical year, PVWatts v8)",
+      "url": "https://liventolife.com/solar/texas/demo/",
+      "used_for": "Example Town TX planning sun hours",
+      "verified": "opened Dec 5, 2026"
+    },
+    {
+      "id": "doe_small_wind_faq",
+      "title": "U.S. DOE: Frequently asked questions on small distributed wind systems",
+      "url": "https://www.energy.gov/cmei/systems/frequently-asked-questions-small-distributed-wind-systems",
+      "used_for": "Stand-alone small wind practical at 9 mph (4.0 m/s) or more average on 1+ acre; grid-connected 10 mph (4.5 m/s)",
+      "verified": "read in search excerpt Dec 5, 2026"
+    },
+    {
+      "id": "doe_small_wind_guidebook",
+      "title": "U.S. DOE: Small Wind Guidebook (tower 30 ft above anything within 300 ft; turbulence cuts output 15-25%)",
+      "url": "https://www.energy.gov/cmei/systems/windexchange/small-wind-guidebook",
+      "used_for": "Wind siting rules",
+      "verified": "read in search excerpt Dec 5, 2026"
+    },
+    {
+      "id": "windexchange_maps",
+      "title": "DOE WINDExchange wind resource maps and data",
+      "url": "https://www.energy.gov/cmei/systems/windexchange/maps-and-data",
+      "used_for": "Look up the 30 m average wind speed for an address",
+      "verified": "link only"
+    },
+    {
+      "id": "southern_appalachian_ridges",
+      "title": "Wind resource assessment of the Southern Appalachian Ridges (Renewable & Sustainable Energy Reviews, 2009)",
+      "url": "https://ideas.repec.org/a/eee/rensus/v13y2009i5p1104-1110.html",
+      "used_for": "Ridge sites measured about 5.5-7.4 m/s (12-16.5 mph) at 50 m; valleys are much lower",
+      "verified": "abstract read in search excerpt Dec 5, 2026"
+    },
+    {
+      "id": "champion_2500_dual",
+      "title": "Champion 2500W dual-fuel inverter spec page (1,850 W gas / 1,665 W propane running; 11.5 h gas at 25% load; 25 h per 20 lb propane at 25% load)",
+      "url": "https://www.championpowerequipment.com/product/201530-2500w-dual-fuel-inverter/",
+      "used_for": "Generator watts and fuel use (the 2,500 W dual-fuel inverter)",
+      "verified": "read in search excerpt Dec 5, 2026"
+    },
+    {
+      "id": "honda_eu2200i_runtime",
+      "title": "Honda EU2200i runtime (8.1 h at 1/4 load, 3.2 h at rated load on 0.95 gal) via PreparedStates and ElectricNinjas",
+      "url": "https://electricninjas.com/how-much-gasoline-does-a-generator-use/",
+      "used_for": "Fuel burn: about 0.12 gal/h at 1/4 load and 0.30 gal/h at full load; gasoline 120,214 BTU/gal vs propane 91,452 BTU/gal (EIA)",
+      "verified": "read in search excerpt Dec 5, 2026"
+    },
+    {
+      "id": "aaa_gas_shelf_life",
+      "title": "AAA: does gasoline go bad (untreated 3-6 months; ethanol blends 1-3 months)",
+      "url": "https://cluballiance.aaa.com/the-extra-mile/advice/car/how-to-keep-gas-from-going-bad",
+      "used_for": "Gasoline shelf life",
+      "verified": "read in search excerpt Dec 5, 2026"
+    },
+    {
+      "id": "briggs_stabilizer",
+      "title": "Briggs & Stratton: the importance of fuel stabilizer (treated fuel up to about 24 months)",
+      "url": "https://www.briggsandstratton.com/en-us/support/maintenance-how-to/the-importance-of-fuel-stabilizer-by-briggsandstratton-stratton",
+      "used_for": "Stabilizer and rotation",
+      "verified": "read in search excerpt Dec 5, 2026"
+    },
+    {
+      "id": "getready_fuel_storage",
+      "title": "Get Ready: household fuel storage field guide (propane does not expire; inspect cylinders, hoses, regulators)",
+      "url": "https://getready.team/guides/fuel-storage",
+      "used_for": "Propane shelf life and storage",
+      "verified": "read in search excerpt Dec 5, 2026"
+    },
+    {
+      "id": "cpsc_generators",
+      "title": "CPSC: Generators and engine-driven tools (outdoors only, 20 ft from the house, CO alarms)",
+      "url": "https://www.cpsc.gov/Safety-Education/Safety-Guides/Carbon-Monoxide-Home/Generators-and-Engine-Driven-Tools",
+      "used_for": "Generator safety (also in shared/power.json)",
+      "verified": "already cited in shared/power.json"
+    },
+    {
+      "id": "ready_power",
+      "title": "Ready.gov: Power outages",
+      "url": "https://www.ready.gov/power-outages",
+      "used_for": "Outage safety and planning",
+      "verified": "already cited in shared/power.json"
+    },
+    {
+      "id": "ready_hurricanes",
+      "title": "Ready.gov: Hurricanes",
+      "url": "https://www.ready.gov/hurricanes",
+      "used_for": "Example Town hurricane planning",
+      "verified": "already cited in shared/power.json"
+    },
+    {
+      "id": "typical_label",
+      "title": "Typical range from product labels (no single authoritative table). LOW confidence: read the label on your own item.",
+      "url": "",
+      "used_for": "A few small loads where no reputable chart exists",
+      "verified": "n/a"
+    },
+    {
+      "id": "doe_small_wind_consumer_guide",
+      "title": "U.S. DOE: Small Wind Electric Systems: A U.S. Consumer's Guide (annual output = 0.01328 x D x D x V x V x V; about 9 mph average recommended for an off-grid hybrid)",
+      "url": "https://www.energy.gov/sites/prod/files/2013/12/f5/small_wind_guide.pdf",
+      "used_for": "Wind output formula and the minimum useful average wind speed",
+      "verified": "formula and 9 mph recommendation read in the guide on Dec 6, 2026"
+    },
+    {
+      "id": "nasa_power",
+      "title": "NASA POWER (Prediction Of Worldwide Energy Resources) climatology: WS10M annual average wind speed (MERRA-2, about 50 km grid)",
+      "url": "https://power.larc.nasa.gov/docs/services/api/temporal/climatology/",
+      "used_for": "Default average wind speed for each household area (10 m height)",
+      "verified": "API read for four points on Dec 6, 2026"
+    }
+  ]
+}

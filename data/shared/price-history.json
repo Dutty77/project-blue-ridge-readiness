@@ -1,0 +1,992 @@
+{
+ "updated": "2026-12-07",
+ "note": "Lowest verified unit price per item key and region, plus the last 10 verified observations. Only verified prices are recorded.",
+ "items": {
+  "food:nuts|piedmont_nc": {
+   "item_key": "food:nuts",
+   "region": "piedmont_nc",
+   "unit": "lb",
+   "low": {
+    "unit_price": 2.0,
+    "unit": "lb",
+    "store": "Food Lion",
+    "location": "Example Town, NC",
+    "date": "2026-12-07",
+    "link": "https://www.foodlion.com/weekly-specials",
+    "item": "Planters Dry Roasted or Cocktail Peanuts, 16 oz"
+   },
+   "observations": [
+    {
+     "unit_price": 2.0,
+     "unit": "lb",
+     "price": 2.0,
+     "store": "Food Lion",
+     "location": "Example Town, NC",
+     "date": "2026-12-07",
+     "link": "https://www.foodlion.com/weekly-specials",
+     "item": "Planters Dry Roasted or Cocktail Peanuts, 16 oz"
+    },
+    {
+     "unit_price": 5.58,
+     "unit": "lb",
+     "price": 2.79,
+     "store": "ALDI",
+     "location": "Example Town, NC",
+     "date": "2026-12-07",
+     "link": "https://www.aldi.us/weekly-specials/our-weekly-ads/",
+     "item": "Southern Grove chopped walnuts, 8 oz"
+    }
+   ]
+  },
+  "food:soup|piedmont_nc": {
+   "item_key": "food:soup",
+   "region": "piedmont_nc",
+   "unit": "can",
+   "low": {
+    "unit_price": 1.88,
+    "unit": "can",
+    "store": "Publix #1582 (Westchester Square)",
+    "location": "High Point, NC",
+    "date": "2026-12-07",
+    "link": "https://www.publix.com/savings/weekly-ad",
+    "item": "Campbell's Chunky or Homestyle soup, 15.25 to 18.8 oz"
+   },
+   "observations": [
+    {
+     "unit_price": 1.88,
+     "unit": "can",
+     "price": 1.88,
+     "store": "Publix #1582 (Westchester Square)",
+     "location": "High Point, NC",
+     "date": "2026-12-07",
+     "link": "https://www.publix.com/savings/weekly-ad",
+     "item": "Campbell's Chunky or Homestyle soup, 15.25 to 18.8 oz"
+    }
+   ]
+  },
+  "food:pb|piedmont_nc": {
+   "item_key": "food:pb",
+   "region": "piedmont_nc",
+   "unit": "oz",
+   "low": {
+    "unit_price": 0.104,
+    "unit": "oz",
+    "store": "Publix #1582 (Westchester Square)",
+    "location": "High Point, NC",
+    "date": "2026-12-07",
+    "link": "https://www.publix.com/savings/weekly-ad",
+    "item": "Peter Pan peanut butter, 16.3 oz"
+   },
+   "observations": [
+    {
+     "unit_price": 0.104,
+     "unit": "oz",
+     "price": 1.7,
+     "store": "Publix #1582 (Westchester Square)",
+     "location": "High Point, NC",
+     "date": "2026-12-07",
+     "link": "https://www.publix.com/savings/weekly-ad",
+     "item": "Peter Pan peanut butter, 16.3 oz"
+    }
+   ]
+  },
+  "food:sugar|piedmont_nc": {
+   "item_key": "food:sugar",
+   "region": "piedmont_nc",
+   "unit": "lb",
+   "low": {
+    "unit_price": 0.7,
+    "unit": "lb",
+    "store": "ALDI",
+    "location": "Example Town, NC",
+    "date": "2026-12-07",
+    "link": "https://www.aldi.us/weekly-specials/our-weekly-ads/",
+    "item": "Baker's Corner granulated sugar, 4 lb"
+   },
+   "observations": [
+    {
+     "unit_price": 0.7,
+     "unit": "lb",
+     "price": 2.79,
+     "store": "ALDI",
+     "location": "Example Town, NC",
+     "date": "2026-12-07",
+     "link": "https://www.aldi.us/weekly-specials/our-weekly-ads/",
+     "item": "Baker's Corner granulated sugar, 4 lb"
+    }
+   ]
+  },
+  "health:t38|piedmont_nc": {
+   "item_key": "health:t38",
+   "region": "piedmont_nc",
+   "unit": "lb",
+   "low": {
+    "unit_price": 0.89,
+    "unit": "lb",
+    "store": "ALDI",
+    "location": "Example Town, NC",
+    "date": "2026-12-07",
+    "link": "https://www.aldi.us/weekly-specials/our-weekly-ads/",
+    "item": "Baker's Corner baking soda, 16 oz"
+   },
+   "observations": [
+    {
+     "unit_price": 0.89,
+     "unit": "lb",
+     "price": 0.89,
+     "store": "ALDI",
+     "location": "Example Town, NC",
+     "date": "2026-12-07",
+     "link": "https://www.aldi.us/weekly-specials/our-weekly-ads/",
+     "item": "Baker's Corner baking soda, 16 oz"
+    }
+   ]
+  },
+  "food:coffee|piedmont_nc": {
+   "item_key": "food:coffee",
+   "region": "piedmont_nc",
+   "unit": "lb",
+   "low": {
+    "unit_price": 5.11,
+    "unit": "lb",
+    "store": "Sam's Club",
+    "location": "Greensboro, NC",
+    "date": "2026-12-07",
+    "link": "https://www.samsclub.com/cp/sams-club-deals/1005005",
+    "item": "Folgers Classic Roast ground coffee, 43.5 oz"
+   },
+   "observations": [
+    {
+     "unit_price": 5.11,
+     "unit": "lb",
+     "price": 13.88,
+     "store": "Sam's Club",
+     "location": "Greensboro, NC",
+     "date": "2026-12-07",
+     "link": "https://www.samsclub.com/cp/sams-club-deals/1005005",
+     "item": "Folgers Classic Roast ground coffee, 43.5 oz"
+    }
+   ]
+  },
+  "food:honey|piedmont_nc": {
+   "item_key": "food:honey",
+   "region": "piedmont_nc",
+   "unit": "lb",
+   "low": {
+    "unit_price": 3.99,
+    "unit": "lb",
+    "store": "Lidl",
+    "location": "Greensboro, NC",
+    "date": "2026-12-07",
+    "link": "https://www.lidl.com/stores",
+    "item": "Lidl organic wildflower honey, 12 oz"
+   },
+   "observations": [
+    {
+     "unit_price": 3.99,
+     "unit": "lb",
+     "price": 2.99,
+     "store": "Lidl",
+     "location": "Greensboro, NC",
+     "date": "2026-12-07",
+     "link": "https://www.lidl.com/stores",
+     "item": "Lidl organic wildflower honey, 12 oz"
+    }
+   ]
+  },
+  "power:pw004|piedmont_nc": {
+   "item_key": "power:pw004",
+   "region": "piedmont_nc",
+   "unit": "each",
+   "low": {
+    "unit_price": 369.0,
+    "unit": "each",
+    "store": "EcoFlow (online)",
+    "location": null,
+    "date": "2026-12-07",
+    "link": "https://us.ecoflow.com/products/river-2-pro-portable-power-station",
+    "item": "EcoFlow RIVER 2 Pro portable power station (768 Wh, 800 W)"
+   },
+   "observations": [
+    {
+     "unit_price": 369.0,
+     "unit": "each",
+     "price": 369.0,
+     "store": "EcoFlow (online)",
+     "location": null,
+     "date": "2026-12-07",
+     "link": "https://us.ecoflow.com/products/river-2-pro-portable-power-station",
+     "item": "EcoFlow RIVER 2 Pro portable power station (768 Wh, 800 W)"
+    }
+   ]
+  },
+  "gear:jarsup_lid_reg|piedmont_nc": {
+   "item_key": "gear:jarsup_lid_reg",
+   "region": "piedmont_nc",
+   "unit": "lid",
+   "low": {
+    "unit_price": 0.25,
+    "unit": "lid",
+    "store": "Amazon",
+    "location": null,
+    "date": "2026-12-07",
+    "link": "https://www.amazon.com/s?k=Dalzom+regular+mouth+canning+lids+72",
+    "item": "Dalzom regular-mouth canning lids, 72 count"
+   },
+   "observations": [
+    {
+     "unit_price": 0.25,
+     "unit": "lid",
+     "price": 17.98,
+     "store": "Amazon",
+     "location": null,
+     "date": "2026-12-07",
+     "link": "https://www.amazon.com/s?k=Dalzom+regular+mouth+canning+lids+72",
+     "item": "Dalzom regular-mouth canning lids, 72 count"
+    }
+   ]
+  },
+  "food:applesauce|piedmont_nc": {
+   "item_key": "food:applesauce",
+   "region": "piedmont_nc",
+   "unit": "pouch",
+   "low": {
+    "unit_price": 0.5,
+    "unit": "pouch",
+    "store": "Publix #1582 (Westchester Square)",
+    "location": "High Point, NC",
+    "date": "2026-12-07",
+    "link": "https://www.publix.com/savings/weekly-ad",
+    "item": "Mott's applesauce pouches, 20 pack (3.2 oz)"
+   },
+   "observations": [
+    {
+     "unit_price": 0.5,
+     "unit": "pouch",
+     "price": 9.99,
+     "store": "Publix #1582 (Westchester Square)",
+     "location": "High Point, NC",
+     "date": "2026-12-07",
+     "link": "https://www.publix.com/savings/weekly-ad",
+     "item": "Mott's applesauce pouches, 20 pack (3.2 oz)"
+    }
+   ]
+  },
+  "food:tuna|blue_ridge_va": {
+   "item_key": "food:tuna",
+   "region": "blue_ridge_va",
+   "unit": "5 oz can",
+   "low": {
+    "unit_price": 0.79,
+    "unit": "5 oz can",
+    "store": "Food City",
+    "location": "Wytheville, VA",
+    "date": "2026-12-07",
+    "link": "https://www.foodcity.com/circulars/weekly/",
+    "item": "Food Club chunk light tuna, 5 oz"
+   },
+   "observations": [
+    {
+     "unit_price": 0.79,
+     "unit": "5 oz can",
+     "price": 0.79,
+     "store": "Food City",
+     "location": "Wytheville, VA",
+     "date": "2026-12-07",
+     "link": "https://www.foodcity.com/circulars/weekly/",
+     "item": "Food Club chunk light tuna, 5 oz"
+    }
+   ]
+  },
+  "food:soup|blue_ridge_va": {
+   "item_key": "food:soup",
+   "region": "blue_ridge_va",
+   "unit": "can",
+   "low": {
+    "unit_price": 1.49,
+    "unit": "can",
+    "store": "Food City",
+    "location": "Wytheville, VA",
+    "date": "2026-12-07",
+    "link": "https://www.foodcity.com/circulars/weekly/",
+    "item": "Progresso soup, 18 to 19 oz"
+   },
+   "observations": [
+    {
+     "unit_price": 1.49,
+     "unit": "can",
+     "price": 1.49,
+     "store": "Food City",
+     "location": "Wytheville, VA",
+     "date": "2026-12-07",
+     "link": "https://www.foodcity.com/circulars/weekly/",
+     "item": "Progresso soup, 18 to 19 oz"
+    },
+    {
+     "unit_price": 1.99,
+     "unit": "can",
+     "price": 1.99,
+     "store": "Food City",
+     "location": "Wytheville, VA",
+     "date": "2026-12-07",
+     "link": "https://www.foodcity.com/circulars/weekly/",
+     "item": "Campbell's Chunky soup, 18.6 to 19 oz"
+    }
+   ]
+  },
+  "food:rte_pasta|blue_ridge_va": {
+   "item_key": "food:rte_pasta",
+   "region": "blue_ridge_va",
+   "unit": "15 oz can",
+   "low": {
+    "unit_price": 0.99,
+    "unit": "15 oz can",
+    "store": "Food City",
+    "location": "Wytheville, VA",
+    "date": "2026-12-07",
+    "link": "https://www.foodcity.com/circulars/weekly/",
+    "item": "Chef Boyardee pasta, 15 oz"
+   },
+   "observations": [
+    {
+     "unit_price": 0.99,
+     "unit": "15 oz can",
+     "price": 0.99,
+     "store": "Food City",
+     "location": "Wytheville, VA",
+     "date": "2026-12-07",
+     "link": "https://www.foodcity.com/circulars/weekly/",
+     "item": "Chef Boyardee pasta, 15 oz"
+    }
+   ]
+  },
+  "food:spam|blue_ridge_va": {
+   "item_key": "food:spam",
+   "region": "blue_ridge_va",
+   "unit": "12 oz can",
+   "low": {
+    "unit_price": 3.49,
+    "unit": "12 oz can",
+    "store": "Food City",
+    "location": "Wytheville, VA",
+    "date": "2026-12-07",
+    "link": "https://www.foodcity.com/circulars/weekly/",
+    "item": "Original Spam, 12 oz"
+   },
+   "observations": [
+    {
+     "unit_price": 3.49,
+     "unit": "12 oz can",
+     "price": 3.49,
+     "store": "Food City",
+     "location": "Wytheville, VA",
+     "date": "2026-12-07",
+     "link": "https://www.foodcity.com/circulars/weekly/",
+     "item": "Original Spam, 12 oz"
+    }
+   ]
+  },
+  "food:rte_chili|blue_ridge_va": {
+   "item_key": "food:rte_chili",
+   "region": "blue_ridge_va",
+   "unit": "15 oz can",
+   "low": {
+    "unit_price": 1.25,
+    "unit": "15 oz can",
+    "store": "Food City",
+    "location": "Wytheville, VA",
+    "date": "2026-12-07",
+    "link": "https://www.foodcity.com/circulars/weekly/",
+    "item": "Van Camp's chili with beans, 15 oz"
+   },
+   "observations": [
+    {
+     "unit_price": 1.25,
+     "unit": "15 oz can",
+     "price": 1.25,
+     "store": "Food City",
+     "location": "Wytheville, VA",
+     "date": "2026-12-07",
+     "link": "https://www.foodcity.com/circulars/weekly/",
+     "item": "Van Camp's chili with beans, 15 oz"
+    }
+   ]
+  },
+  "food:nuts|blue_ridge_va": {
+   "item_key": "food:nuts",
+   "region": "blue_ridge_va",
+   "unit": "lb",
+   "low": {
+    "unit_price": 2.0,
+    "unit": "lb",
+    "store": "Food Lion",
+    "location": "Wytheville, VA",
+    "date": "2026-12-07",
+    "link": "https://www.foodlion.com/weekly-specials",
+    "item": "Planters Dry Roasted or Cocktail Peanuts, 16 oz"
+   },
+   "observations": [
+    {
+     "unit_price": 2.0,
+     "unit": "lb",
+     "price": 2.0,
+     "store": "Food Lion",
+     "location": "Wytheville, VA",
+     "date": "2026-12-07",
+     "link": "https://www.foodlion.com/weekly-specials",
+     "item": "Planters Dry Roasted or Cocktail Peanuts, 16 oz"
+    }
+   ]
+  },
+  "power:pw141|blue_ridge_va": {
+   "item_key": "power:pw141",
+   "region": "blue_ridge_va",
+   "unit": "each",
+   "low": {
+    "unit_price": 19.99,
+    "unit": "each",
+    "store": "Rural King",
+    "location": "Wytheville, VA",
+    "date": "2026-12-07",
+    "link": "https://www.ruralking.com/weekly-ad",
+    "item": "Milkhouse-style utility heater, 750/1500 W"
+   },
+   "observations": [
+    {
+     "unit_price": 19.99,
+     "unit": "each",
+     "price": 19.99,
+     "store": "Rural King",
+     "location": "Wytheville, VA",
+     "date": "2026-12-07",
+     "link": "https://www.ruralking.com/weekly-ad",
+     "item": "Milkhouse-style utility heater, 750/1500 W"
+    }
+   ]
+  },
+  "power:pw004|blue_ridge_va": {
+   "item_key": "power:pw004",
+   "region": "blue_ridge_va",
+   "unit": "each",
+   "low": {
+    "unit_price": 369.0,
+    "unit": "each",
+    "store": "EcoFlow (online)",
+    "location": null,
+    "date": "2026-12-07",
+    "link": "https://us.ecoflow.com/products/river-2-pro-portable-power-station",
+    "item": "EcoFlow RIVER 2 Pro portable power station (768 Wh, 800 W)"
+   },
+   "observations": [
+    {
+     "unit_price": 369.0,
+     "unit": "each",
+     "price": 369.0,
+     "store": "EcoFlow (online)",
+     "location": null,
+     "date": "2026-12-07",
+     "link": "https://us.ecoflow.com/products/river-2-pro-portable-power-station",
+     "item": "EcoFlow RIVER 2 Pro portable power station (768 Wh, 800 W)"
+    }
+   ]
+  },
+  "gear:jarsup_lid_reg|blue_ridge_va": {
+   "item_key": "gear:jarsup_lid_reg",
+   "region": "blue_ridge_va",
+   "unit": "lid",
+   "low": {
+    "unit_price": 0.25,
+    "unit": "lid",
+    "store": "Amazon",
+    "location": null,
+    "date": "2026-12-07",
+    "link": "https://www.amazon.com/s?k=Dalzom+regular+mouth+canning+lids+72",
+    "item": "Dalzom regular-mouth canning lids, 72 count"
+   },
+   "observations": [
+    {
+     "unit_price": 0.25,
+     "unit": "lid",
+     "price": 17.98,
+     "store": "Amazon",
+     "location": null,
+     "date": "2026-12-07",
+     "link": "https://www.amazon.com/s?k=Dalzom+regular+mouth+canning+lids+72",
+     "item": "Dalzom regular-mouth canning lids, 72 count"
+    }
+   ]
+  },
+  "food:pinto|southeast_tx": {
+   "item_key": "food:pinto",
+   "region": "southeast_tx",
+   "unit": "lb",
+   "low": {
+    "unit_price": 0.79,
+    "unit": "lb",
+    "store": "Fiesta Mart",
+    "location": "Example Town, TX",
+    "date": "2026-12-07",
+    "link": "https://www.fiestamart.com/",
+    "item": "Bulk pinto beans"
+   },
+   "observations": [
+    {
+     "unit_price": 0.79,
+     "unit": "lb",
+     "price": 0.79,
+     "store": "Fiesta Mart",
+     "location": "Example Town, TX",
+     "date": "2026-12-07",
+     "link": "https://www.fiestamart.com/",
+     "item": "Bulk pinto beans"
+    }
+   ]
+  },
+  "food:nuts|southeast_tx": {
+   "item_key": "food:nuts",
+   "region": "southeast_tx",
+   "unit": "lb",
+   "low": {
+    "unit_price": 1.99,
+    "unit": "lb",
+    "store": "Fiesta Mart",
+    "location": "Example Town, TX",
+    "date": "2026-12-07",
+    "link": "https://www.fiestamart.com/",
+    "item": "Roasted peanuts (cacahuate tostado)"
+   },
+   "observations": [
+    {
+     "unit_price": 1.99,
+     "unit": "lb",
+     "price": 1.99,
+     "store": "Fiesta Mart",
+     "location": "Example Town, TX",
+     "date": "2026-12-07",
+     "link": "https://www.fiestamart.com/",
+     "item": "Roasted peanuts (cacahuate tostado)"
+    },
+    {
+     "unit_price": 5.58,
+     "unit": "lb",
+     "price": 2.79,
+     "store": "ALDI",
+     "location": "Example Town, TX",
+     "date": "2026-12-07",
+     "link": "https://www.aldi.us/weekly-specials/our-weekly-ads/",
+     "item": "Southern Grove chopped walnuts, 8 oz"
+    }
+   ]
+  },
+  "food:pb|southeast_tx": {
+   "item_key": "food:pb",
+   "region": "southeast_tx",
+   "unit": "oz",
+   "low": {
+    "unit_price": 0.107,
+    "unit": "oz",
+    "store": "Kroger",
+    "location": "Example Town, TX",
+    "date": "2026-12-07",
+    "link": "https://www.kroger.com/weeklyad",
+    "item": "Jif peanut butter, 28 oz"
+   },
+   "observations": [
+    {
+     "unit_price": 0.107,
+     "unit": "oz",
+     "price": 2.99,
+     "store": "Kroger",
+     "location": "Example Town, TX",
+     "date": "2026-12-07",
+     "link": "https://www.kroger.com/weeklyad",
+     "item": "Jif peanut butter, 28 oz"
+    }
+   ]
+  },
+  "food:oil|southeast_tx": {
+   "item_key": "food:oil",
+   "region": "southeast_tx",
+   "unit": "oz",
+   "low": {
+    "unit_price": 0.075,
+    "unit": "oz",
+    "store": "Kroger",
+    "location": "Example Town, TX",
+    "date": "2026-12-07",
+    "link": "https://www.kroger.com/weeklyad",
+    "item": "Kroger vegetable oil, 48 oz"
+   },
+   "observations": [
+    {
+     "unit_price": 0.075,
+     "unit": "oz",
+     "price": 3.59,
+     "store": "Kroger",
+     "location": "Example Town, TX",
+     "date": "2026-12-07",
+     "link": "https://www.kroger.com/weeklyad",
+     "item": "Kroger vegetable oil, 48 oz"
+    }
+   ]
+  },
+  "food:sugar|southeast_tx": {
+   "item_key": "food:sugar",
+   "region": "southeast_tx",
+   "unit": "lb",
+   "low": {
+    "unit_price": 0.7,
+    "unit": "lb",
+    "store": "ALDI",
+    "location": "Example Town, TX",
+    "date": "2026-12-07",
+    "link": "https://www.aldi.us/weekly-specials/our-weekly-ads/",
+    "item": "Baker's Corner granulated sugar, 4 lb"
+   },
+   "observations": [
+    {
+     "unit_price": 0.7,
+     "unit": "lb",
+     "price": 2.79,
+     "store": "ALDI",
+     "location": "Example Town, TX",
+     "date": "2026-12-07",
+     "link": "https://www.aldi.us/weekly-specials/our-weekly-ads/",
+     "item": "Baker's Corner granulated sugar, 4 lb"
+    }
+   ]
+  },
+  "food:coffee|southeast_tx": {
+   "item_key": "food:coffee",
+   "region": "southeast_tx",
+   "unit": "lb",
+   "low": {
+    "unit_price": 5.11,
+    "unit": "lb",
+    "store": "Sam's Club",
+    "location": "Example Town, TX",
+    "date": "2026-12-07",
+    "link": "https://www.samsclub.com/cp/sams-club-deals/1005005",
+    "item": "Folgers Classic Roast ground coffee, 43.5 oz"
+   },
+   "observations": [
+    {
+     "unit_price": 5.11,
+     "unit": "lb",
+     "price": 13.88,
+     "store": "Sam's Club",
+     "location": "Example Town, TX",
+     "date": "2026-12-07",
+     "link": "https://www.samsclub.com/cp/sams-club-deals/1005005",
+     "item": "Folgers Classic Roast ground coffee, 43.5 oz"
+    }
+   ]
+  },
+  "power:pw004|southeast_tx": {
+   "item_key": "power:pw004",
+   "region": "southeast_tx",
+   "unit": "each",
+   "low": {
+    "unit_price": 369.0,
+    "unit": "each",
+    "store": "EcoFlow (online)",
+    "location": null,
+    "date": "2026-12-07",
+    "link": "https://us.ecoflow.com/products/river-2-pro-portable-power-station",
+    "item": "EcoFlow RIVER 2 Pro portable power station (768 Wh, 800 W)"
+   },
+   "observations": [
+    {
+     "unit_price": 369.0,
+     "unit": "each",
+     "price": 369.0,
+     "store": "EcoFlow (online)",
+     "location": null,
+     "date": "2026-12-07",
+     "link": "https://us.ecoflow.com/products/river-2-pro-portable-power-station",
+     "item": "EcoFlow RIVER 2 Pro portable power station (768 Wh, 800 W)"
+    }
+   ]
+  },
+  "gear:jarsup_lid_reg|southeast_tx": {
+   "item_key": "gear:jarsup_lid_reg",
+   "region": "southeast_tx",
+   "unit": "lid",
+   "low": {
+    "unit_price": 0.25,
+    "unit": "lid",
+    "store": "Amazon",
+    "location": null,
+    "date": "2026-12-07",
+    "link": "https://www.amazon.com/s?k=Dalzom+regular+mouth+canning+lids+72",
+    "item": "Dalzom regular-mouth canning lids, 72 count"
+   },
+   "observations": [
+    {
+     "unit_price": 0.25,
+     "unit": "lid",
+     "price": 17.98,
+     "store": "Amazon",
+     "location": null,
+     "date": "2026-12-07",
+     "link": "https://www.amazon.com/s?k=Dalzom+regular+mouth+canning+lids+72",
+     "item": "Dalzom regular-mouth canning lids, 72 count"
+    }
+   ]
+  },
+  "food:pasta|se_pa": {
+   "item_key": "food:pasta",
+   "region": "se_pa",
+   "unit": "box",
+   "low": {
+    "unit_price": 0.77,
+    "unit": "box",
+    "store": "Giant",
+    "location": "Mount Joy, PA",
+    "date": "2026-12-07",
+    "link": "https://giantfood.com/savings/weekly-ad",
+    "item": "Giant Our Brand pasta, 12 to 16 oz"
+   },
+   "observations": [
+    {
+     "unit_price": 0.77,
+     "unit": "box",
+     "price": 0.77,
+     "store": "Giant",
+     "location": "Mount Joy, PA",
+     "date": "2026-12-07",
+     "link": "https://giantfood.com/savings/weekly-ad",
+     "item": "Giant Our Brand pasta, 12 to 16 oz"
+    }
+   ]
+  },
+  "food:nuts|se_pa": {
+   "item_key": "food:nuts",
+   "region": "se_pa",
+   "unit": "lb",
+   "low": {
+    "unit_price": 2.0,
+    "unit": "lb",
+    "store": "Giant",
+    "location": "Mount Joy, PA",
+    "date": "2026-12-07",
+    "link": "https://giantfood.com/savings/weekly-ad",
+    "item": "Planters peanuts, 16 oz"
+   },
+   "observations": [
+    {
+     "unit_price": 2.0,
+     "unit": "lb",
+     "price": 2.0,
+     "store": "Giant",
+     "location": "Mount Joy, PA",
+     "date": "2026-12-07",
+     "link": "https://giantfood.com/savings/weekly-ad",
+     "item": "Planters peanuts, 16 oz"
+    },
+    {
+     "unit_price": 5.58,
+     "unit": "lb",
+     "price": 2.79,
+     "store": "ALDI",
+     "location": "Example Town, PA",
+     "date": "2026-12-07",
+     "link": "https://www.aldi.us/weekly-specials/our-weekly-ads/",
+     "item": "Southern Grove chopped walnuts, 8 oz"
+    }
+   ]
+  },
+  "food:veg|se_pa": {
+   "item_key": "food:veg",
+   "region": "se_pa",
+   "unit": "can",
+   "low": {
+    "unit_price": 0.79,
+    "unit": "can",
+    "store": "Giant",
+    "location": "Mount Joy, PA",
+    "date": "2026-12-07",
+    "link": "https://giantfood.com/savings/weekly-ad",
+    "item": "Giant Our Brand canned vegetables, 14.5 to 15.25 oz"
+   },
+   "observations": [
+    {
+     "unit_price": 0.79,
+     "unit": "can",
+     "price": 0.79,
+     "store": "Giant",
+     "location": "Mount Joy, PA",
+     "date": "2026-12-07",
+     "link": "https://giantfood.com/savings/weekly-ad",
+     "item": "Giant Our Brand canned vegetables, 14.5 to 15.25 oz"
+    }
+   ]
+  },
+  "food:soup|se_pa": {
+   "item_key": "food:soup",
+   "region": "se_pa",
+   "unit": "can",
+   "low": {
+    "unit_price": 1.5,
+    "unit": "can",
+    "store": "Weis Markets",
+    "location": "Example Town, PA",
+    "date": "2026-12-07",
+    "link": "https://www.weismarkets.com/weekly-ad",
+    "item": "Progresso soup, 18.5 to 19 oz"
+   },
+   "observations": [
+    {
+     "unit_price": 1.67,
+     "unit": "can",
+     "price": 1.67,
+     "store": "Giant",
+     "location": "Mount Joy, PA",
+     "date": "2026-12-07",
+     "link": "https://giantfood.com/savings/weekly-ad",
+     "item": "Campbell's Chunky or Protein soup, 16.1 to 19 oz"
+    },
+    {
+     "unit_price": 1.5,
+     "unit": "can",
+     "price": 1.5,
+     "store": "Weis Markets",
+     "location": "Example Town, PA",
+     "date": "2026-12-07",
+     "link": "https://www.weismarkets.com/weekly-ad",
+     "item": "Progresso soup, 18.5 to 19 oz"
+    }
+   ]
+  },
+  "food:sugar|se_pa": {
+   "item_key": "food:sugar",
+   "region": "se_pa",
+   "unit": "lb",
+   "low": {
+    "unit_price": 0.62,
+    "unit": "lb",
+    "store": "Weis Markets",
+    "location": "Example Town, PA",
+    "date": "2026-12-07",
+    "link": "https://www.weismarkets.com/weekly-ad",
+    "item": "Weis Quality granulated sugar, 4 lb"
+   },
+   "observations": [
+    {
+     "unit_price": 0.62,
+     "unit": "lb",
+     "price": 2.49,
+     "store": "Weis Markets",
+     "location": "Example Town, PA",
+     "date": "2026-12-07",
+     "link": "https://www.weismarkets.com/weekly-ad",
+     "item": "Weis Quality granulated sugar, 4 lb"
+    }
+   ]
+  },
+  "food:pb|se_pa": {
+   "item_key": "food:pb",
+   "region": "se_pa",
+   "unit": "oz",
+   "low": {
+    "unit_price": 0.107,
+    "unit": "oz",
+    "store": "Weis Markets",
+    "location": "Example Town, PA",
+    "date": "2026-12-07",
+    "link": "https://www.weismarkets.com/weekly-ad",
+    "item": "Weis Quality peanut butter, 28 oz"
+   },
+   "observations": [
+    {
+     "unit_price": 0.107,
+     "unit": "oz",
+     "price": 2.99,
+     "store": "Weis Markets",
+     "location": "Example Town, PA",
+     "date": "2026-12-07",
+     "link": "https://www.weismarkets.com/weekly-ad",
+     "item": "Weis Quality peanut butter, 28 oz"
+    }
+   ]
+  },
+  "health:t38|se_pa": {
+   "item_key": "health:t38",
+   "region": "se_pa",
+   "unit": "lb",
+   "low": {
+    "unit_price": 0.89,
+    "unit": "lb",
+    "store": "ALDI",
+    "location": "Example Town, PA",
+    "date": "2026-12-07",
+    "link": "https://www.aldi.us/weekly-specials/our-weekly-ads/",
+    "item": "Baker's Corner baking soda, 16 oz"
+   },
+   "observations": [
+    {
+     "unit_price": 0.89,
+     "unit": "lb",
+     "price": 0.89,
+     "store": "ALDI",
+     "location": "Example Town, PA",
+     "date": "2026-12-07",
+     "link": "https://www.aldi.us/weekly-specials/our-weekly-ads/",
+     "item": "Baker's Corner baking soda, 16 oz"
+    }
+   ]
+  },
+  "power:pw004|se_pa": {
+   "item_key": "power:pw004",
+   "region": "se_pa",
+   "unit": "each",
+   "low": {
+    "unit_price": 369.0,
+    "unit": "each",
+    "store": "EcoFlow (online)",
+    "location": null,
+    "date": "2026-12-07",
+    "link": "https://us.ecoflow.com/products/river-2-pro-portable-power-station",
+    "item": "EcoFlow RIVER 2 Pro portable power station (768 Wh, 800 W)"
+   },
+   "observations": [
+    {
+     "unit_price": 369.0,
+     "unit": "each",
+     "price": 369.0,
+     "store": "EcoFlow (online)",
+     "location": null,
+     "date": "2026-12-07",
+     "link": "https://us.ecoflow.com/products/river-2-pro-portable-power-station",
+     "item": "EcoFlow RIVER 2 Pro portable power station (768 Wh, 800 W)"
+    }
+   ]
+  },
+  "gear:jarsup_lid_reg|se_pa": {
+   "item_key": "gear:jarsup_lid_reg",
+   "region": "se_pa",
+   "unit": "lid",
+   "low": {
+    "unit_price": 0.25,
+    "unit": "lid",
+    "store": "Amazon",
+    "location": null,
+    "date": "2026-12-07",
+    "link": "https://www.amazon.com/s?k=Dalzom+regular+mouth+canning+lids+72",
+    "item": "Dalzom regular-mouth canning lids, 72 count"
+   },
+   "observations": [
+    {
+     "unit_price": 0.25,
+     "unit": "lid",
+     "price": 17.98,
+     "store": "Amazon",
+     "location": null,
+     "date": "2026-12-07",
+     "link": "https://www.amazon.com/s?k=Dalzom+regular+mouth+canning+lids+72",
+     "item": "Dalzom regular-mouth canning lids, 72 count"
+    }
+   ]
+  }
+ }
+}

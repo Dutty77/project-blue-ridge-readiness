@@ -1,0 +1,526 @@
+{
+ "_readme": "Jar-to-weight conversion table for Project Blue Ridge Readiness. Written by the jars feature (Dec 5, 2026). NEW file; the content team's other shared files are untouched. Every number is a published figure, with its source on the row. No invented numbers. If a food is not here (or is listed under ask_weight), the app asks the household for the weight of one jar, or falls back to the item's own unit with a note.",
+ "how_it_works": "jar volume (US fl oz) / 8 = cups of space. cups x fill x grams_per_cup = grams in the jar. Grams convert to the item's unit (lb or oz) and then to the item's pack size to get packs. 'Full' means filled to the nominal jar capacity. Jars filled by shaking or tapping can hold a bit more than a measuring cup would, and nominal capacity is slightly more than the fill line, so treat results as 'about'.",
+ "cup_fl_oz": 8,
+ "g_per_oz": 28.3495,
+ "g_per_lb": 453.592,
+ "jar_sizes": [
+  {
+   "id": "half_pint",
+   "name": "half-pint",
+   "short": "half-pint",
+   "fl_oz": 8
+  },
+  {
+   "id": "pint",
+   "name": "pint",
+   "short": "pint",
+   "fl_oz": 16
+  },
+  {
+   "id": "quart",
+   "name": "quart",
+   "short": "quart",
+   "fl_oz": 32
+  },
+  {
+   "id": "half_gallon",
+   "name": "half-gallon",
+   "short": "half-gallon",
+   "fl_oz": 64
+  }
+ ],
+ "fills": [
+  {
+   "id": "full",
+   "label": "Full",
+   "fraction": 1.0
+  },
+  {
+   "id": "three_quarter",
+   "label": "About 3/4 full",
+   "fraction": 0.75
+  },
+  {
+   "id": "half",
+   "label": "About 1/2 full",
+   "fraction": 0.5
+  }
+ ],
+ "home_canned": {
+  "note": "Jars of home-canned food. For items counted in cans, jar size is compared with the can size printed on the item's pack line (fl oz of jar vs oz on the can label). That treats 1 fl oz of jar as 1 oz of food, the same way cans are labeled, so it is an estimate. Items counted in #10 cans, pouches or sets ask for 'how many of the item's unit is one jar'."
+ },
+ "volume_direct": [
+  {
+   "item_keys": [
+    "oil"
+   ],
+   "label": "Cooking oil (liquid, counted in gallons)",
+   "source": "1 US gallon = 128 US fl oz (NIST). Liquids are counted by volume, so no density is needed."
+  }
+ ],
+ "foods": [
+  {
+   "id": "pasta_elbow",
+   "label": "Elbow macaroni / short pasta, dry",
+   "g_per_cup": 122,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 169736 (Pasta, dry, enriched), household portion '1 cup elbows'",
+   "item_keys": [
+    "pasta"
+   ],
+   "match": "elbow|macaroni|short pasta|mac\\b",
+   "group": "pasta"
+  },
+  {
+   "id": "pasta_spaghetti",
+   "label": "Spaghetti, dry, broken to jar length",
+   "g_per_cup": 91,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 169736 (Pasta, dry, enriched), household portion '1 cup spaghetti'",
+   "item_keys": [
+    "pasta"
+   ],
+   "match": "spaghetti|linguine|vermicelli|angel hair",
+   "group": "pasta"
+  },
+  {
+   "id": "pasta_penne",
+   "label": "Penne, dry",
+   "g_per_cup": 95,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 169736 (Pasta, dry, enriched), household portion '1 cup penne'",
+   "item_keys": [
+    "pasta"
+   ],
+   "match": "penne|ziti",
+   "group": "pasta"
+  },
+  {
+   "id": "pasta_rotini",
+   "label": "Rotini / spirals, dry",
+   "g_per_cup": 96,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 169736 (Pasta, dry, enriched), household portion '1 cup rotini'",
+   "item_keys": [
+    "pasta"
+   ],
+   "match": "rotini|spiral|fusilli",
+   "group": "pasta"
+  },
+  {
+   "id": "pasta_shells",
+   "label": "Shell pasta, dry",
+   "g_per_cup": 64,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 169736 (Pasta, dry, enriched), household portion '1 cup shells'",
+   "item_keys": [
+    "pasta"
+   ],
+   "match": "shell",
+   "group": "pasta"
+  },
+  {
+   "id": "pasta_farfalle",
+   "label": "Bowtie / farfalle, dry",
+   "g_per_cup": 81,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 169736 (Pasta, dry, enriched), household portion '1 cup farfalle'",
+   "item_keys": [
+    "pasta"
+   ],
+   "match": "farfalle|bow ?tie",
+   "group": "pasta"
+  },
+  {
+   "id": "rice_white_long",
+   "label": "White rice, long grain, dry",
+   "g_per_cup": 185,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 168877 (Rice, white, long-grain, regular, raw, enriched), household portion '1 cup'",
+   "item_keys": [
+    "rice"
+   ],
+   "match": "white rice|long.?grain|\\brice\\b",
+   "group": "rice"
+  },
+  {
+   "id": "rice_white_medium",
+   "label": "White rice, medium grain, dry",
+   "g_per_cup": 195,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 168879 (Rice, white, medium-grain, raw, enriched), household portion '1 cup'",
+   "item_keys": [
+    "rice"
+   ],
+   "match": "medium.?grain|sushi|calrose",
+   "group": "rice"
+  },
+  {
+   "id": "rice_brown",
+   "label": "Brown rice, dry",
+   "g_per_cup": 185,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 169703 (Rice, brown, long-grain, raw), household portion '1 cup'",
+   "item_keys": [
+    "rice"
+   ],
+   "match": "brown rice",
+   "group": "rice"
+  },
+  {
+   "id": "oats_rolled",
+   "label": "Rolled oats (old-fashioned or quick), dry",
+   "g_per_cup": 81,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 173904 (Cereals, oats, regular and quick, not fortified, dry), household portion '1 cup'",
+   "item_keys": [
+    "oats_conv",
+    "oats_org"
+   ],
+   "match": "oat",
+   "group": "oats"
+  },
+  {
+   "id": "quinoa",
+   "label": "Quinoa, dry",
+   "g_per_cup": 170,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 168874 (Quinoa, uncooked), household portion '1 cup'",
+   "item_keys": [
+    "quinoa"
+   ],
+   "match": "quinoa"
+  },
+  {
+   "id": "wheat_berries",
+   "label": "Hard red wheat berries",
+   "g_per_cup": 192,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 168890 (Wheat, hard red winter), household portion '1 cup'",
+   "item_keys": [
+    "wheat"
+   ],
+   "match": "wheat berr|wheat kernel|hard red|\\bwheat\\b",
+   "group": "wheat"
+  },
+  {
+   "id": "flour_ap",
+   "label": "All-purpose flour",
+   "g_per_cup": 125,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 168894 (Wheat flour, white, all-purpose, enriched, bleached), household portion '1 cup'",
+   "item_keys": [
+    "flour"
+   ],
+   "match": "all.?purpose|\\bflour\\b",
+   "group": "flour"
+  },
+  {
+   "id": "flour_ww",
+   "label": "Whole wheat flour",
+   "g_per_cup": 113,
+   "source": "King Arthur Baking Ingredient Weight Chart, Whole Wheat Flour (Premium 100%), 1 cup = 113 g (USDA has no cup weight for this food)",
+   "item_keys": [
+    "flour"
+   ],
+   "match": "whole.?wheat flour|ww flour",
+   "group": "flour"
+  },
+  {
+   "id": "sugar_white",
+   "label": "White granulated sugar",
+   "g_per_cup": 200,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 169655 (Sugars, granulated), household portion '1 cup'",
+   "item_keys": [
+    "sugar"
+   ],
+   "match": "sugar",
+   "group": "sugar"
+  },
+  {
+   "id": "sugar_brown",
+   "label": "Brown sugar, packed",
+   "g_per_cup": 220,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 168833 (Sugars, brown), household portion '1 cup packed'",
+   "item_keys": [
+    "sugar"
+   ],
+   "match": "brown sugar",
+   "group": "sugar"
+  },
+  {
+   "id": "sugar_powdered",
+   "label": "Powdered sugar, unsifted",
+   "g_per_cup": 120,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 169656 (Sugars, powdered), household portion '1 cup unsifted'",
+   "item_keys": [
+    "sugar"
+   ],
+   "match": "powdered sugar|confectioner|icing sugar",
+   "group": "sugar"
+  },
+  {
+   "id": "milk_nonfat_dry",
+   "label": "Nonfat dry milk (regular, not instant)",
+   "g_per_cup": 120,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 170877 (Milk, dry, nonfat, regular), household portion '1 cup'",
+   "item_keys": [
+    "milk"
+   ],
+   "match": "nonfat|non-fat|dry milk|powdered milk|milk powder",
+   "group": "milk"
+  },
+  {
+   "id": "milk_nonfat_instant",
+   "label": "Nonfat dry milk, instant",
+   "g_per_cup": 68,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 172196 (Milk, dry, nonfat, instant), household portion '1 cup'",
+   "item_keys": [
+    "milk"
+   ],
+   "match": "instant",
+   "group": "milk"
+  },
+  {
+   "id": "milk_whole_dry",
+   "label": "Whole milk powder (Nido-type)",
+   "g_per_cup": 128,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 173454 (Milk, dry, whole), household portion '1 cup'",
+   "item_keys": [
+    "wholemilk"
+   ],
+   "match": "whole milk|nido",
+   "group": "wholemilk"
+  },
+  {
+   "id": "cornmeal_degerm",
+   "label": "Cornmeal, degermed (store-bought)",
+   "g_per_cup": 157,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 168867 (Cornmeal, degermed, enriched, yellow), household portion '1 cup'",
+   "item_keys": [
+    "cornmeal"
+   ],
+   "match": "cornmeal|grits|polenta",
+   "group": "cornmeal"
+  },
+  {
+   "id": "cornmeal_whole",
+   "label": "Cornmeal, whole-grain",
+   "g_per_cup": 122,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 169697 (Cornmeal, whole-grain, yellow), household portion '1 cup'",
+   "item_keys": [
+    "cornmeal"
+   ],
+   "match": "whole.?grain cornmeal|stone.?ground",
+   "group": "cornmeal"
+  },
+  {
+   "id": "beans_pinto",
+   "label": "Pinto beans, dry",
+   "g_per_cup": 193,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 175199 (Beans, pinto, mature seeds, raw), household portion '1 cup'",
+   "item_keys": [
+    "beans",
+    "pinto"
+   ],
+   "match": "pinto|\\bbeans?\\b",
+   "group": "beans"
+  },
+  {
+   "id": "beans_black",
+   "label": "Black beans, dry",
+   "g_per_cup": 194,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 173734 (Beans, black, mature seeds, raw), household portion '1 cup'",
+   "item_keys": [
+    "beans",
+    "lentils"
+   ],
+   "match": "black bean",
+   "group": "beans"
+  },
+  {
+   "id": "beans_navy",
+   "label": "Navy beans, dry",
+   "g_per_cup": 208,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 173745 (Beans, navy, mature seeds, raw), household portion '1 cup'",
+   "item_keys": [
+    "beans"
+   ],
+   "match": "navy",
+   "group": "beans"
+  },
+  {
+   "id": "beans_kidney",
+   "label": "Red kidney beans, dry",
+   "g_per_cup": 184,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 173744 (Beans, kidney, red, mature seeds, raw), household portion '1 cup'",
+   "item_keys": [
+    "beans"
+   ],
+   "match": "kidney",
+   "group": "beans"
+  },
+  {
+   "id": "beans_gnorthern",
+   "label": "Great northern beans, dry",
+   "g_per_cup": 183,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 175190 (Beans, great northern, mature seeds, raw), household portion '1 cup'",
+   "item_keys": [
+    "beans"
+   ],
+   "match": "great northern",
+   "group": "beans"
+  },
+  {
+   "id": "lentils",
+   "label": "Lentils, dry",
+   "g_per_cup": 192,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 172420 (Lentils, raw), household portion '1 cup'",
+   "item_keys": [
+    "lentils"
+   ],
+   "match": "lentil",
+   "group": "lentils"
+  },
+  {
+   "id": "split_peas",
+   "label": "Split peas, dry",
+   "g_per_cup": 196,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 172428 (Peas, green, split, mature seeds, raw), household portion '1 cup'",
+   "item_keys": [
+    "lentils"
+   ],
+   "match": "split pea",
+   "group": "lentils"
+  },
+  {
+   "id": "salt",
+   "label": "Table salt",
+   "g_per_cup": 292,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 173468 (Salt, table), household portion '1 cup'",
+   "item_keys": [
+    "salt"
+   ],
+   "match": "\\bsalt\\b"
+  },
+  {
+   "id": "honey",
+   "label": "Honey",
+   "g_per_cup": 339,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 169640 (Honey), household portion '1 cup'",
+   "item_keys": [
+    "honey"
+   ],
+   "match": "honey"
+  },
+  {
+   "id": "peanut_butter",
+   "label": "Peanut butter",
+   "g_per_cup": 270,
+   "source": "King Arthur Baking Ingredient Weight Chart, Peanut butter, 1/2 cup = 135 g",
+   "item_keys": [
+    "pb"
+   ],
+   "match": "peanut butter"
+  },
+  {
+   "id": "shortening",
+   "label": "Vegetable shortening",
+   "g_per_cup": 205,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 173584 (Shortening, vegetable, household, composite), household portion '1 cup'",
+   "item_keys": [
+    "shortening"
+   ],
+   "match": "shortening|crisco"
+  },
+  {
+   "id": "raisins",
+   "label": "Raisins",
+   "g_per_cup": 145,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 168165 (Raisins, dark, seedless), household portion '1 cup (not packed)'",
+   "item_keys": [
+    "dried_fruit"
+   ],
+   "match": "raisin",
+   "group": "dried_fruit"
+  },
+  {
+   "id": "potato_flakes",
+   "label": "Instant potato flakes (dehydrated)",
+   "g_per_cup": 60,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 170445 (Potatoes, mashed, dehydrated, flakes without milk, dry form), household portion '1 cup'",
+   "item_keys": [
+    "potato"
+   ],
+   "match": "potato",
+   "group": "potato"
+  },
+  {
+   "id": "dehyd_onion",
+   "label": "Dehydrated onion flakes",
+   "g_per_cup": 56,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 170002 (Onions, dehydrated flakes), household portion '0.25 cup = 14 g, so 1 cup = 56 g'",
+   "item_keys": [
+    "dehydveg",
+    "dehyd_onion"
+   ],
+   "match": "onion",
+   "group": "dehydveg"
+  },
+  {
+   "id": "dehyd_carrot",
+   "label": "Dehydrated carrots",
+   "g_per_cup": 74,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 170500 (Carrot, dehydrated), household portion '1 cup'",
+   "item_keys": [
+    "dehydveg",
+    "dehyd_carrot"
+   ],
+   "match": "carrot",
+   "group": "dehydveg"
+  },
+  {
+   "id": "dehyd_apple",
+   "label": "Dehydrated apples (low moisture)",
+   "g_per_cup": 60,
+   "source": "USDA FoodData Central, SR Legacy, FDC ID 173931 (Apples, dehydrated (low moisture), sulfured, uncooked), household portion '1 cup'",
+   "item_keys": [
+    "dehydveg",
+    "dried_fruit"
+   ],
+   "match": "apple",
+   "group": "dehydveg"
+  }
+ ],
+ "ask_weight": [
+  {
+   "id": "popcorn",
+   "label": "Popcorn kernels",
+   "item_keys": [
+    "popcorn"
+   ],
+   "match": "popcorn|pop corn",
+   "why": "USDA has a cup weight only for air-popped popcorn, not for kernels. Package labels disagree (about 120 to 260 g per cup), so we ask for the weight of one jar instead of guessing."
+  },
+  {
+   "id": "coffee",
+   "label": "Coffee (ground or beans) and tea",
+   "item_keys": [
+    "coffee"
+   ],
+   "match": "coffee|espresso|\\btea\\b",
+   "why": "USDA publishes no cup weight for roasted coffee, and ground, whole bean and tea differ a lot. Weigh one jar."
+  },
+  {
+   "id": "freeze_dried",
+   "label": "Freeze-dried and dehydrated foods not listed above",
+   "item_keys": [],
+   "match": "freeze.?dried|dehydrated|dried",
+   "why": "Freeze-dried foods vary hugely by food and how they were cut. Weigh one jar."
+  },
+  {
+   "id": "nuts",
+   "label": "Nuts",
+   "item_keys": [
+    "nuts"
+   ],
+   "match": "\\bnuts?\\b|almond|pecan|walnut|peanuts",
+   "why": "Nuts differ by kind and chop size. Weigh one jar."
+  },
+  {
+   "id": "flavored",
+   "label": "Everything else",
+   "item_keys": [],
+   "match": ".^",
+   "why": "Not in our density table. Weigh one jar."
+  }
+ ]
+}

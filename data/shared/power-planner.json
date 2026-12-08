@@ -1,0 +1,4572 @@
+{
+  "title": "Project Blue Ridge Readiness blackout power planner",
+  "schema": "power-planner/v1",
+  "updated": "2026-12-06",
+  "household_id": "shared",
+  "extras_file": "power-planner.extras.json",
+  "extras_note": "reference_impl, examples, and sources live in power-planner.extras.json, next to this file. plan() does not load that file. Appliance and formula source[] ids are short keys that resolve to sources[].id there.",
+  "purpose": "Data and logic for a simple tool that tells each household what kind of backup power it needs: power station, solar, generator, wind, or a mix. Plain language for people who do not know electricity. The site UI renders wizard{}; plan() does the math.",
+  "units_note": "Watts (W) = how fast; watt-hours (Wh) = how much; 1,000 Wh = 1 kWh. surge_w = EXTRA watts a motor needs for 2-3 seconds to start, on top of running_w.",
+  "appliance_fields": "id, name, short_name, category, running_w, surge_w, default_hours_per_day, tags[] (required); help, duty_cycle, voltage, essential, critical, use_pattern, running_w_range, surge_w_range, seasons, confidence, source[], flags[], note (extra). short_name is 18 characters or fewer, for phones.",
+  "priced": "2026-12-04",
+  "appliances": [
+    {
+      "id": "fridge",
+      "name": "Refrigerator (full size)",
+      "category": "Kitchen and food",
+      "running_w": 200,
+      "surge_w": 1000,
+      "default_hours_per_day": 24,
+      "tags": [
+        "fridge",
+        "food",
+        "motor"
+      ],
+      "help": "Keeps food cold. It does not run all the time: the motor cycles on about a third of the day, so we count 30% of the hours. Older fridges can use far more; check the label on the back or inside.",
+      "duty_cycle": 0.3,
+      "voltage": "120V",
+      "essential": true,
+      "critical": false,
+      "use_pattern": "always",
+      "running_w_range": [
+        100,
+        725
+      ],
+      "surge_w_range": [
+        800,
+        2200
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "high",
+      "source": [
+        "generac_buyers_guide",
+        "honda_power",
+        "doe_appliance",
+        "energystar_fridge"
+      ],
+      "note": "A full fridge stays safe about 4 hours without power if the door stays shut (Ready.gov/CDC); a full freezer about 48 hours.",
+      "short_name": "Fridge"
+    },
+    {
+      "id": "fridge_second",
+      "name": "Second refrigerator (garage or basement)",
+      "category": "Kitchen and food",
+      "running_w": 200,
+      "surge_w": 1000,
+      "default_hours_per_day": 24,
+      "tags": [
+        "fridge",
+        "food",
+        "motor"
+      ],
+      "help": "A spare fridge for drinks and overflow. Easy to skip in an outage: move the food to the main fridge and unplug this one.",
+      "duty_cycle": 0.3,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "always",
+      "running_w_range": [
+        100,
+        725
+      ],
+      "surge_w_range": [
+        800,
+        2200
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "medium",
+      "source": [
+        "generac_buyers_guide",
+        "honda_power",
+        "energystar_fridge"
+      ],
+      "short_name": "Second fridge"
+    },
+    {
+      "id": "chest_freezer",
+      "name": "Chest freezer",
+      "category": "Kitchen and food",
+      "running_w": 100,
+      "surge_w": 1000,
+      "default_hours_per_day": 24,
+      "tags": [
+        "freezer",
+        "food",
+        "motor"
+      ],
+      "help": "A deep freezer for meat and garden food. Chest freezers hold the cold well if you keep the lid shut, and use less power than an upright. Only about 30% of the day on average.",
+      "duty_cycle": 0.3,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "always",
+      "running_w_range": [
+        50,
+        150
+      ],
+      "surge_w_range": [
+        700,
+        2200
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "high",
+      "source": [
+        "plugcount",
+        "runtimewise_csv",
+        "energystar_fridge"
+      ],
+      "short_name": "Chest freezer"
+    },
+    {
+      "id": "meat_freezer",
+      "name": "Large upright freezer (for meat)",
+      "category": "Kitchen and food",
+      "running_w": 150,
+      "surge_w": 1200,
+      "default_hours_per_day": 24,
+      "tags": [
+        "freezer",
+        "food",
+        "motor"
+      ],
+      "help": "A big standing freezer. If it is full of meat from hunting or the garden, it is often the most valuable thing in the house to keep cold.",
+      "duty_cycle": 0.4,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "always",
+      "running_w_range": [
+        100,
+        200
+      ],
+      "surge_w_range": [
+        800,
+        2200
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "medium",
+      "source": [
+        "generac_buyers_guide",
+        "energystar_fridge"
+      ],
+      "short_name": "Meat freezer"
+    },
+    {
+      "id": "microwave",
+      "name": "Microwave",
+      "category": "Kitchen and food",
+      "running_w": 1000,
+      "surge_w": 0,
+      "default_hours_per_day": 0.25,
+      "tags": [
+        "kitchen",
+        "cooking"
+      ],
+      "help": "Heats food fast but pulls a lot of power while it runs. We count 15 minutes a day.",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "short",
+      "running_w_range": [
+        625,
+        1500
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "high",
+      "source": [
+        "generac_worksheet",
+        "champion_wattage_chart",
+        "plugcount"
+      ],
+      "short_name": "Microwave"
+    },
+    {
+      "id": "coffee_maker",
+      "name": "Coffee maker",
+      "category": "Kitchen and food",
+      "running_w": 1000,
+      "surge_w": 0,
+      "default_hours_per_day": 0.4,
+      "tags": [
+        "kitchen"
+      ],
+      "help": "A drip coffee maker uses a lot of power for a short time. A camp percolator on a propane or wood stove uses none.",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "short",
+      "running_w_range": [
+        750,
+        1500
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "high",
+      "source": [
+        "doe_appliance",
+        "generac_worksheet"
+      ],
+      "short_name": "Coffee maker"
+    },
+    {
+      "id": "kettle",
+      "name": "Electric kettle",
+      "category": "Kitchen and food",
+      "running_w": 1500,
+      "surge_w": 0,
+      "default_hours_per_day": 0.25,
+      "tags": [
+        "kitchen",
+        "cooking"
+      ],
+      "help": "Boils water fast at 1,500 W. Often easier on a camp stove.",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "short",
+      "running_w_range": [
+        1200,
+        1800
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "medium",
+      "source": [
+        "doe_calculator_samples",
+        "runtimewise_csv"
+      ],
+      "short_name": "Electric kettle"
+    },
+    {
+      "id": "toaster_oven",
+      "name": "Toaster or toaster oven",
+      "category": "Kitchen and food",
+      "running_w": 1200,
+      "surge_w": 0,
+      "default_hours_per_day": 0.2,
+      "tags": [
+        "kitchen",
+        "cooking"
+      ],
+      "help": "A heating element: no start-up surge but high watts.",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "short",
+      "running_w_range": [
+        800,
+        1650
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "medium",
+      "source": [
+        "generac_worksheet",
+        "runtimewise_csv"
+      ],
+      "short_name": "Toaster oven"
+    },
+    {
+      "id": "pressure_cooker",
+      "name": "Electric pressure cooker (Instant Pot type)",
+      "category": "Kitchen and food",
+      "running_w": 1000,
+      "surge_w": 0,
+      "default_hours_per_day": 1.0,
+      "tags": [
+        "kitchen",
+        "cooking"
+      ],
+      "help": "Cooks beans and rice using much less energy than an oven, but it still pulls about 1,000 W while heating (it cycles, so we count half the hour).",
+      "duty_cycle": 0.5,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "short",
+      "running_w_range": [
+        700,
+        1200
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "medium",
+      "source": [
+        "runtimewise_csv"
+      ],
+      "short_name": "Pressure cooker"
+    },
+    {
+      "id": "slow_cooker",
+      "name": "Slow cooker",
+      "category": "Kitchen and food",
+      "running_w": 250,
+      "surge_w": 0,
+      "default_hours_per_day": 6,
+      "tags": [
+        "kitchen",
+        "cooking"
+      ],
+      "help": "Low power over many hours: a good way to cook on a battery.",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "always",
+      "running_w_range": [
+        200,
+        340
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "medium",
+      "source": [
+        "champion_wattage_chart",
+        "runtimewise_csv"
+      ],
+      "short_name": "Slow cooker"
+    },
+    {
+      "id": "induction_burner",
+      "name": "Portable induction burner (single)",
+      "category": "Kitchen and food",
+      "running_w": 1500,
+      "surge_w": 0,
+      "default_hours_per_day": 1.0,
+      "tags": [
+        "kitchen",
+        "cooking"
+      ],
+      "help": "A plug-in cooktop. Efficient, but about 1,500 W on high; we count half the hour.",
+      "duty_cycle": 0.6,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "short",
+      "running_w_range": [
+        100,
+        1800
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "medium",
+      "source": [
+        "runtimewise_csv"
+      ],
+      "short_name": "Induction burner"
+    },
+    {
+      "id": "air_fryer",
+      "name": "Air fryer",
+      "category": "Kitchen and food",
+      "running_w": 1700,
+      "surge_w": 0,
+      "default_hours_per_day": 0.4,
+      "tags": [
+        "kitchen",
+        "cooking"
+      ],
+      "help": "Small oven with a fan: 1,500-1,700 W while on.",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "short",
+      "running_w_range": [
+        1500,
+        1700
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "medium",
+      "source": [
+        "runtimewise_csv"
+      ],
+      "short_name": "Air fryer"
+    },
+    {
+      "id": "well_pump_half",
+      "name": "Well pump, 1/2 hp (240 V)",
+      "category": "Water and home systems",
+      "running_w": 1000,
+      "surge_w": 2100,
+      "default_hours_per_day": 1.0,
+      "tags": [
+        "well_pump",
+        "water",
+        "motor",
+        "240v"
+      ],
+      "help": "Pushes water from your well into the house. No power means no water from the tap. A 1/2 hp pump needs a start-up burst of about 2 to 3 times its running power. Most well pumps are 240 V, so they need a generator with a 240 V outlet and a transfer switch or inlet, or a big enough power station. Check the sticker on the pressure tank or the pump box.",
+      "duty_cycle": 1.0,
+      "voltage": "240V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "short",
+      "running_w_range": [
+        750,
+        1100
+      ],
+      "surge_w_range": [
+        1400,
+        2200
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "high",
+      "source": [
+        "generac_buyers_guide",
+        "generac_portable",
+        "champion_wattage_chart",
+        "doe_appliance"
+      ],
+      "flags": [
+        "needs_240v_outlet",
+        "needs_transfer_switch_or_inlet"
+      ],
+      "note": "Fill buckets and the bathtub BEFORE a storm. The pressure tank lets you pump only once or twice a day.",
+      "short_name": "Well pump 1/2 hp"
+    },
+    {
+      "id": "well_pump_one",
+      "name": "Well pump, 1 hp (240 V)",
+      "category": "Water and home systems",
+      "running_w": 1500,
+      "surge_w": 3000,
+      "default_hours_per_day": 1.0,
+      "tags": [
+        "well_pump",
+        "water",
+        "motor",
+        "240v"
+      ],
+      "help": "A bigger well pump (deep wells, bigger homes). Needs a larger generator because of the start-up burst. Read the nameplate or ask the well installer.",
+      "duty_cycle": 1.0,
+      "voltage": "240V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "short",
+      "running_w_range": [
+        1200,
+        1900
+      ],
+      "surge_w_range": [
+        2100,
+        3300
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "low",
+      "source": [
+        "generac_sizing",
+        "doe_appliance"
+      ],
+      "flags": [
+        "needs_240v_outlet",
+        "needs_transfer_switch_or_inlet",
+        "estimate_from_motor_size"
+      ],
+      "note": "Estimate from the motor size (1 hp is about 750 W of work, about 1,200-1,900 W from the wall). Use the amps on the nameplate x 240 V if you can read them.",
+      "short_name": "Well pump 1 hp"
+    },
+    {
+      "id": "sump_pump",
+      "name": "Sump pump, 1/3 hp",
+      "category": "Water and home systems",
+      "running_w": 800,
+      "surge_w": 1300,
+      "default_hours_per_day": 2.0,
+      "tags": [
+        "sump",
+        "water",
+        "motor"
+      ],
+      "help": "Keeps a basement or crawlspace from flooding. It only runs when water rises, so we count 2 hours on a rainy day. Very important in a hurricane or a long storm.",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "short",
+      "running_w_range": [
+        750,
+        1000
+      ],
+      "surge_w_range": [
+        1300,
+        2100
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "high",
+      "source": [
+        "generac_buyers_guide",
+        "generac_portable",
+        "plugcount"
+      ],
+      "short_name": "Sump pump"
+    },
+    {
+      "id": "water_heater_electric",
+      "name": "Electric water heater (240 V)",
+      "category": "Water and home systems",
+      "running_w": 4500,
+      "surge_w": 0,
+      "default_hours_per_day": 2.0,
+      "tags": [
+        "water_heater",
+        "heat",
+        "240v",
+        "big"
+      ],
+      "help": "Heats the tank for showers. It uses more power than almost anything else in the house. It cycles, so we treat it as a short-use load (about 2 hours a day). Heat water on a camp or propane stove, or shower less often, if you want to skip it.",
+      "duty_cycle": 1.0,
+      "voltage": "240V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "short",
+      "running_w_range": [
+        3500,
+        5500
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "high",
+      "source": [
+        "generac_buyers_guide",
+        "doe_appliance"
+      ],
+      "flags": [
+        "avoid_on_backup",
+        "big_generator"
+      ],
+      "short_name": "Water heater"
+    },
+    {
+      "id": "furnace_blower_half",
+      "name": "Furnace blower fan, 1/2 hp (gas or propane furnace)",
+      "category": "Heating and cooling",
+      "running_w": 800,
+      "surge_w": 2350,
+      "default_hours_per_day": 8,
+      "tags": [
+        "heat",
+        "furnace",
+        "motor"
+      ],
+      "help": "Your furnace may burn gas or propane, but the fan that blows warm air through the house still needs electricity. This is the 1/2 hp size. It is usually wired into the wall, so it needs a transfer switch or interlock (an electrician) to run from a generator.",
+      "duty_cycle": 0.5,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "always",
+      "running_w_range": [
+        500,
+        1200
+      ],
+      "surge_w_range": [
+        1600,
+        2350
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "confidence": "high",
+      "source": [
+        "generac_buyers_guide",
+        "generac_portable",
+        "honda_power"
+      ],
+      "flags": [
+        "hardwired_needs_transfer_switch"
+      ],
+      "short_name": "Furnace fan 1/2hp"
+    },
+    {
+      "id": "furnace_blower_third",
+      "name": "Furnace blower fan, 1/3 hp (gas or propane furnace)",
+      "category": "Heating and cooling",
+      "running_w": 700,
+      "surge_w": 1400,
+      "default_hours_per_day": 8,
+      "tags": [
+        "heat",
+        "furnace",
+        "motor"
+      ],
+      "help": "The smaller common furnace fan size. Same idea: gas or propane makes the heat, electricity moves it.",
+      "duty_cycle": 0.5,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "always",
+      "running_w_range": [
+        500,
+        800
+      ],
+      "surge_w_range": [
+        1000,
+        1600
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "confidence": "high",
+      "source": [
+        "generac_buyers_guide",
+        "generac_portable"
+      ],
+      "flags": [
+        "hardwired_needs_transfer_switch"
+      ],
+      "short_name": "Furnace fan 1/3hp"
+    },
+    {
+      "id": "space_heater",
+      "name": "Electric space heater, 1,500 W (high setting)",
+      "category": "Heating and cooling",
+      "running_w": 1500,
+      "surge_w": 0,
+      "default_hours_per_day": 6,
+      "tags": [
+        "heat"
+      ],
+      "help": "A plug-in heater on its high setting. It is simple, but 1,500 W is a lot for batteries and solar: a 1,500 W heater empties a 1 to 2 kWh power station in about an hour. On backup power use the 750 W low setting (the small heater below), a heated blanket, or the generator.",
+      "duty_cycle": 0.6,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "always",
+      "running_w_range": [
+        750,
+        1500
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "confidence": "high",
+      "source": [
+        "vt_ext_appliance",
+        "doe_calculator_samples",
+        "generac_buyers_guide"
+      ],
+      "flags": [
+        "avoid_on_backup"
+      ],
+      "short_name": "Heater 1,500 W"
+    },
+    {
+      "id": "space_heater_750",
+      "name": "Small electric heater, 750 W (low setting)",
+      "category": "Heating and cooling",
+      "running_w": 750,
+      "surge_w": 0,
+      "default_hours_per_day": 6,
+      "tags": [
+        "warmth",
+        "small_space"
+      ],
+      "help": "A small ceramic heater with a 750 W low setting, enough to take the chill off one small room or sit next to the bed. Half the power of the 1,500 W setting, so a 1 kWh power station runs it about an hour straight and about two hours counting the thermostat cycling. Better still: a heated blanket (80 W) and a generator for the room heater.",
+      "duty_cycle": 0.6,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "always",
+      "running_w_range": [
+        600,
+        750
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "confidence": "medium",
+      "source": [
+        "vt_ext_appliance",
+        "doe_calculator_samples",
+        "generac_buyers_guide"
+      ],
+      "flags": [],
+      "short_name": "Heater 750 W"
+    },
+    {
+      "id": "electric_blanket",
+      "name": "Electric blanket or heated mattress pad",
+      "category": "Heating and cooling",
+      "running_w": 80,
+      "surge_w": 0,
+      "default_hours_per_day": 8,
+      "tags": [
+        "warmth"
+      ],
+      "help": "Keeps one bed warm for a small fraction of a heater's power. A very good winter backup for adults (not for babies or small children).",
+      "duty_cycle": 0.6,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "always",
+      "running_w_range": [
+        60,
+        100
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "confidence": "medium",
+      "source": [
+        "vt_ext_appliance",
+        "runtimewise_csv"
+      ],
+      "short_name": "Electric blanket"
+    },
+    {
+      "id": "window_ac_small",
+      "name": "Window air conditioner, 5,000 to 6,000 BTU",
+      "category": "Heating and cooling",
+      "running_w": 550,
+      "surge_w": 900,
+      "default_hours_per_day": 8,
+      "tags": [
+        "cooling",
+        "motor",
+        "small_space"
+      ],
+      "help": "Cools one small room (about 150 to 250 sq ft). A good hot-weather plan is to cool just one room. It runs at about 450 to 550 W and needs about 2 to 3 times that for a moment to start, so the generator or station must have the surge room. Check the label on your unit.",
+      "duty_cycle": 0.6,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "always",
+      "running_w_range": [
+        450,
+        720
+      ],
+      "surge_w_range": [
+        700,
+        1200
+      ],
+      "seasons": [
+        "summer"
+      ],
+      "confidence": "low",
+      "source": [
+        "runtimewise_csv",
+        "generac_buyers_guide"
+      ],
+      "short_name": "Window AC 5-6k BTU"
+    },
+    {
+      "id": "window_ac_10k",
+      "name": "Window air conditioner, 10,000 BTU",
+      "category": "Heating and cooling",
+      "running_w": 1200,
+      "surge_w": 1800,
+      "default_hours_per_day": 8,
+      "tags": [
+        "ac",
+        "cooling",
+        "motor"
+      ],
+      "help": "Cools a large room or a small open-plan area. Cycles on and off, so we count 60% of the hours.",
+      "duty_cycle": 0.6,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "always",
+      "running_w_range": [
+        720,
+        1800
+      ],
+      "surge_w_range": [
+        1500,
+        2800
+      ],
+      "seasons": [
+        "summer"
+      ],
+      "confidence": "medium",
+      "source": [
+        "generac_buyers_guide",
+        "runtimewise_csv"
+      ],
+      "short_name": "Window AC 10k BTU"
+    },
+    {
+      "id": "portable_ac",
+      "name": "Portable air conditioner (10,000 BTU)",
+      "category": "Heating and cooling",
+      "running_w": 1160,
+      "surge_w": 1500,
+      "default_hours_per_day": 10,
+      "tags": [
+        "ac",
+        "cooling",
+        "motor"
+      ],
+      "help": "A floor-standing AC with a hose out a window. About the same power as a window unit but cools less well.",
+      "duty_cycle": 0.6,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "always",
+      "running_w_range": [
+        1000,
+        1400
+      ],
+      "surge_w_range": [
+        1200,
+        2000
+      ],
+      "seasons": [
+        "summer"
+      ],
+      "confidence": "low",
+      "source": [
+        "runtimewise_csv"
+      ],
+      "short_name": "Portable AC"
+    },
+    {
+      "id": "central_ac_2ton",
+      "name": "Central air conditioner, 2 ton (24,000 BTU, 240 V)",
+      "category": "Heating and cooling",
+      "running_w": 3800,
+      "surge_w": 4950,
+      "default_hours_per_day": 10,
+      "tags": [
+        "ac",
+        "cooling",
+        "central_ac",
+        "motor",
+        "240v",
+        "big"
+      ],
+      "help": "Cools the whole house. It needs a large generator AND a soft-start kit (a small part an HVAC technician adds to ease the start-up jolt) and a transfer switch or interlock. Most people do better to run one or two window units in a blackout.",
+      "duty_cycle": 0.5,
+      "voltage": "240V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "always",
+      "running_w_range": [
+        2000,
+        3800
+      ],
+      "surge_w_range": [
+        3000,
+        4950
+      ],
+      "seasons": [
+        "summer"
+      ],
+      "confidence": "medium",
+      "source": [
+        "generac_buyers_guide"
+      ],
+      "flags": [
+        "big_generator",
+        "soft_start_recommended",
+        "hardwired_needs_transfer_switch"
+      ],
+      "short_name": "Central AC 2 ton"
+    },
+    {
+      "id": "central_ac_3_4ton",
+      "name": "Central air conditioner, 3-4 ton (36,000-48,000 BTU, 240 V)",
+      "category": "Heating and cooling",
+      "running_w": 6000,
+      "surge_w": 6700,
+      "default_hours_per_day": 10,
+      "tags": [
+        "ac",
+        "cooling",
+        "central_ac",
+        "motor",
+        "240v",
+        "big"
+      ],
+      "help": "A large central AC. Needs a big portable generator (7,500 W or more) or a standby generator an electrician installs, plus a soft-start kit.",
+      "duty_cycle": 0.5,
+      "voltage": "240V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "always",
+      "running_w_range": [
+        4500,
+        6500
+      ],
+      "surge_w_range": [
+        5000,
+        6700
+      ],
+      "seasons": [
+        "summer"
+      ],
+      "confidence": "medium",
+      "source": [
+        "generac_buyers_guide"
+      ],
+      "flags": [
+        "big_generator",
+        "soft_start_recommended",
+        "hardwired_needs_transfer_switch"
+      ],
+      "short_name": "Central AC 3-4ton"
+    },
+    {
+      "id": "heat_pump",
+      "name": "Heat pump, whole house (240 V)",
+      "category": "Heating and cooling",
+      "running_w": 4700,
+      "surge_w": 4500,
+      "default_hours_per_day": 10,
+      "tags": [
+        "heat",
+        "ac",
+        "cooling",
+        "heat_pump",
+        "motor",
+        "240v",
+        "big"
+      ],
+      "help": "An electric heat pump heats and cools the whole house. It is a very large load and often has electric backup heat strips that are larger still. Plan on a big generator and an electrician.",
+      "duty_cycle": 0.5,
+      "voltage": "240V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "always",
+      "running_w_range": [
+        3000,
+        6000
+      ],
+      "surge_w_range": [
+        3500,
+        6000
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "low",
+      "source": [
+        "generac_buyers_guide"
+      ],
+      "flags": [
+        "big_generator",
+        "hardwired_needs_transfer_switch"
+      ],
+      "short_name": "Heat pump"
+    },
+    {
+      "id": "box_fan",
+      "name": "Box or pedestal fan",
+      "category": "Heating and cooling",
+      "running_w": 75,
+      "surge_w": 0,
+      "default_hours_per_day": 10,
+      "tags": [
+        "cooling",
+        "fan"
+      ],
+      "help": "The cheapest cooling per watt. A fan on a battery can run all night. Fans do not cool air; they move it across your skin.",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "always",
+      "running_w_range": [
+        55,
+        200
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "summer"
+      ],
+      "confidence": "medium",
+      "source": [
+        "vt_ext_appliance",
+        "runtimewise_csv"
+      ],
+      "short_name": "Box fan"
+    },
+    {
+      "id": "ceiling_fan",
+      "name": "Ceiling fan",
+      "category": "Heating and cooling",
+      "running_w": 65,
+      "surge_w": 0,
+      "default_hours_per_day": 10,
+      "tags": [
+        "cooling",
+        "fan"
+      ],
+      "help": "Very low power for the comfort it gives.",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "always",
+      "running_w_range": [
+        65,
+        175
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "summer"
+      ],
+      "confidence": "medium",
+      "source": [
+        "vt_ext_appliance"
+      ],
+      "short_name": "Ceiling fan"
+    },
+    {
+      "id": "dehumidifier",
+      "name": "Dehumidifier",
+      "category": "Heating and cooling",
+      "running_w": 650,
+      "surge_w": 300,
+      "default_hours_per_day": 6,
+      "tags": [
+        "humidity",
+        "motor"
+      ],
+      "help": "Helps a damp house after flooding or in humid weather. A big power user: skip it unless mold is a worry.",
+      "duty_cycle": 0.6,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "always",
+      "running_w_range": [
+        650,
+        785
+      ],
+      "surge_w_range": [
+        150,
+        800
+      ],
+      "seasons": [
+        "summer"
+      ],
+      "confidence": "low",
+      "source": [
+        "vt_ext_appliance",
+        "runtimewise_csv"
+      ],
+      "short_name": "Dehumidifier"
+    },
+    {
+      "id": "led_lights",
+      "name": "LED lights (about 6 bulbs)",
+      "category": "Lights, phones and internet",
+      "running_w": 54,
+      "surge_w": 0,
+      "default_hours_per_day": 5,
+      "tags": [
+        "lights"
+      ],
+      "help": "LED bulbs use about 9 W each, so six bulbs are about 54 W. Much less than old bulbs (a 60 W bulb x 6 = 360 W). Counted for 5 hours a night.",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": true,
+      "critical": true,
+      "use_pattern": "always",
+      "running_w_range": [
+        30,
+        100
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "medium",
+      "source": [
+        "energystar_led"
+      ],
+      "short_name": "LED lights"
+    },
+    {
+      "id": "tv",
+      "name": "TV (LED or LCD)",
+      "category": "Lights, phones and internet",
+      "running_w": 120,
+      "surge_w": 0,
+      "default_hours_per_day": 3,
+      "tags": [
+        "entertainment"
+      ],
+      "help": "News and weather, and a movie for the family. Counted at 3 hours.",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "always",
+      "running_w_range": [
+        60,
+        150
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "high",
+      "source": [
+        "generac_worksheet",
+        "doe_calculator_samples"
+      ],
+      "short_name": "TV"
+    },
+    {
+      "id": "router_modem",
+      "name": "Wi-Fi router and modem",
+      "category": "Lights, phones and internet",
+      "running_w": 15,
+      "surge_w": 0,
+      "default_hours_per_day": 8,
+      "tags": [
+        "comms",
+        "internet"
+      ],
+      "help": "Keeps home internet up IF the internet line itself still works (counted 8 hours; unplug it at night to save power). If the cell tower or cable line is down, this does not help by itself.",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": true,
+      "critical": true,
+      "use_pattern": "always",
+      "running_w_range": [
+        6,
+        25
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "high",
+      "source": [
+        "doe_calculator_samples",
+        "plugcount",
+        "champion_wattage_chart"
+      ],
+      "short_name": "Router and modem"
+    },
+    {
+      "id": "phones",
+      "name": "Phone and tablet charging (4 devices)",
+      "category": "Lights, phones and internet",
+      "running_w": 40,
+      "surge_w": 0,
+      "default_hours_per_day": 1.5,
+      "tags": [
+        "comms",
+        "phones"
+      ],
+      "help": "Four chargers, a total of about 60 Wh a day (a phone holds about 10-15 Wh).",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": true,
+      "critical": true,
+      "use_pattern": "always",
+      "running_w_range": [
+        10,
+        60
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "high",
+      "source": [
+        "generac_worksheet",
+        "runtimewise_csv"
+      ],
+      "short_name": "Phone charging"
+    },
+    {
+      "id": "laptop",
+      "name": "Laptop",
+      "category": "Lights, phones and internet",
+      "running_w": 50,
+      "surge_w": 0,
+      "default_hours_per_day": 4,
+      "tags": [
+        "comms",
+        "computer"
+      ],
+      "help": "For work, school or homeschool, and internet. About 50 W while charging.",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "always",
+      "running_w_range": [
+        15,
+        75
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "high",
+      "source": [
+        "doe_appliance",
+        "generac_worksheet"
+      ],
+      "short_name": "Laptop"
+    },
+    {
+      "id": "desktop_pc",
+      "name": "Desktop computer and monitor",
+      "category": "Lights, phones and internet",
+      "running_w": 270,
+      "surge_w": 0,
+      "default_hours_per_day": 3,
+      "tags": [
+        "computer"
+      ],
+      "help": "Uses about 5 times what a laptop does. A laptop is a better choice for backup power.",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "always",
+      "running_w_range": [
+        150,
+        400
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "medium",
+      "source": [
+        "runtimewise_csv",
+        "vt_ext_appliance"
+      ],
+      "short_name": "Desktop PC"
+    },
+    {
+      "id": "starlink_standard",
+      "name": "Starlink Standard satellite internet",
+      "category": "Lights, phones and internet",
+      "running_w": 85,
+      "surge_w": 0,
+      "default_hours_per_day": 8,
+      "tags": [
+        "comms",
+        "internet"
+      ],
+      "help": "Satellite internet works when cell towers and cable lines are down. Needs a clear view of the sky and about 75-100 W.",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "always",
+      "running_w_range": [
+        75,
+        100
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "medium",
+      "source": [
+        "starlink_specs"
+      ],
+      "short_name": "Starlink Standard"
+    },
+    {
+      "id": "starlink_mini",
+      "name": "Starlink Mini satellite internet",
+      "category": "Lights, phones and internet",
+      "running_w": 30,
+      "surge_w": 0,
+      "default_hours_per_day": 8,
+      "tags": [
+        "comms",
+        "internet"
+      ],
+      "help": "The small portable Starlink. About 25-60 W, so a battery can run it.",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "always",
+      "running_w_range": [
+        25,
+        60
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "medium",
+      "source": [
+        "starlink_specs"
+      ],
+      "short_name": "Starlink Mini"
+    },
+    {
+      "id": "game_console",
+      "name": "Game console",
+      "category": "Lights, phones and internet",
+      "running_w": 150,
+      "surge_w": 0,
+      "default_hours_per_day": 2,
+      "tags": [
+        "entertainment"
+      ],
+      "help": "Entertainment for kids and adults while the lights are out. A tablet uses far less.",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "always",
+      "running_w_range": [
+        100,
+        200
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "medium",
+      "source": [
+        "runtimewise_csv",
+        "champion_wattage_chart"
+      ],
+      "short_name": "Game console"
+    },
+    {
+      "id": "baby_monitor",
+      "name": "Night-light and baby or child monitor",
+      "category": "Lights, phones and internet",
+      "running_w": 6,
+      "surge_w": 0,
+      "default_hours_per_day": 12,
+      "tags": [
+        "child",
+        "comms"
+      ],
+      "help": "A few watts: good for the child's room.",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "always",
+      "running_w_range": [
+        3,
+        10
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "low",
+      "source": [
+        "typical_label"
+      ],
+      "short_name": "Baby monitor"
+    },
+    {
+      "id": "cpap_dry",
+      "name": "CPAP machine (humidifier OFF)",
+      "category": "Health and medical",
+      "running_w": 12,
+      "surge_w": 0,
+      "default_hours_per_day": 8,
+      "tags": [
+        "cpap",
+        "medical",
+        "critical"
+      ],
+      "help": "Helps breathing at night. With the heated humidifier and heated tube turned OFF, a machine uses only about 8-20 watts, so a small battery can run it for a night. Use distilled water if you turn the humidifier on later. Battery-only is the plan for the two homestead.",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": true,
+      "critical": true,
+      "use_pattern": "always",
+      "running_w_range": [
+        8,
+        20
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "high",
+      "source": [
+        "resmed_battery_guide",
+        "cpap_overview_power_json",
+        "resmed_airsense11_guide"
+      ],
+      "flags": [
+        "battery_only_option"
+      ],
+      "note": "Battery-only option (no generator needed): a 95 Wh CPAP battery, with the cable that matches your machine (ResMed or Philips), runs about 0.8-1 night dry, depending on pressure; recharge it by day from a power station or solar panel.",
+      "short_name": "CPAP (dry)"
+    },
+    {
+      "id": "cpap_humidifier",
+      "name": "CPAP machine with heated humidifier and tube",
+      "category": "Health and medical",
+      "running_w": 60,
+      "surge_w": 0,
+      "default_hours_per_day": 8,
+      "tags": [
+        "cpap",
+        "medical",
+        "critical"
+      ],
+      "help": "The same machine with the warm-water humidifier and heated hose turned on. It uses 4 to 6 times more power (about 40-75 W). On batteries, turn the heat off.",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": false,
+      "critical": true,
+      "use_pattern": "always",
+      "running_w_range": [
+        40,
+        75
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "high",
+      "source": [
+        "resmed_airsense11_guide",
+        "resmed_battery_guide"
+      ],
+      "flags": [
+        "battery_only_option"
+      ],
+      "short_name": "CPAP + humidifier"
+    },
+    {
+      "id": "oxygen_concentrator",
+      "name": "Oxygen concentrator (home, 5 L/min)",
+      "category": "Health and medical",
+      "running_w": 350,
+      "surge_w": 150,
+      "default_hours_per_day": 16,
+      "tags": [
+        "oxygen",
+        "medical",
+        "critical",
+        "motor"
+      ],
+      "help": "ONLY if someone uses one. It must not stop. Call your equipment supplier and doctor about backup tanks BEFORE an outage, and do not rely on a generator alone.",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": false,
+      "critical": true,
+      "use_pattern": "always",
+      "running_w_range": [
+        300,
+        600
+      ],
+      "surge_w_range": [
+        0,
+        300
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "low",
+      "source": [
+        "oxygen_everflo"
+      ],
+      "flags": [
+        "life_support_call_supplier"
+      ],
+      "short_name": "Home oxygen"
+    },
+    {
+      "id": "med_fridge",
+      "name": "Small fridge for medicines (compressor or mini fridge)",
+      "category": "Health and medical",
+      "running_w": 80,
+      "surge_w": 400,
+      "default_hours_per_day": 24,
+      "tags": [
+        "fridge",
+        "medical",
+        "meds",
+        "motor",
+        "critical"
+      ],
+      "help": "For insulin or other cold medicine. Insulin is okay for 28 days out of the fridge (FDA), so a cooling case may be enough for a short outage.",
+      "duty_cycle": 0.35,
+      "voltage": "120V",
+      "essential": false,
+      "critical": true,
+      "use_pattern": "always",
+      "running_w_range": [
+        48,
+        110
+      ],
+      "surge_w_range": [
+        0,
+        500
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "medium",
+      "source": [
+        "runtimewise_csv",
+        "cpap_overview_power_json"
+      ],
+      "short_name": "Medicine fridge"
+    },
+    {
+      "id": "hearing_aid_charger",
+      "name": "Hearing aid charger",
+      "category": "Health and medical",
+      "running_w": 6,
+      "surge_w": 0,
+      "default_hours_per_day": 4,
+      "tags": [
+        "medical",
+        "hearing",
+        "critical"
+      ],
+      "help": "A tiny charger: a few watts. Many hearing aids use small zinc-air batteries instead and need no power at all.",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": false,
+      "critical": true,
+      "use_pattern": "always",
+      "running_w_range": [
+        2,
+        10
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "low",
+      "source": [
+        "typical_label"
+      ],
+      "short_name": "Hearing-aid chg."
+    },
+    {
+      "id": "washing_machine",
+      "name": "Washing machine",
+      "category": "Laundry, garage and tools",
+      "running_w": 1150,
+      "surge_w": 2300,
+      "default_hours_per_day": 0.5,
+      "tags": [
+        "laundry",
+        "motor"
+      ],
+      "help": "A big surge to start the motor. Hand-washing or a wringer bucket use no power.",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "short",
+      "running_w_range": [
+        350,
+        1150
+      ],
+      "surge_w_range": [
+        1400,
+        2300
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "high",
+      "source": [
+        "generac_portable",
+        "champion_wattage_chart"
+      ],
+      "short_name": "Washer"
+    },
+    {
+      "id": "garage_door",
+      "name": "Garage door opener",
+      "category": "Laundry, garage and tools",
+      "running_w": 700,
+      "surge_w": 1400,
+      "default_hours_per_day": 0.1,
+      "tags": [
+        "motor",
+        "garage"
+      ],
+      "help": "A strong surge for a few seconds. Every opener has a red pull-cord to open it by hand, so you can skip this.",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "short",
+      "running_w_range": [
+        550,
+        875
+      ],
+      "surge_w_range": [
+        1100,
+        2350
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "medium",
+      "source": [
+        "honda_power",
+        "generac_buyers_guide"
+      ],
+      "short_name": "Garage door"
+    },
+    {
+      "id": "saw",
+      "name": "Corded circular saw or similar power tool",
+      "category": "Laundry, garage and tools",
+      "running_w": 1400,
+      "surge_w": 900,
+      "default_hours_per_day": 1.0,
+      "tags": [
+        "tools",
+        "motor"
+      ],
+      "help": "Tools need surge power for the motor. Fine for a generator; hard for a small battery.",
+      "duty_cycle": 0.3,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "short",
+      "running_w_range": [
+        800,
+        1800
+      ],
+      "surge_w_range": [
+        900,
+        1200
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "medium",
+      "source": [
+        "honda_power",
+        "champion_wattage_chart"
+      ],
+      "short_name": "Circular saw"
+    },
+    {
+      "id": "drill",
+      "name": "Corded drill",
+      "category": "Laundry, garage and tools",
+      "running_w": 600,
+      "surge_w": 300,
+      "default_hours_per_day": 1.0,
+      "tags": [
+        "tools"
+      ],
+      "help": "Smaller than a saw. Cordless tools (and their small chargers) are better for a battery.",
+      "duty_cycle": 0.3,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "short",
+      "running_w_range": [
+        350,
+        600
+      ],
+      "surge_w_range": [
+        0,
+        450
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "medium",
+      "source": [
+        "champion_wattage_chart",
+        "runtimewise_csv"
+      ],
+      "short_name": "Corded drill"
+    },
+    {
+      "id": "shop_vac",
+      "name": "Wet/dry shop vacuum",
+      "category": "Laundry, garage and tools",
+      "running_w": 900,
+      "surge_w": 0,
+      "default_hours_per_day": 0.5,
+      "tags": [
+        "tools"
+      ],
+      "help": "Handy after a flood or storm. Needs a generator, not a small battery.",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "short",
+      "running_w_range": [
+        900,
+        1300
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "medium",
+      "source": [
+        "generac_worksheet",
+        "runtimewise_csv"
+      ],
+      "short_name": "Shop vacuum"
+    },
+    {
+      "id": "hair_dryer",
+      "name": "Hair dryer",
+      "category": "Laundry, garage and tools",
+      "running_w": 1500,
+      "surge_w": 0,
+      "default_hours_per_day": 0.15,
+      "tags": [
+        "personal"
+      ],
+      "help": "Short but heavy use. Skip it on backup power if you can.",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "short",
+      "running_w_range": [
+        300,
+        1875
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "medium",
+      "source": [
+        "vt_ext_appliance",
+        "generac_worksheet"
+      ],
+      "short_name": "Hair dryer"
+    },
+    {
+      "id": "clothes_dryer_electric",
+      "name": "Electric clothes dryer",
+      "category": "Laundry, garage and tools",
+      "running_w": 3400,
+      "surge_w": 0,
+      "default_hours_per_day": 0.75,
+      "tags": [
+        "laundry",
+        "dryer",
+        "240v",
+        "big"
+      ],
+      "help": "Dries a load in under an hour but uses a lot of power (about 3,000-5,000 W). A clothesline or a laundromat uses none. We count 45 minutes a day at a typical 3,400 W.",
+      "duty_cycle": 1.0,
+      "voltage": "240V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "short",
+      "running_w_range": [
+        3000,
+        5000
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "medium",
+      "source": [
+        "generac_buyers_guide",
+        "doe_appliance",
+        "generac_worksheet"
+      ],
+      "flags": [
+        "avoid_on_backup",
+        "big_generator"
+      ],
+      "note": "Skip this on backup power if you can. If your dryer is gas, only the drum motor runs (much less power); uncheck this.",
+      "short_name": "Electric dryer"
+    },
+    {
+      "id": "dishwasher",
+      "name": "Dishwasher",
+      "category": "Kitchen and food",
+      "running_w": 1400,
+      "surge_w": 0,
+      "default_hours_per_day": 1.25,
+      "tags": [
+        "kitchen",
+        "motor"
+      ],
+      "help": "Washes a load, including a heated dry cycle. About 1,200-1,800 W; we count 1 and 1/4 hours. Air-dry or hand-wash to skip it.",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "short",
+      "running_w_range": [
+        1200,
+        1800
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "medium",
+      "source": [
+        "generac_worksheet",
+        "doe_appliance"
+      ],
+      "short_name": "Dishwasher"
+    },
+    {
+      "id": "electric_range",
+      "name": "Electric range or oven",
+      "category": "Kitchen and food",
+      "running_w": 2500,
+      "surge_w": 0,
+      "default_hours_per_day": 1.0,
+      "tags": [
+        "kitchen",
+        "cooking",
+        "240v",
+        "big"
+      ],
+      "help": "A stove or oven. One or two burners, or the oven, is about 2,000-3,000 W (all burners plus the oven can be much more). We count one hour at 2,500 W, as if you cook one meal. A gas range or a camp stove uses little or no backup power.",
+      "duty_cycle": 0.7,
+      "voltage": "240V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "short",
+      "running_w_range": [
+        1500,
+        5000
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter",
+        "summer"
+      ],
+      "confidence": "medium",
+      "source": [
+        "generac_buyers_guide",
+        "doe_appliance",
+        "generac_worksheet"
+      ],
+      "flags": [
+        "avoid_on_backup",
+        "big_generator"
+      ],
+      "note": "Uncheck this if you cook with gas or a camp stove.",
+      "short_name": "Electric range"
+    },
+    {
+      "id": "coop_waterer",
+      "name": "Heated chicken waterer (3 gal)",
+      "category": "Livestock",
+      "running_w": 60,
+      "surge_w": 0,
+      "default_hours_per_day": 24,
+      "tags": [
+        "chickens",
+        "livestock",
+        "coop",
+        "winter"
+      ],
+      "help": "Keeps 12 hens' water from freezing. The 60 W size handles mild freezes; near 10 F use 125 W. It only heats when it is freezing, so we count half the day. In a long outage, switch to double-wall waterers and swap them twice a day.",
+      "duty_cycle": 0.5,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "always",
+      "running_w_range": [
+        60,
+        125
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "confidence": "medium",
+      "source": [
+        "flockguide_waterers"
+      ],
+      "note": "The coop is shared by the two homestead: count this on whichever house's outlet feeds the coop, not both.",
+      "short_name": "Coop waterer"
+    },
+    {
+      "id": "brooder_plate",
+      "name": "Chick brooder heating plate (40 W)",
+      "category": "Livestock",
+      "running_w": 40,
+      "surge_w": 0,
+      "default_hours_per_day": 24,
+      "tags": [
+        "chickens",
+        "livestock",
+        "coop",
+        "brooder"
+      ],
+      "help": "Warms baby chicks for the first 4 to 6 weeks. Much safer and lower power than a heat lamp. Only needed in spring.",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "always",
+      "running_w_range": [
+        25,
+        60
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "confidence": "medium",
+      "source": [
+        "backyardchickenbasics_brooder"
+      ],
+      "short_name": "Brooder plate"
+    },
+    {
+      "id": "brooder_heat_lamp",
+      "name": "Brooder heat lamp (250 W)",
+      "category": "Livestock",
+      "running_w": 250,
+      "surge_w": 0,
+      "default_hours_per_day": 24,
+      "tags": [
+        "chickens",
+        "livestock",
+        "coop",
+        "brooder",
+        "avoid"
+      ],
+      "help": "The older way to warm chicks. It uses six times what a heating plate does and is a fire risk in a coop. We suggest the plate instead.",
+      "duty_cycle": 1.0,
+      "voltage": "120V",
+      "essential": false,
+      "critical": false,
+      "use_pattern": "always",
+      "running_w_range": [
+        175,
+        250
+      ],
+      "surge_w_range": [
+        0,
+        0
+      ],
+      "seasons": [
+        "winter"
+      ],
+      "confidence": "medium",
+      "source": [
+        "backyardchickenbasics_brooder"
+      ],
+      "flags": [
+        "avoid_on_backup"
+      ],
+      "short_name": "Brooder heat lamp"
+    }
+  ],
+  "climate": {
+    "method_note": "Peak sun hours = kWh of sunshine per square meter per day = 'hours of full noon sun'. Values are NREL NSRDB typical-year averages run through PVWatts v8 (south-facing, tilted at latitude). Real weeks can be much cloudier than the average, and shade is not in the data. For a house address, run NREL PVWatts (pvwatts.nlr.gov) and use the lowest month.",
+    "households": {
+      "demo": {
+        "reference_city": "Greensboro, NC (36.1 N)",
+        "reference_note": "The Piedmont of North Carolina is roughly 20-25 miles from Greensboro in the same Piedmont climate; sunshine is nearly identical.",
+        "source": [
+          "nrel_pvwatts",
+          "liventolife_greensboro"
+        ],
+        "monthly_peak_sun_hours_tilted_at_latitude": {
+          "Jan": 4.52,
+          "Feb": 4.61,
+          "Mar": 5.27,
+          "Apr": 5.84,
+          "May": 5.52,
+          "Jun": 5.77,
+          "Jul": 5.56,
+          "Aug": 5.62,
+          "Sep": 5.57,
+          "Oct": 5.09,
+          "Nov": 4.66,
+          "Dec": 4.04
+        },
+        "monthly_peak_sun_hours_flat_ground": {
+          "Jan": 2.76,
+          "Feb": 3.31,
+          "Mar": 4.49,
+          "Apr": 5.71,
+          "May": 6.04,
+          "Jun": 6.63,
+          "Jul": 6.28,
+          "Aug": 5.74,
+          "Sep": 4.97,
+          "Oct": 3.75,
+          "Nov": 2.98,
+          "Dec": 2.31
+        },
+        "planning_peak_sun_hours": {
+          "winter": 4.0,
+          "summer": 5.5,
+          "winter_if_panels_lie_flat": 2.3,
+          "how_chosen": "winter = the worst month (December) of the PVWatts typical year for a south-facing panel tilted at your latitude, rounded DOWN to the nearest 0.5. summer = the June-August average, rounded down to the nearest 0.5. 'Flat' is the December value for a panel lying flat on the ground (NSRDB horizontal irradiance)."
+        },
+        "location": "Example Town, NC (Davidson County, Piedmont)",
+        "weather_risks": [
+          "Ice storms and winter storms (falling trees and long line outages)",
+          "Summer thunderstorms and heat",
+          "Occasional remnants of Atlantic hurricanes"
+        ],
+        "wind": {
+          "verdict": "poor_to_fair",
+          "summary": "The NC Piedmont is rolling and wooded, and average wind at tower height is usually well under 10 mph in the places people live. Small wind is probably not worth it here unless your land is an open hilltop. Skip wind for now; solar and fuel come first.",
+          "rule_of_thumb": "Under about 10 mph yearly average wind at the turbine's height: skip small wind. 10-12 mph: maybe a bonus. 12+ mph on an open hill or ridge: worth a look.",
+          "how_to_check": "Look up your address on the DOE WINDExchange 30 m map, and measure with an anemometer on a pole for a year before buying a turbine.",
+          "source": [
+            "doe_small_wind_consumer_guide",
+            "doe_small_wind_faq",
+            "doe_small_wind_guidebook",
+            "nasa_power",
+            "windexchange_maps"
+          ],
+          "default_wind_site_assumed": "sheltered",
+          "default_avg_mph": 7.3,
+          "default_avg_mph_source": "NASA POWER climatology (MERRA-2, about 50 km grid), annual average wind speed at 10 m for the Piedmont of North Carolina, read Dec 6, 2026"
+        },
+        "all_weather_notes": {
+          "cold": "Ice storms can take the lines down for days and also cover panels. Plan on generator plus propane heat for winter, solar as a daytime bonus, and keep a broom to clear snow.",
+          "hot": "Humid heat in July and August: fans first, one cooled room second.",
+          "storm": "After an ice storm, roads may be blocked for days: keep fuel stored ahead."
+        }
+      }
+    }
+  },
+  "assumptions": {
+    "plain": "These are the 'rules of thumb' the planner uses. They are estimates, not promises. Change them only if an electrician or the product label says otherwise.",
+    "inverter_and_charging_losses": {
+      "value": 1.15,
+      "meaning": "Multiply the daily watt-hours by 1.15 to cover losses when a battery or inverter changes power from one form to another (about 87% efficient). Power stations are often 85-90% efficient at AC outputs.",
+      "source": [
+        "cpap_overview_power_json"
+      ]
+    },
+    "ac_station_efficiency": {
+      "value": 0.85,
+      "meaning": "A power station turning its battery into wall-outlet power keeps about 85% (shared/power.json default)."
+    },
+    "battery_depth_of_discharge": {
+      "lifepo4": 0.8,
+      "agm_lead_acid": 0.5,
+      "meaning": "Plan on using only 80% of a LiFePO4 battery (the safe, long-life kind) so it lasts for thousands of cycles, and only 50% of a lead-acid battery. Many LiFePO4 batteries allow 90-100%, but 80% is a safe planning number."
+    },
+    "solar_panel_derate": {
+      "value": 0.75,
+      "meaning": "Real panels deliver about 75% of their label watts after heat, wiring and angle losses (shared/power.json)."
+    },
+    "peak_sun_hours": {
+      "by_household": "see climate.households.<id>.planning_peak_sun_hours",
+      "winter_is_used_for_sizing": true,
+      "meaning": "Size solar for the worst month (winter) so it still works when the sun is low. In hot-only households (climate_priorities = hot) summer hours are used."
+    },
+    "cloudy_day_output_fraction": {
+      "value": 0.15,
+      "meaning": "On a heavy overcast or snowy day, panels make roughly 10-25% of a clear day's power. We use 15%. PLANNING ASSUMPTION, not a measurement."
+    },
+    "bad_weather_share_of_days": {
+      "value": 0.35,
+      "meaning": "In a long outage we assume about 1 day in 3 is cloudy, rainy or snowy enough that solar falls to the cloudy figure. PLANNING ASSUMPTION."
+    },
+    "generator_max_load": {
+      "value": 0.75,
+      "meaning": "Run a generator at no more than 75% of its running rating. It lasts longer and stays quieter."
+    },
+    "days_of_battery_autonomy": {
+      "A": 1,
+      "B": 1,
+      "C": 1,
+      "D": 2,
+      "meaning": "How many days of power the battery should carry on its own through a cloudy, calm or snowy stretch before solar or the generator has to catch up. Tier C sizes the battery only for the critical loads (CPAP, phones, lights, meds fridge). Longer outages (7, 14, 30+ days) are covered by solar and fuel, not by an ever-bigger battery."
+    },
+    "days_off_grid_choices": [
+      3,
+      7,
+      14,
+      30
+    ],
+    "fuel_reserve_factor": {
+      "value": 1.25,
+      "meaning": "Store 25% more fuel than the math says."
+    },
+    "fuel_energy_planning": {
+      "gasoline_wh_per_gal_inverter_generator": 3500,
+      "gasoline_wh_per_gal_open_frame_generator": 2800,
+      "propane_wh_per_lb_inverter_generator": 600,
+      "propane_wh_per_lb_open_frame_generator": 480,
+      "meaning": "Electricity you get per gallon of gas or pound of propane at the light-to-medium loads a home backup sees. Maker run-time figures give about 3,800 Wh/gal at 1/4 load (Honda EU2200i) and about 5,000 Wh/gal (Champion 2500, 1/4 load); we use a lower figure to be safe. Propane gives about 76% as much as gasoline per gallon by energy; 1 gal of propane is about 4.2 lb.",
+      "source": [
+        "champion_2500_dual",
+        "honda_eu2200i_runtime"
+      ]
+    },
+    "fuel_shelf_life": {
+      "gasoline_untreated_months": "3-6 (ethanol blends 1-3)",
+      "gasoline_stabilized_months": "rotate every 6-12 (maker says up to about 24)",
+      "propane": "does not expire; inspect cylinders, hoses and regulators",
+      "source": [
+        "aaa_gas_shelf_life",
+        "briggs_stabilizer",
+        "getready_fuel_storage"
+      ]
+    },
+    "gasoline_home_storage_note": "Many fire codes limit how much gasoline you may keep at home (commonly around 25 gallons in approved cans); check with your local fire marshal. For more than that, use propane.",
+    "wind_capacity_factor_planning": {
+      "under_10_mph": 0.0,
+      "10_to_12_mph": 0.05,
+      "12_to_14_mph": 0.1,
+      "over_14_mph": 0.15,
+      "meaning": "Share of the turbine's label watts it averages over a year. Label ratings are at high wind speeds, so real output is far lower (DOE guidebook: turbulence alone cuts output 15-25%). We never count wind in the main plan; it is shown as a bonus only.",
+      "source": [
+        "doe_small_wind_guidebook",
+        "doe_small_wind_faq"
+      ]
+    },
+    "sun_site_factor": {
+      "roof_south_clear": 1.0,
+      "yard_can_aim": 0.9,
+      "partial_shade": 0.6,
+      "mostly_shade": 0.25,
+      "none": 0.0,
+      "meaning": "Multiplier on sun hours for shade and angle. 'Partial shade' = shaded for part of the day; 'mostly shade' = tall trees over most spots."
+    },
+    "peak_stagger_rule": "We add up everything that stays on (fridge, lights, fans, AC, heaters, CPAP, router) plus only the 2 biggest 'short use' loads (microwave, well pump, kettle, washing machine). It is not realistic to run the microwave, kettle, washer and hair dryer all at once. Turn big things on one at a time.",
+    "surge_convention": "surge_w is the EXTRA watts a motor needs for 2-3 seconds to start, on top of its running watts (Generac's chart convention). Peak need = running watts + the largest single surge.",
+    "starter_cap_for_tier_d": {
+      "panels": 8,
+      "battery_blocks": 4,
+      "meaning": "The catalog's shopping list stops at 8 portable panels (1,280 W) and 4 big battery blocks. Beyond that, get an installer's quote for fixed solar and a bigger battery bank."
+    },
+    "wind_model": {
+      "plain": "Wind estimate: annual kWh = 0.01328 x D x D x V x V x V, where D is the rotor diameter in feet and V is the average wind speed in mph (U.S. DOE, Small Wind Electric Systems: A U.S. Consumer's Guide). Output is capped at 25% of the turbine's label watts. The planner counts only half of the estimated daily output toward a blackout plan, because wind is unreliable.",
+      "counted_share": 0.5,
+      "capacity_factor_cap": 0.25,
+      "minimum_useful_avg_mph": 9,
+      "good_avg_mph": 12,
+      "hub_height_note": "The average wind speeds below are NASA POWER long-term averages at 10 m (about 33 ft). Wind at the top of a taller tower is often 15 to 25% higher; measure your own site for a year before buying.",
+      "source": [
+        "doe_small_wind_consumer_guide",
+        "nasa_power"
+      ]
+    }
+  },
+  "formulas": {
+    "plain": "Every number the planner shows comes from these short formulas. Each one is also in power-planner.js.",
+    "items": [
+      {
+        "id": "daily_wh",
+        "name": "Daily watt-hours",
+        "formula": "dailyWh = sum( running_w x qty x hours_per_day x duty_cycle ) x 1.15",
+        "meaning": "How much energy you use in a day. 1.15 adds 15% for losses when a battery or inverter changes power.",
+        "example": "Fridge 200 W x 24 h x 0.30 = 1,440 Wh; LED lights 54 W x 5 h = 270 Wh; phones 40 W x 1.5 h = 60 Wh; router 15 W x 24 h = 360 Wh. Sum 2,130 Wh x 1.15 = 2,450 Wh a day.",
+        "source": [
+          "doe_appliance",
+          "energystar_fridge"
+        ]
+      },
+      {
+        "id": "peak_running_w",
+        "name": "Peak running watts (everything on at once)",
+        "formula": "runningW = sum(running_w x qty of 'always' loads) + the 2 largest 'short use' loads",
+        "meaning": "What the generator or station must supply continuously. Short-use loads (microwave, well pump, kettle, washer) are not all on at once.",
+        "source": [
+          "generac_worksheet",
+          "generac_buyers_guide"
+        ]
+      },
+      {
+        "id": "largest_surge",
+        "name": "Largest surge",
+        "formula": "surgeW = max(surge_w) over the selected loads",
+        "meaning": "The extra watts the single biggest motor needs for 2-3 seconds to start. Start motors one at a time.",
+        "source": [
+          "generac_buyers_guide",
+          "generac_sizing"
+        ]
+      },
+      {
+        "id": "generator_size",
+        "name": "Generator size",
+        "formula": "need A: generator RUNNING rating >= runningW / 0.75 ; need B: generator STARTING rating >= runningW + surgeW (Generac method) ; reported single number = max(runningW / 0.75, (runningW + surgeW) / 1.25)",
+        "meaning": "A keeps the generator at 75% or less of its running rating. B follows the Generac method: all running watts plus the single biggest starting watts must fit under the generator's starting (peak) rating. Pick the smallest generator that meets both, using the running watts for the fuel you will use (dual-fuel units give about 10% less on propane). The 1.25 is the typical starting-to-running ratio (Champion 2500: 1.35; Honda EU2200i: 1.22; Champion 7500: 1.25).",
+        "example": "Fridge 200 + freezer 100 + lights 54 + router 15 + furnace blower 800 + well pump 1,000 = 2,169 W running; biggest surge 2,350 W -> need A 2,892 W running rating, need B 4,519 W starting rating -> a 3,500-4,500 W class dual-fuel generator.",
+        "source": [
+          "generac_buyers_guide",
+          "generac_worksheet",
+          "generac_sizing"
+        ]
+      },
+      {
+        "id": "battery_wh",
+        "name": "Battery size",
+        "formula": "batteryWh = (dailyWh x battery_days) / 0.80 , battery_days = min(days off-grid, 1 for A, 1 for B, 1 for C (critical loads only), 2 for D)",
+        "meaning": "Energy to carry you through a cloudy, snowy or calm stretch. 0.80 means we only use 80% of a LiFePO4 battery to protect its life (50% for lead-acid).",
+        "source": [
+          "cpap_overview_power_json"
+        ]
+      },
+      {
+        "id": "solar_w",
+        "name": "Solar panel watts",
+        "formula": "solarW = dailyWh / ( planning_winter_sun_hours x site_factor x 0.75 )",
+        "meaning": "Panels sized for the worst month. site_factor is 1.0 for a clear south roof, 0.9 for portable panels you can aim, 0.6 partial shade, 0.25 mostly shade, 0 none. 0.75 covers heat, wiring and angle losses.",
+        "example": "Winter 3.5 h, aim-able yard 0.9: a 2,000 Wh/day house needs 2,000 / (3.5 x 0.9 x 0.75) = 847 W of panels, about 6 portable 160 W panels.",
+        "source": [
+          "nrel_pvwatts",
+          "liventolife_roanoke",
+          "liventolife_greensboro",
+          "liventolife_southeast_tx"
+        ]
+      },
+      {
+        "id": "fuel_per_day",
+        "name": "Fuel per day",
+        "formula": "generatorWh = (1 - 0.35) x max(0, dailyWh - solarClearWh) + 0.35 x max(0, dailyWh - 0.15 x solarClearWh) ; gallons/day = generatorWh / Wh_per_gal ; lb propane/day = generatorWh / Wh_per_lb",
+        "meaning": "The generator covers whatever solar does not. We assume 1 day in 3 is cloudy or snowy (solar drops to 15%). Wh per gallon: about 3,500 (inverter) or 2,800 (open-frame); Wh per lb of propane: about 600 or 480.",
+        "source": [
+          "champion_2500_dual",
+          "honda_eu2200i_runtime"
+        ]
+      },
+      {
+        "id": "fuel_storage",
+        "name": "Fuel to store",
+        "formula": "gallons = gallons/day x days x 1.25 (reserve) ; 5-gal cans = ceil(gallons / 5) ; 20 lb propane cylinders = ceil(lb x days x 1.25 / 20)",
+        "meaning": "For the number of days you chose. Gasoline: rotate stabilized fuel every 6-12 months. Propane does not spoil. Many fire codes limit home gasoline to about 25 gal; use propane beyond that.",
+        "source": [
+          "aaa_gas_shelf_life",
+          "briggs_stabilizer",
+          "getready_fuel_storage"
+        ]
+      },
+      {
+        "id": "wind_wh",
+        "name": "Wind bonus",
+        "formula": "windWh/day = turbine_rated_W x capacity_factor x 24 ; capacity_factor = 0 below 10 mph average, 0.05 at 10-12, 0.10 at 12-14, 0.15 above 14",
+        "meaning": "Never counted toward the plan. A 400 W turbine on a 12 mph site may add roughly 1 kWh a day. Under about 10 mph average wind at hub height, skip small wind.",
+        "source": [
+          "doe_small_wind_faq",
+          "doe_small_wind_guidebook"
+        ]
+      },
+      {
+        "id": "cpap_night",
+        "name": "CPAP night on a battery",
+        "formula": "nights per 95 Wh battery = 95 x 0.85 / (cpap_watts x 8 h)",
+        "meaning": "With the heated humidifier and tube OFF, a 95 Wh battery runs about 0.8-1 night dry, depending on pressure (nights = 95 x 0.85 / (watts x 8 hours)). At the library typical 12 W that is about 0.8 of a night; at about 10 cmH2O / 11 W it is about 0.9-1 night.",
+        "source": [
+          "cpap_overview_power_json",
+          "resmed_battery_guide"
+        ]
+      },
+      {
+        "id": "owned_running_and_surge",
+        "name": "What owned gear can run and start",
+        "formula": "ownedRunningW = sum(running_w x qty) of generators and power stations; ownedStartingW = the single largest starting (peak) watts among those generators and stations",
+        "meaning": "Starting watts come from the label (peak, not extra watts). A load is covered for running if ownedRunningW is at least the planned running watts, and for starting if ownedStartingW is at least planned running watts plus the largest extra surge."
+      },
+      {
+        "id": "owned_daily_wh",
+        "name": "Daily energy from owned gear",
+        "formula": "solarDailyWh = owned_panel_W x planning_winter_sun_hours x site_factor x 0.75; storedWh = station and battery watt-hours x each chemistry's usable depth of discharge; a generator can fill whatever solar does not, for as many days as the fuel lasts",
+        "meaning": "Solar is the daily renewable amount (sized for winter sun). Stations and batteries are a stored stash, not a daily source, unless solar or the generator recharges them. The generator's daily energy is limited by fuel on hand."
+      },
+      {
+        "id": "fuel_days_on_hand",
+        "name": "Days of fuel on hand",
+        "formula": "fuelDaysOnHand = (gasoline gallons on hand / gallons burned per day at the planned load) + (propane lb on hand / lb burned per day), for a dual-fuel generator",
+        "meaning": "Daily burn is the energy the generator must still make after solar, using the same fuel figures as the main plan. If you did not enter any fuel, this is left blank (we do not assume you have zero)."
+      },
+      {
+        "id": "gap",
+        "name": "The gap your owned gear does not cover",
+        "formula": "gap.runningW = max(0, planned runningW - ownedRunningW); gap.surgeW = max(0, planned runningW + planned surgeW - ownedStartingW); gap.dailyWh = max(0, planned dailyWh - solarDailyWh) when no generator can fill it; gap.fuelDaysOnHand as above; gap.covered is true when running, starting and daily energy are covered for the days you chose (and fuel lasts, if a generator is doing the work)",
+        "meaning": "If only the start-up jolt is short, we suggest a soft-start kit for an air conditioner (about 70% less surge, a planning figure from the maker's 'up to 75%' claim) or starting motors one at a time, instead of a bigger generator."
+      }
+    ]
+  },
+  "generator_catalog": [
+    {
+      "id": "pw040",
+      "name": "Champion 2500 W dual-fuel inverter",
+      "short_name": "Champ 2500 inv",
+      "class": "inverter",
+      "running_w_gas": 1850,
+      "running_w_propane": 1665,
+      "starting_w": 2500,
+      "outlets": "120 V only",
+      "spec_confidence": "maker page",
+      "source": [
+        "champion_2500_dual"
+      ]
+    },
+    {
+      "id": "pw041",
+      "name": "Champion 3500 W dual-fuel (wireless start)",
+      "short_name": "Champ 3500 dual",
+      "class": "inverter",
+      "running_w_gas": 2800,
+      "running_w_propane": 2520,
+      "starting_w": 3500,
+      "outlets": "120 V and 120/240 V 30 A (check the manual)",
+      "spec_confidence": "running watts estimated at 80% of the 3,500 starting watts; confirm on the label",
+      "source": []
+    },
+    {
+      "id": "pw042",
+      "name": "WEN DF450i 4,500 W dual-fuel inverter",
+      "short_name": "WEN 4,500 inv",
+      "class": "inverter",
+      "running_w_gas": 3600,
+      "running_w_propane": 3240,
+      "starting_w": 4500,
+      "outlets": "120 V and 120/240 V 30 A (check the manual)",
+      "spec_confidence": "running watts estimated at 80% of the 4,500 peak; confirm on the label",
+      "source": []
+    },
+    {
+      "id": "pw043",
+      "name": "Champion 7,500 W dual-fuel open-frame (9,375 starting)",
+      "short_name": "Champ 7,500 W",
+      "class": "open_frame",
+      "running_w_gas": 7500,
+      "running_w_propane": 6750,
+      "starting_w": 9375,
+      "outlets": "120/240 V 30 A, usable with transfer switch or interlock",
+      "spec_confidence": "7,500 running is in the model name; the propane figure is estimated at 90%",
+      "source": []
+    }
+  ],
+  "station_catalog": [
+    {
+      "id": "pw002",
+      "wh": 268,
+      "ac_w": 600,
+      "surge_w": 1200,
+      "panel_input_w": 200,
+      "chemistry": "LiFePO4",
+      "spec_confidence": "approximate; confirm on listing"
+    },
+    {
+      "id": "pw001",
+      "wh": 293,
+      "ac_w": 300,
+      "surge_w": 600,
+      "panel_input_w": 100,
+      "chemistry": "Li-ion",
+      "includes_panel_w": 100,
+      "spec_confidence": "approximate; confirm on listing"
+    },
+    {
+      "id": "pw004",
+      "wh": 768,
+      "ac_w": 800,
+      "surge_w": 1600,
+      "panel_input_w": 220,
+      "chemistry": "LiFePO4",
+      "spec_confidence": "approximate; confirm on listing"
+    },
+    {
+      "id": "pw003",
+      "wh": 1070,
+      "ac_w": 1500,
+      "surge_w": 3000,
+      "panel_input_w": 400,
+      "chemistry": "LiFePO4",
+      "spec_confidence": "1,070 Wh / 1,500 W / 400 W solar per the listing URL in shared/power.json"
+    },
+    {
+      "id": "pw005",
+      "wh": 1024,
+      "ac_w": 1800,
+      "surge_w": 3600,
+      "panel_input_w": 500,
+      "chemistry": "LiFePO4",
+      "spec_confidence": "approximate; confirm on listing"
+    },
+    {
+      "id": "pw006",
+      "wh": 1024,
+      "ac_w": 2000,
+      "surge_w": null,
+      "panel_input_w": 600,
+      "chemistry": "LiFePO4",
+      "spec_confidence": "per the listing URL in shared/power.json"
+    },
+    {
+      "id": "pw007",
+      "wh": 2048,
+      "ac_w": 2400,
+      "surge_w": null,
+      "panel_input_w": 1000,
+      "chemistry": "LiFePO4",
+      "spec_confidence": "2,400 W per shared/power.json notes; confirm other numbers on the listing"
+    }
+  ],
+  "recommendation_rules": [
+    {
+      "id": "R1_full_self_sufficiency",
+      "tier": "D",
+      "if": {
+        "any_of": [
+          {
+            "metric": "daysOffgrid",
+            "gte": 30
+          },
+          {
+            "metric": "dailyWh",
+            "gte": 25000
+          },
+          {
+            "metric": "runningW",
+            "gte": 7000
+          }
+        ]
+      },
+      "why": "A month or more off the grid, or a very large load, means making your own power: solar plus a battery bank plus a generator (and wind only if the site fits)."
+    },
+    {
+      "id": "R2_pump_heat_ac",
+      "tier": "C",
+      "if": {
+        "any_of": [
+          {
+            "tags_any": [
+              "well_pump",
+              "heat",
+              "ac",
+              "water_heater",
+              "furnace",
+              "heat_pump",
+              "central_ac"
+            ]
+          },
+          {
+            "metric": "has240V",
+            "gte": 1
+          },
+          {
+            "metric": "runningW",
+            "gte": 1800
+          },
+          {
+            "metric": "surgeW",
+            "gte": 2000
+          },
+          {
+            "metric": "dailyWh",
+            "gte": 3500
+          }
+        ]
+      },
+      "why": "A well pump, furnace fan, heater, air conditioner or any 240 V load needs a big start-up jolt that small batteries cannot give. That means a generator that can start motors, connected safely through a transfer switch or interlock, with a power station for the CPAP and lights."
+    },
+    {
+      "id": "R3_fridge_basics",
+      "tier": "B",
+      "if": {
+        "any_of": [
+          {
+            "tags_any": [
+              "fridge",
+              "freezer",
+              "oxygen"
+            ]
+          },
+          {
+            "metric": "dailyWh",
+            "gte": 2000
+          }
+        ]
+      },
+      "why": "Keeping a fridge or freezer cold and the basics powered takes a bigger power station with solar, or a small inverter generator."
+    },
+    {
+      "id": "R4_small_loads",
+      "tier": "A",
+      "if": {
+        "always": true
+      },
+      "why": "Phones, lights, internet and a CPAP use very little power; a power station is enough."
+    }
+  ],
+  "recommendation_rules_note": "First rule that matches wins, top to bottom. Evaluate with metrics from plan(): dailyWh, runningW, surgeW, daysOffgrid, has240V, and the union of tags of the selected appliances.",
+  "tier_adjustments": [
+    {
+      "id": "ADJ_rent",
+      "if": "own_or_rent == rent",
+      "effect": "No interlock, transfer switch or roof panels (you cannot change a rented home's wiring or roof). Use extension cords for the generator (never through a closed door), portable panels, and power stations; hard-wired loads (furnace fan, well pump, central AC) cannot be run."
+    },
+    {
+      "id": "ADJ_no_fuel",
+      "if": "fuel_pref == none",
+      "effect": "No generator: Tiers B-D become solar plus battery only. Say plainly that a 240 V well pump, central AC and electric heat will not run on portable batteries; suggest a hand pump (see the household plan), a window AC, and wood or propane heat."
+    },
+    {
+      "id": "ADJ_no_sun",
+      "if": "sun_site in (mostly_shade, none)",
+      "effect": "Solar is not practical: use a generator route and keep the battery charged from the generator or wall."
+    },
+    {
+      "id": "ADJ_long_outage",
+      "if": "days_offgrid >= 14",
+      "effect": "Add a fuel plan (propane in bulk, rotating gasoline) or more solar; a battery alone cannot cover weeks."
+    },
+    {
+      "id": "ADJ_medical",
+      "if": "any selected load has tag medical",
+      "effect": "Always include a battery-only plan for the medical items (a CPAP battery and a power station), because a generator can stall or run out of fuel at night."
+    },
+    {
+      "id": "ADJ_owned_generator",
+      "if": "power_already_owned includes a generator",
+      "effect": "Skip generator products; use the size result to check your generator's running watts on its label."
+    },
+    {
+      "id": "ADJ_wind",
+      "if": "wind_site == open_windy or some_wind",
+      "effect": "Show wind as a bonus only for Tier D owners; the plan never counts on it."
+    }
+  ],
+  "tiers": {
+    "A": {
+      "label": "Tier A: Phones, lights and CPAP (a power station)",
+      "short_name": "Tier A: Battery",
+      "one_line": "A battery box you plug small things into, recharged by a solar panel, the wall or the car.",
+      "plain": "A 'power station' is a big rechargeable battery with normal outlets, silent and safe indoors. It keeps phones, lights, a radio, a CPAP and a small fan going. Solar panels recharge it by day.",
+      "why": "Your list is small (phones, lights, internet, CPAP, fans). That does not need a generator. A power station is quiet, makes no fumes, and can sit in the bedroom.",
+      "pros": [
+        "Silent, no fumes, safe indoors",
+        "No fuel to store or rotate",
+        "Ready in minutes and easy for anyone to use",
+        "Can recharge from sun, the wall, or a car"
+      ],
+      "cons": [
+        "Cannot run a fridge for long, a well pump, heat or AC",
+        "Small solar panels recharge slowly on short winter days",
+        "Capacity is limited: when it is empty you are out until the sun or the grid returns"
+      ],
+      "safety": [
+        "Keep it indoors and dry at 50-80 F in extreme heat or cold; batteries charge poorly below freezing.",
+        "Do not plug a power station into a wall outlet to power the house (backfeeding).",
+        "Use only the cables and panels the maker lists."
+      ],
+      "maintenance": [
+        "Top it off every 3 months and test it for one full night with the CPAP.",
+        "Store at 50-80% charge if it will sit for months (check the manual).",
+        "Wipe panels clean; clear snow with a soft broom."
+      ],
+      "products": {
+        "core": [
+          "pw001"
+        ],
+        "optional": [
+          "pw003",
+          "pw011",
+          "pw013",
+          "pw020",
+          "pw022",
+          "pw062",
+          "pw063",
+          "pw064",
+          "pw100"
+        ]
+      },
+      "cost_bundles": {
+        "low": [
+          [
+            "pw001",
+            1
+          ]
+        ],
+        "high": [
+          [
+            "pw003",
+            1
+          ],
+          [
+            "pw011",
+            1
+          ],
+          [
+            "pw013",
+            1
+          ]
+        ]
+      },
+      "all_weather": {
+        "cloudy": "A day of clouds cuts solar a lot, but a full battery carries a CPAP, phones and lights for 1-2 days.",
+        "calm": "Wind is not part of this plan, so calm does not matter.",
+        "snowy": "Clear snow off the panel with a soft broom. A snowy day gives little solar; the battery covers you.",
+        "long_outage": "With only small loads the sun usually recharges it. For a week or more, keep the panel in the best sun you have and charge the CPAP battery first.",
+        "hot": "Keep it in the shade and indoors; it shuts down if it gets too hot.",
+        "cold": "Keep it inside a warm room, not in a freezing garage or car."
+      },
+      "upgrade_when": "Add a fridge, freezer, well pump, heat or AC: you need Tier B or C.",
+      "cost_range_usd": {
+        "low": 289,
+        "high": 622.62,
+        "priced": "2026-12-04",
+        "unpriced_ids_excluded": [],
+        "bundle_detail": {
+          "low": [
+            {
+              "id": "pw001",
+              "qty": 1,
+              "name": "300 Wh power station with 100 W solar panel",
+              "price": 289
+            }
+          ],
+          "high": [
+            {
+              "id": "pw003",
+              "qty": 1,
+              "name": "1,000 Wh power station",
+              "price": 427.49
+            },
+            {
+              "id": "pw011",
+              "qty": 1,
+              "name": "160 W portable folding solar panel",
+              "price": 152.14
+            },
+            {
+              "id": "pw013",
+              "qty": 1,
+              "name": "10 AWG MC4 solar extension cable, 25 ft",
+              "price": 42.99
+            }
+          ]
+        },
+        "note": "Sum of shared/power.json prices (Dec 4, 2026, before shipping and tax). "
+      },
+      "cpap_addon_usd": {
+        "ids": [
+          "pw020",
+          "pw022",
+          "pw030"
+        ],
+        "total": 395,
+        "note": "Add per CPAP user for the battery-only option (95 Wh battery, cable for the machine, DC charger). A Philips DreamStation uses a 12 V CPAP backup battery and its cable kit instead."
+      }
+    },
+    "B": {
+      "label": "Tier B: Fridge plus the basics (power station and solar, or a small inverter generator)",
+      "short_name": "Tier B: Fridge+",
+      "one_line": "Keeps the fridge, lights, phones, internet and CPAP going: a bigger power station with solar, or a quiet small generator.",
+      "plain": "An 'inverter generator' is a small, quiet gas or propane engine that makes clean power for electronics. At about 2,000 watts it can run a fridge, lights and chargers, but not a well pump or heat.",
+      "why": "You want the fridge or freezer and the basics, but nothing that needs a big start-up jolt (well pump, heat, central AC). Either a larger power station with solar panels, or a small inverter generator will do.",
+      "pros": [
+        "Saves the food and medicines in the fridge",
+        "The solar route is silent and needs no fuel",
+        "The generator route works in any weather and gives long runtime",
+        "Both are plug-and-play: no electrician"
+      ],
+      "cons": [
+        "Cannot run a well pump, a furnace fan or central AC",
+        "Solar route is slow in winter and on cloudy days",
+        "Generator route needs fuel, upkeep and must stay outside"
+      ],
+      "safety": [
+        "Generators run OUTDOORS only, at least 20 feet from the house, with the exhaust pointing away from windows and doors (CPSC).",
+        "Install battery CO alarms in every sleeping area.",
+        "Never plug a generator into a wall outlet."
+      ],
+      "maintenance": [
+        "Generator: run it for 20-30 minutes monthly under a light load; change oil per the manual; rotate stabilized fuel every 6-12 months.",
+        "Power station: top off every 3 months; test the CPAP night once a quarter."
+      ],
+      "products": {
+        "core": [
+          "pw040",
+          "pw100"
+        ],
+        "optional": [
+          "pw003",
+          "pw005",
+          "pw007",
+          "pw011",
+          "pw013",
+          "pw124",
+          "pw125",
+          "pw126",
+          "pw103",
+          "pw054"
+        ]
+      },
+      "cost_bundles": {
+        "low": [
+          [
+            "pw040",
+            1
+          ],
+          [
+            "pw100",
+            1
+          ],
+          [
+            "pw124",
+            1
+          ],
+          [
+            "pw125",
+            1
+          ]
+        ],
+        "high": [
+          [
+            "pw007",
+            1
+          ],
+          [
+            "pw003",
+            1
+          ],
+          [
+            "pw011",
+            4
+          ],
+          [
+            "pw013",
+            2
+          ],
+          [
+            "pw100",
+            1
+          ]
+        ]
+      },
+      "cost_note": "Low = a small inverter generator alone (fuel can, stabilizer, CO alarms). High = a fridge and basics on solar and batteries for a typical house (about 2.5 kWh a day): about 3 kWh of stations plus four panels. Keeping a fridge on solar alone costs far more than running it from a small generator.",
+      "all_weather": {
+        "cloudy": "Solar route: the battery covers a day; a generator (or wall power later) catches up. Generator route: unaffected by clouds.",
+        "calm": "No effect: this tier does not use wind.",
+        "snowy": "Generator route runs in snow (keep it under a vented cover, outdoors). Solar route: clear snow off the panels.",
+        "long_outage": "Solar plus station can run a fridge indefinitely in sun. Add the small generator as backup; one 20 lb propane tank runs a 2,500 W unit about 25 hours at a quarter load.",
+        "hot": "Keep stations in shade; use fans and a fridge that is not opened often.",
+        "cold": "A fridge in a cold house needs very little power; a freezer can sit outside in a cooler in sub-freezing weather."
+      },
+      "upgrade_when": "Add a well pump, furnace fan, central AC or a lot of heat: Tier C.",
+      "cost_range_usd": {
+        "low": 560.01,
+        "high": 2188.02,
+        "priced": "2026-12-04",
+        "unpriced_ids_excluded": [],
+        "bundle_detail": {
+          "low": [
+            {
+              "id": "pw040",
+              "qty": 1,
+              "name": "2,500 W dual-fuel inverter generator",
+              "price": 488.6
+            },
+            {
+              "id": "pw100",
+              "qty": 1,
+              "name": "battery CO alarms, 3-pack",
+              "price": 36.99
+            },
+            {
+              "id": "pw124",
+              "qty": 1,
+              "name": "gasoline fuel stabilizer",
+              "price": 15.43
+            },
+            {
+              "id": "pw125",
+              "qty": 1,
+              "name": "5-gallon gasoline can",
+              "price": 18.99
+            }
+          ],
+          "high": [
+            {
+              "id": "pw007",
+              "qty": 1,
+              "name": "2,048 Wh power station",
+              "price": 1029
+            },
+            {
+              "id": "pw003",
+              "qty": 1,
+              "name": "1,000 Wh power station",
+              "price": 427.49
+            },
+            {
+              "id": "pw011",
+              "qty": 4,
+              "name": "160 W portable folding solar panel",
+              "price": 152.14
+            },
+            {
+              "id": "pw013",
+              "qty": 2,
+              "name": "10 AWG MC4 solar extension cable, 25 ft",
+              "price": 42.99
+            },
+            {
+              "id": "pw100",
+              "qty": 1,
+              "name": "battery CO alarms, 3-pack",
+              "price": 36.99
+            }
+          ]
+        },
+        "note": "Sum of shared/power.json prices (Dec 4, 2026, before shipping and tax). Low = a small inverter generator alone (fuel can, stabilizer, CO alarms). High = a fridge and basics on solar and batteries for a typical house (about 2.5 kWh a day): about 3 kWh of stations plus four panels. Keeping a fridge on solar alone costs far more than running it from a small generator."
+      }
+    },
+    "C": {
+      "label": "Tier C: Well pump, heat or AC (dual-fuel generator, transfer switch or interlock, plus a power station)",
+      "short_name": "Tier C: Well/AC",
+      "one_line": "A bigger dual-fuel generator wired in safely through the electrical panel, with a power station for the CPAP and lights.",
+      "plain": "A 'transfer switch' or 'interlock' is a safe way to connect a generator to your breaker panel so the generator can run chosen circuits (well pump, furnace fan, fridge). It also keeps your power from flowing back out onto the lines and hurting a lineworker. An electrician installs it. 'Dual-fuel' means the generator runs on gasoline or propane.",
+      "why": "Well pumps, furnace fans, window or central AC and electric heat need a big start-up jolt that small batteries cannot give. A 3,500-7,500 W dual-fuel generator can start them, and propane lasts for years in storage.",
+      "pros": [
+        "Runs the well pump, furnace fan, fridge and window AC, all weather",
+        "Dual-fuel: propane stores for years",
+        "A power station keeps the CPAP and lights going quietly through the night, so the generator can sleep",
+        "With the interlock or inlet, no extension cords through windows"
+      ],
+      "cons": [
+        "Needs fuel, upkeep and a safe outdoor spot; it is loud",
+        "An electrician and often a permit are needed for the interlock or transfer switch (not priced here)",
+        "Central AC or a whole-house load may still need soft-start or a bigger unit"
+      ],
+      "safety": [
+        "Never run a generator inside a garage, basement or near windows: carbon monoxide kills. Keep it 20 ft away and use CO alarms (CPSC).",
+        "Never backfeed through a dryer or wall outlet. Use a licensed electrician for the interlock or transfer switch.",
+        "Choose a model with CO shut-off (UL 2201 / PGMA G300) and use a generator tent or cover in rain.",
+        "Store fuel outdoors in approved cans, away from the house and water heater pilots."
+      ],
+      "maintenance": [
+        "Run it monthly for 20-30 minutes under load; change oil on the schedule in the manual; replace spark plug and air filter yearly.",
+        "Rotate stabilized gasoline every 6-12 months; propane does not spoil.",
+        "Test the interlock or transfer switch twice a year and label the circuits."
+      ],
+      "products": {
+        "core": [
+          "pw041",
+          "pw051",
+          "pw052",
+          "pw053",
+          "pw001",
+          "pw100"
+        ],
+        "optional": [
+          "pw040",
+          "pw042",
+          "pw043",
+          "pw050",
+          "pw003",
+          "pw103",
+          "pw104",
+          "pw124",
+          "pw125",
+          "pw126",
+          "pw127",
+          "pw120",
+          "pw122",
+          "pw121",
+          "pw128",
+          "pw129",
+          "pw054"
+        ]
+      },
+      "cost_bundles": {
+        "low": [
+          [
+            "pw041",
+            1
+          ],
+          [
+            "pw051",
+            1
+          ],
+          [
+            "pw052",
+            1
+          ],
+          [
+            "pw053",
+            1
+          ],
+          [
+            "pw001",
+            1
+          ],
+          [
+            "pw100",
+            1
+          ],
+          [
+            "pw124",
+            1
+          ],
+          [
+            "pw125",
+            1
+          ]
+        ],
+        "high": [
+          [
+            "pw043",
+            1
+          ],
+          [
+            "pw050",
+            1
+          ],
+          [
+            "pw052",
+            1
+          ],
+          [
+            "pw053",
+            1
+          ],
+          [
+            "pw003",
+            1
+          ],
+          [
+            "pw011",
+            2
+          ],
+          [
+            "pw013",
+            1
+          ],
+          [
+            "pw103",
+            1
+          ],
+          [
+            "pw104",
+            1
+          ],
+          [
+            "pw100",
+            1
+          ],
+          [
+            "pw124",
+            3
+          ],
+          [
+            "pw125",
+            5
+          ],
+          [
+            "pw126",
+            1
+          ],
+          [
+            "pw120",
+            1
+          ],
+          [
+            "pw122",
+            1
+          ],
+          [
+            "pw128",
+            1
+          ],
+          [
+            "pw129",
+            1
+          ]
+        ]
+      },
+      "cost_note": "Electrician labor and permit are NOT included (get a local quote). A 1 hp well pump, central AC or electric heat may need the larger models.",
+      "all_weather": {
+        "cloudy": "The generator does not care about clouds. The power station is recharged by the generator on cloudy days.",
+        "calm": "Wind is not used in this tier.",
+        "snowy": "Run the generator outdoors under a vented cover or tent and keep a clear path to it; clear snow from the exhaust. Panels (if any) are a bonus.",
+        "long_outage": "Fuel is the limit: use propane (stores for years) in bulk if you can; stagger big loads, and run the generator in blocks of a few hours to cycle the fridge and charge the station rather than all day.",
+        "hot": "Run one window AC in one room and fans; run the generator outdoors in shade, with air flow.",
+        "cold": "Run the furnace fan, the well pump and the fridge; keep the generator dry and warm enough to start (cold thins oil and weakens batteries; a block heater or running it for 15 minutes before a storm helps)."
+      },
+      "upgrade_when": "You want to be independent for weeks or months, or the fuel costs are the problem: Tier D.",
+      "cost_range_usd": {
+        "low": 1198.34,
+        "high": 2656.04,
+        "priced": "2026-12-04",
+        "unpriced_ids_excluded": [],
+        "bundle_detail": {
+          "low": [
+            {
+              "id": "pw041",
+              "qty": 1,
+              "name": "3,500 W dual-fuel generator",
+              "price": 589
+            },
+            {
+              "id": "pw051",
+              "qty": 1,
+              "name": "generator interlock kit for breaker panel",
+              "price": 49.95
+            },
+            {
+              "id": "pw052",
+              "qty": 1,
+              "name": "30 A generator power inlet box with cord kit",
+              "price": 131.99
+            },
+            {
+              "id": "pw053",
+              "qty": 1,
+              "name": "30 A generator extension cord, 25 ft, L14-30",
+              "price": 66.99
+            },
+            {
+              "id": "pw001",
+              "qty": 1,
+              "name": "300 Wh power station with 100 W solar panel",
+              "price": 289
+            },
+            {
+              "id": "pw100",
+              "qty": 1,
+              "name": "battery CO alarms, 3-pack",
+              "price": 36.99
+            },
+            {
+              "id": "pw124",
+              "qty": 1,
+              "name": "gasoline fuel stabilizer",
+              "price": 15.43
+            },
+            {
+              "id": "pw125",
+              "qty": 1,
+              "name": "5-gallon gasoline can",
+              "price": 18.99
+            }
+          ],
+          "high": [
+            {
+              "id": "pw043",
+              "qty": 1,
+              "name": "7,500 W dual-fuel portable generator",
+              "price": 898
+            },
+            {
+              "id": "pw050",
+              "qty": 1,
+              "name": "30 A 6-circuit manual transfer switch",
+              "price": 299
+            },
+            {
+              "id": "pw052",
+              "qty": 1,
+              "name": "30 A generator power inlet box with cord kit",
+              "price": 131.99
+            },
+            {
+              "id": "pw053",
+              "qty": 1,
+              "name": "30 A generator extension cord, 25 ft, L14-30",
+              "price": 66.99
+            },
+            {
+              "id": "pw003",
+              "qty": 1,
+              "name": "1,000 Wh power station",
+              "price": 427.49
+            },
+            {
+              "id": "pw011",
+              "qty": 2,
+              "name": "160 W portable folding solar panel",
+              "price": 152.14
+            },
+            {
+              "id": "pw013",
+              "qty": 1,
+              "name": "10 AWG MC4 solar extension cable, 25 ft",
+              "price": 42.99
+            },
+            {
+              "id": "pw103",
+              "qty": 1,
+              "name": "inverter generator running cover",
+              "price": 162.49
+            },
+            {
+              "id": "pw104",
+              "qty": 1,
+              "name": "generator wheel kit",
+              "price": 59.99
+            },
+            {
+              "id": "pw100",
+              "qty": 1,
+              "name": "battery CO alarms, 3-pack",
+              "price": 36.99
+            },
+            {
+              "id": "pw124",
+              "qty": 3,
+              "name": "gasoline fuel stabilizer",
+              "price": 15.43
+            },
+            {
+              "id": "pw125",
+              "qty": 5,
+              "name": "5-gallon gasoline can",
+              "price": 18.99
+            },
+            {
+              "id": "pw126",
+              "qty": 1,
+              "name": "fuel funnel with screen",
+              "price": 1.65
+            },
+            {
+              "id": "pw120",
+              "qty": 1,
+              "name": "4-stroke generator engine oil, 10W-30",
+              "price": 11.99
+            },
+            {
+              "id": "pw122",
+              "qty": 1,
+              "name": "generator air filter",
+              "price": 8.99
+            },
+            {
+              "id": "pw128",
+              "qty": 1,
+              "name": "dielectric grease, 3 oz",
+              "price": 6.99
+            },
+            {
+              "id": "pw129",
+              "qty": 1,
+              "name": "digital multimeter",
+              "price": 54.97
+            }
+          ]
+        },
+        "note": "Sum of shared/power.json prices (Dec 4, 2026, before shipping and tax). Electrician labor and permit are NOT included (get a local quote). A 1 hp well pump, central AC or electric heat may need the larger models."
+      }
+    },
+    "D": {
+      "label": "Tier D: Whole-home or full self-sufficiency (solar + battery bank + generator backup, wind only if the site fits)",
+      "short_name": "Tier D: Whole home",
+      "one_line": "Make your own power every day: solar panels, a big battery bank, a generator for bad-weather stretches, and wind only if you have a windy site.",
+      "plain": "Solar panels make power by day and fill a battery bank; the battery bank runs the house at night; a generator fills the gap after several cloudy days; a small wind turbine, only on a windy hill, can add power on stormy nights when the sun is gone.",
+      "why": "A month or more off the grid, or a whole-home load, means you must make your own power, not just store it. Three sources cover each other's weak weather: sun by day, wind (where it is windy) at night and in storms, and the generator whenever both are weak.",
+      "pros": [
+        "Power every day, even for months",
+        "Three sources cover each other's weak weather",
+        "Fuel use stays low because solar does most of the work",
+        "Can run the fridge, freezers, pumps and some AC"
+      ],
+      "cons": [
+        "The highest cost and the most to maintain",
+        "Large systems and panels on a roof need an installer or a permit",
+        "Batteries and panels have a life of years, not forever",
+        "Wind is only worth it at about 10-12+ mph average wind"
+      ],
+      "safety": [
+        "All the generator and CO rules from Tier C.",
+        "Fuse every battery cable; use properly rated cable and a disconnect (an electrician should review the design).",
+        "Small wind needs a tower you can lower and a dump load or brake; keep clear of power lines; take it down before a hurricane."
+      ],
+      "maintenance": [
+        "Panels: wipe twice a year; check wiring and MC4 connectors; clear snow after storms.",
+        "Batteries: check voltage monthly and keep above freezing; log it.",
+        "Generator: monthly run, oil per manual, fuel rotation; wind turbine: check the tower and blades each spring and fall."
+      ],
+      "products": {
+        "core": [
+          "pw007",
+          "pw011",
+          "pw013",
+          "pw043",
+          "pw051",
+          "pw052",
+          "pw053",
+          "pw100"
+        ],
+        "optional": [
+          "pw005",
+          "pw008",
+          "pw009",
+          "pw012",
+          "pw010",
+          "pw050",
+          "pw090",
+          "pw091",
+          "pw092",
+          "pw103",
+          "pw104",
+          "pw124",
+          "pw125",
+          "pw126",
+          "pw131",
+          "pw129",
+          "pw130",
+          "pw132",
+          "pw133",
+          "pw134",
+          "pw135"
+        ]
+      },
+      "cost_bundles": {
+        "low": [
+          [
+            "pw007",
+            1
+          ],
+          [
+            "pw011",
+            4
+          ],
+          [
+            "pw013",
+            1
+          ],
+          [
+            "pw043",
+            1
+          ],
+          [
+            "pw051",
+            1
+          ],
+          [
+            "pw052",
+            1
+          ],
+          [
+            "pw053",
+            1
+          ],
+          [
+            "pw100",
+            1
+          ],
+          [
+            "pw124",
+            1
+          ],
+          [
+            "pw125",
+            1
+          ]
+        ],
+        "high": [
+          [
+            "pw007",
+            2
+          ],
+          [
+            "pw005",
+            2
+          ],
+          [
+            "pw011",
+            8
+          ],
+          [
+            "pw013",
+            2
+          ],
+          [
+            "pw043",
+            1
+          ],
+          [
+            "pw050",
+            1
+          ],
+          [
+            "pw052",
+            1
+          ],
+          [
+            "pw053",
+            1
+          ],
+          [
+            "pw090",
+            1
+          ],
+          [
+            "pw091",
+            1
+          ],
+          [
+            "pw092",
+            1
+          ],
+          [
+            "pw103",
+            1
+          ],
+          [
+            "pw104",
+            1
+          ],
+          [
+            "pw100",
+            1
+          ],
+          [
+            "pw124",
+            2
+          ],
+          [
+            "pw125",
+            4
+          ],
+          [
+            "pw126",
+            1
+          ],
+          [
+            "pw129",
+            1
+          ],
+          [
+            "pw131",
+            1
+          ],
+          [
+            "pw134",
+            1
+          ]
+        ]
+      },
+      "cost_note": "Catalog prices cover a starter off-grid core of portable-size parts. A real whole-home system (fixed panels, a battery bank of 10-30 kWh, and wiring) is a quote from an installer: we do not list prices we have not checked. Electrician and permit costs are not included.",
+      "all_weather": {
+        "cloudy": "Panels give about 15% of a clear day; the battery bank carries about two days; after that the generator tops up.",
+        "calm": "Calm days do not matter to solar by day; the battery and generator cover the night. If you have wind, it adds power on windy nights and in storms, but you never rely on it.",
+        "snowy": "Clear the panels after the snow stops (a soft roof rake or broom); sun on clean snow-cleared panels can work well in cold weather. The generator covers the gap.",
+        "long_outage": "Sun does most of the work; the generator runs a few hours on bad days. Keep several weeks of fuel (propane in bulk is easiest) and the maintenance kit.",
+        "hot": "Solar is strongest in summer; run window AC in the daytime on solar.",
+        "cold": "Winter is the hard season: sun hours are lowest. Heat with wood or propane; use solar and battery for the fridge, pumps, lights and CPAP."
+      },
+      "upgrade_when": "This is the top tier.",
+      "cost_range_usd": {
+        "low": 2898.89,
+        "high": 6945.04,
+        "priced": "2026-12-04",
+        "unpriced_ids_excluded": [],
+        "bundle_detail": {
+          "low": [
+            {
+              "id": "pw007",
+              "qty": 1,
+              "name": "2,048 Wh power station",
+              "price": 1029
+            },
+            {
+              "id": "pw011",
+              "qty": 4,
+              "name": "160 W portable folding solar panel",
+              "price": 152.14
+            },
+            {
+              "id": "pw013",
+              "qty": 1,
+              "name": "10 AWG MC4 solar extension cable, 25 ft",
+              "price": 42.99
+            },
+            {
+              "id": "pw043",
+              "qty": 1,
+              "name": "7,500 W dual-fuel portable generator",
+              "price": 898
+            },
+            {
+              "id": "pw051",
+              "qty": 1,
+              "name": "generator interlock kit for breaker panel",
+              "price": 49.95
+            },
+            {
+              "id": "pw052",
+              "qty": 1,
+              "name": "30 A generator power inlet box with cord kit",
+              "price": 131.99
+            },
+            {
+              "id": "pw053",
+              "qty": 1,
+              "name": "30 A generator extension cord, 25 ft, L14-30",
+              "price": 66.99
+            },
+            {
+              "id": "pw100",
+              "qty": 1,
+              "name": "battery CO alarms, 3-pack",
+              "price": 36.99
+            },
+            {
+              "id": "pw124",
+              "qty": 1,
+              "name": "gasoline fuel stabilizer",
+              "price": 15.43
+            },
+            {
+              "id": "pw125",
+              "qty": 1,
+              "name": "5-gallon gasoline can",
+              "price": 18.99
+            }
+          ],
+          "high": [
+            {
+              "id": "pw007",
+              "qty": 2,
+              "name": "2,048 Wh power station",
+              "price": 1029
+            },
+            {
+              "id": "pw005",
+              "qty": 2,
+              "name": "1,024 Wh LiFePO4 power station",
+              "price": 459
+            },
+            {
+              "id": "pw011",
+              "qty": 8,
+              "name": "160 W portable folding solar panel",
+              "price": 152.14
+            },
+            {
+              "id": "pw013",
+              "qty": 2,
+              "name": "10 AWG MC4 solar extension cable, 25 ft",
+              "price": 42.99
+            },
+            {
+              "id": "pw043",
+              "qty": 1,
+              "name": "7,500 W dual-fuel portable generator",
+              "price": 898
+            },
+            {
+              "id": "pw050",
+              "qty": 1,
+              "name": "30 A 6-circuit manual transfer switch",
+              "price": 299
+            },
+            {
+              "id": "pw052",
+              "qty": 1,
+              "name": "30 A generator power inlet box with cord kit",
+              "price": 131.99
+            },
+            {
+              "id": "pw053",
+              "qty": 1,
+              "name": "30 A generator extension cord, 25 ft, L14-30",
+              "price": 66.99
+            },
+            {
+              "id": "pw090",
+              "qty": 1,
+              "name": "400 W 12 V wind turbine kit with charge controller",
+              "price": 394.88
+            },
+            {
+              "id": "pw091",
+              "qty": 1,
+              "name": "wind and solar hybrid charge controller, 30 A",
+              "price": 119.78
+            },
+            {
+              "id": "pw092",
+              "qty": 1,
+              "name": "45 ft guyed wind turbine tower kit",
+              "price": 222.5
+            },
+            {
+              "id": "pw103",
+              "qty": 1,
+              "name": "inverter generator running cover",
+              "price": 162.49
+            },
+            {
+              "id": "pw104",
+              "qty": 1,
+              "name": "generator wheel kit",
+              "price": 59.99
+            },
+            {
+              "id": "pw100",
+              "qty": 1,
+              "name": "battery CO alarms, 3-pack",
+              "price": 36.99
+            },
+            {
+              "id": "pw124",
+              "qty": 2,
+              "name": "gasoline fuel stabilizer",
+              "price": 15.43
+            },
+            {
+              "id": "pw125",
+              "qty": 4,
+              "name": "5-gallon gasoline can",
+              "price": 18.99
+            },
+            {
+              "id": "pw126",
+              "qty": 1,
+              "name": "fuel funnel with screen",
+              "price": 1.65
+            },
+            {
+              "id": "pw129",
+              "qty": 1,
+              "name": "digital multimeter",
+              "price": 54.97
+            },
+            {
+              "id": "pw131",
+              "qty": 1,
+              "name": "solar panel cleaning kit with pole",
+              "price": 83.9
+            },
+            {
+              "id": "pw134",
+              "qty": 1,
+              "name": "MC4 solar crimping tool kit",
+              "price": 25.99
+            }
+          ]
+        },
+        "note": "Sum of shared/power.json prices (Dec 4, 2026, before shipping and tax). Catalog prices cover a starter off-grid core of portable-size parts. A real whole-home system (fixed panels, a battery bank of 10-30 kWh, and wiring) is a quote from an installer: we do not list prices we have not checked. Electrician and permit costs are not included."
+      }
+    }
+  },
+  "owned_gear_types": [
+    {
+      "type": "generator_portable",
+      "category": "generator",
+      "name": "Portable generator (open-frame)",
+      "short_name": "Open-frame gen",
+      "help": "A louder, wheeled generator. Read 'running watts' and 'starting watts' on the label. If you leave the numbers blank, we use a typical mid-size unit (about 5,000 running watts).",
+      "running_w": 5000,
+      "surge_w": 6250,
+      "surge_w_is": "starting_peak",
+      "fuel": "gasoline",
+      "gal_per_hour_half_load": 0.75,
+      "lb_per_hour_half_load": null,
+      "typical_range": "About 3,500-7,500 running watts. Half-load fuel use is a planning typical for this class, not a measurement of your machine.",
+      "source": [
+        "honda_eu2200i_runtime",
+        "champion_2500_dual"
+      ],
+      "confidence": "low"
+    },
+    {
+      "type": "generator_inverter",
+      "category": "generator",
+      "name": "Inverter generator",
+      "short_name": "Inverter gen",
+      "help": "A quiet, smaller generator that makes clean power, safe for electronics. Common sizes are about 2,000-2,500 starting watts (about 1,800 running).",
+      "running_w": 1800,
+      "surge_w": 2200,
+      "surge_w_is": "starting_peak",
+      "fuel": "gasoline",
+      "gal_per_hour_half_load": 0.18,
+      "lb_per_hour_half_load": null,
+      "typical_range": "Honda EU2200i uses about 0.12 gal/h at 1/4 load and 0.30 gal/h at full load; 0.18 gal/h is a mid-load planning figure for this class.",
+      "source": [
+        "honda_eu2200i_runtime"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "type": "generator_dual_fuel",
+      "category": "generator",
+      "name": "Dual-fuel generator (gasoline or propane)",
+      "short_name": "Dual-fuel gen",
+      "help": "Runs on gasoline or propane. Propane stores for years; gasoline must be rotated. If you leave the numbers blank, we use a typical 3,500 W-class unit (about 2,800 running watts on gasoline).",
+      "running_w": 2800,
+      "surge_w": 3500,
+      "surge_w_is": "starting_peak",
+      "fuel": "either",
+      "gal_per_hour_half_load": 0.3,
+      "lb_per_hour_half_load": 1.8,
+      "typical_range": "A 2,500 W-class dual-fuel inverter uses about 0.09 gal/h of gasoline at 1/4 load, or about 0.8 lb/h of propane. The 0.3 gal/h and 1.8 lb/h figures are mid-load planning typicals for a 3,500 W-class unit; check your manual.",
+      "source": [
+        "champion_2500_dual",
+        "honda_eu2200i_runtime"
+      ],
+      "confidence": "low"
+    },
+    {
+      "type": "generator_standby",
+      "category": "generator",
+      "name": "Standby (whole-house) generator",
+      "short_name": "Standby gen",
+      "help": "A fixed generator an electrician installed, usually on a propane or natural-gas tank, with an automatic transfer switch. If you leave the numbers blank, we use a typical 14 kW home unit. Confirm the running watts on the label.",
+      "running_w": 14000,
+      "surge_w": 16000,
+      "surge_w_is": "starting_peak",
+      "fuel": "propane",
+      "gal_per_hour_half_load": null,
+      "lb_per_hour_half_load": 5.0,
+      "typical_range": "Common home sizes are 10-22 kW. 5 lb/h of propane at half load is a planning typical for a 14 kW class; confirm in the manual.",
+      "source": [
+        "generac_sizing"
+      ],
+      "confidence": "low"
+    },
+    {
+      "type": "power_station",
+      "category": "power_station",
+      "name": "Portable power station",
+      "short_name": "Power station",
+      "help": "A big rechargeable battery with wall outlets (Jackery, EcoFlow, Bluetti, Anker and the like). Enter the watt-hours (Wh) and the output watts from the label. If blank, we use a typical 1,000 Wh, 1,500 W station.",
+      "wh": 1000,
+      "w": 1500,
+      "surge_w": 3000,
+      "surge_w_is": "starting_peak",
+      "chemistry": "LiFePO4",
+      "usable_dod": 0.8,
+      "typical_range": "Common sizes are about 300 Wh to 2,000 Wh. We count 80% as usable for LiFePO4.",
+      "source": [
+        "cpap_overview_power_json"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "type": "solar_panel",
+      "category": "solar",
+      "name": "Solar panel",
+      "short_name": "Solar panel",
+      "help": "Portable or roof panels. Enter the watts on the label and how many you have. If blank, we use 160 W, a common portable panel size.",
+      "w": 160,
+      "typical_range": "Portable folding panels are often 100-200 W; roof panels are often 300-400 W each.",
+      "source": [
+        "nrel_pvwatts"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "type": "battery_lifepo4",
+      "category": "battery",
+      "name": "LiFePO4 battery (solar or house bank)",
+      "short_name": "LiFePO4 battery",
+      "help": "A long-life lithium battery, often 12 V 100 Ah (about 1,280 Wh). We count 80% as usable so it lasts for thousands of cycles. Enter watt-hours if you know them (amps x volts = watts; times hours of the rating is Wh).",
+      "wh": 1280,
+      "chemistry": "LiFePO4",
+      "usable_dod": 0.8,
+      "source": [
+        "cpap_overview_power_json"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "type": "battery_lead_acid",
+      "category": "battery",
+      "name": "Lead-acid battery",
+      "short_name": "Lead-acid battery",
+      "help": "An older deep-cycle battery (flooded lead-acid). We count only 50% as usable, to protect its life. Enter watt-hours if you know them.",
+      "wh": 1200,
+      "chemistry": "lead_acid",
+      "usable_dod": 0.5,
+      "source": [
+        "cpap_overview_power_json"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "type": "battery_agm",
+      "category": "battery",
+      "name": "AGM battery",
+      "short_name": "AGM battery",
+      "help": "A sealed lead-acid (AGM) battery. We count only 50% as usable, same as other lead-acid. Enter watt-hours if you know them.",
+      "wh": 1200,
+      "chemistry": "AGM",
+      "usable_dod": 0.5,
+      "source": [
+        "cpap_overview_power_json"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "type": "fuel_gasoline",
+      "category": "fuel",
+      "name": "Gasoline on hand",
+      "short_name": "Gasoline",
+      "help": "Enter how many gallons you already have in approved cans. Untreated gasoline lasts about 3-6 months (ethanol blends 1-3). With stabilizer, rotate it every 6-12 months. Store it outdoors, away from the house.",
+      "unit": "gal",
+      "qty_means": "gallons",
+      "shelf_life": "Untreated 3-6 months (ethanol blends 1-3); stabilized, rotate every 6-12 months (maker says up to about 24).",
+      "source": [
+        "aaa_gas_shelf_life",
+        "briggs_stabilizer"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "fuel_propane",
+      "category": "fuel",
+      "name": "Propane on hand",
+      "short_name": "Propane",
+      "help": "Enter pounds of propane you already have. A typical grill cylinder is sold as 20 lb (exchange cages often fill only 15 lb). Propane does not expire; inspect cylinders, hoses and regulators.",
+      "unit": "lb",
+      "qty_means": "pounds",
+      "shelf_life": "Does not expire; inspect cylinders, hoses and regulators.",
+      "source": [
+        "getready_fuel_storage"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "comfort_levels": {
+    "essentials": {
+      "id": "essentials",
+      "label": "Essentials",
+      "plain": "Keep the must-haves going: the fridge, lights, phones, medical devices (like a CPAP), and water if you are on a well. A fan in hot weather, or the furnace fan in cold weather, is included. This is the smallest, lowest-cost plan.",
+      "include_ids": [
+        "fridge",
+        "led_lights",
+        "phones",
+        "router_modem",
+        "cpap_dry",
+        "cpap_humidifier",
+        "hearing_aid_charger",
+        "med_fridge",
+        "oxygen_concentrator",
+        "well_pump_half",
+        "well_pump_one",
+        "sump_pump",
+        "baby_monitor",
+        "coop_waterer",
+        "furnace_blower_half",
+        "furnace_blower_third",
+        "electric_blanket",
+        "box_fan",
+        "space_heater_750"
+      ],
+      "include_tags": [
+        "medical",
+        "critical"
+      ],
+      "add_appliances": [],
+      "hour_multiplier": 1.0,
+      "hour_multiplier_applies_to": "all",
+      "wizard_label": "Essentials only"
+    },
+    "comfortable": {
+      "id": "comfortable",
+      "label": "Comfortable",
+      "plain": "The essentials, plus a freezer, a fan or one window air conditioner, a TV, a laptop, and a way to heat a meal (microwave or coffee maker). A solid blackout standard for most families.",
+      "include_ids": [
+        "chest_freezer",
+        "window_ac_small",
+        "window_ac_10k",
+        "portable_ac",
+        "tv",
+        "laptop",
+        "microwave",
+        "coffee_maker",
+        "ceiling_fan",
+        "slow_cooker",
+        "starlink_mini",
+        "space_heater"
+      ],
+      "include_tags": [],
+      "add_appliances": [],
+      "hour_multiplier": 1.0,
+      "hour_multiplier_applies_to": "all",
+      "inherits": "essentials",
+      "wizard_label": "Comfortable"
+    },
+    "normal_life": {
+      "id": "normal_life",
+      "label": "Normal life (live very comfortably)",
+      "plain": "Live very comfortably: more of a normal day, and for more hours. This adds an electric range or oven, a water heater, a washer and dryer, a dishwasher, more lights and a desktop computer, plus central air or a window AC (at a partial duty) as it fits the house. This is the largest load, and it often needs a big generator.",
+      "include_ids": [
+        "fridge_second",
+        "meat_freezer",
+        "washing_machine",
+        "clothes_dryer_electric",
+        "dishwasher",
+        "electric_range",
+        "water_heater_electric",
+        "central_ac_2ton",
+        "central_ac_3_4ton",
+        "heat_pump",
+        "dehumidifier",
+        "desktop_pc",
+        "game_console",
+        "starlink_standard",
+        "kettle",
+        "pressure_cooker",
+        "hair_dryer",
+        "garage_door",
+        "induction_burner",
+        "air_fryer"
+      ],
+      "include_tags": [],
+      "add_appliances": [
+        {
+          "id": "electric_range"
+        },
+        {
+          "id": "water_heater_electric"
+        },
+        {
+          "id": "washing_machine"
+        },
+        {
+          "id": "clothes_dryer_electric"
+        },
+        {
+          "id": "dishwasher"
+        },
+        {
+          "id": "desktop_pc"
+        },
+        {
+          "id": "led_lights",
+          "qty": 2
+        }
+      ],
+      "hour_multiplier": 1.25,
+      "hour_multiplier_applies_to": "non_essential",
+      "inherits": "comfortable",
+      "wizard_label": "Normal life (live very comfortably)"
+    }
+  },
+  "planner_extra_products": [
+    {
+      "id": "px001",
+      "key": "px001",
+      "name": "Micro-Air EasyStart Flex home AC soft starter",
+      "short_name": "EasyStart Flex",
+      "generic_name": "Air conditioner soft-start kit (central or large home AC, up to 6 tons)",
+      "pick": "Micro-Air EasyStart Flex (ASY-398)",
+      "price": 389.0,
+      "price_status": "listed",
+      "price_checked": "2026-12-05",
+      "best_store": "Micro-Air",
+      "url": "https://www.microair.net/products/easystart-flex-home-ac-soft-starter",
+      "rating": "4.8 (441)",
+      "year_qty": 1,
+      "unit": "each",
+      "notes": "Maker's own listing, $389, in stock on Dec 5, 2026 (ProductSearch). Other sellers listed the same Flex kit from about $354 to $399 the same day. The maker says it can cut start-up current by up to 75%. An HVAC technician should install it on a central AC. We use a 70% surge reduction as a planning figure, then re-check whether your generator can start the unit.",
+      "applies_to": [
+        "central_ac_2ton",
+        "central_ac_3_4ton",
+        "heat_pump",
+        "portable_ac"
+      ],
+      "surge_reduction": 0.7,
+      "source": "https://www.microair.net/products/easystart-flex-home-ac-soft-starter"
+    },
+    {
+      "id": "px002",
+      "key": "px002",
+      "name": "Micro-Air EasyStart Breeze AC soft starter",
+      "short_name": "EasyStart Breeze",
+      "generic_name": "Air conditioner soft-start kit (window or RV AC, up to 18,000 BTU)",
+      "pick": "Micro-Air EasyStart Breeze",
+      "price": 345.0,
+      "price_status": "listed",
+      "price_checked": "2026-12-05",
+      "best_store": "Micro-Air",
+      "url": "https://www.microair.net/products/easystart-breeze-soft-starter",
+      "rating": "4.9 (118)",
+      "year_qty": 1,
+      "unit": "each",
+      "notes": "Maker's own listing, $345, in stock on Dec 5, 2026 (ProductSearch). Battle Born Batteries listed it at $299 the same day. The maker says it can cut start-up current by up to 75%. We use a 70% surge reduction as a planning figure.",
+      "applies_to": [
+        "window_ac_small",
+        "window_ac_10k"
+      ],
+      "surge_reduction": 0.7,
+      "source": "https://www.microair.net/products/easystart-breeze-soft-starter"
+    }
+  ],
+  "wizard": {
+    "note_to_ui": "Answer keys are stable and saved in the household profile and export.json. Existing question keys from shared/questions.json (own_or_rent, climate_priorities, wind_site, panel_brand, budget_monthly_gear, power_already_owned, water_source, has_cpap, cpaps, refrigerated_meds, has_hearing_aids, chicken_count, shared_livestock_with) are reused, not duplicated. New keys all start with power_. power_owned_gear and power_comfort are new; power_owned_generator_w is still accepted as one generator entry.",
+    "intro": "Let's figure out what kind of backup power fits your house. You don't need to know anything about electricity. We'll ask what you want to keep running, and we'll do the math.",
+    "steps": [
+      {
+        "id": "household",
+        "title": "Which house is this for?",
+        "question": "Which household are we planning for?",
+        "type": "select",
+        "answer_keys": [
+          "power_household"
+        ],
+        "options": [
+          "demo"
+        ],
+        "help": "We already know a few things about each house (for example, who uses a CPAP, who has chickens, and the local weather).",
+        "prefill": "from the signed-in household"
+      },
+      {
+        "id": "owned_gear",
+        "title": "What power gear do you already have?",
+        "question": "Check anything you already own: a generator, a power station (a big battery with outlets), solar panels, extra batteries, or fuel. If you know the numbers on the label (watts or watt-hours), add them. If not, we will use a typical size for that type of gear.",
+        "type": "owned_gear_repeater",
+        "answer_keys": [
+          "power_owned_gear"
+        ],
+        "answer_shape": "[{type, running_w?, surge_w?, wh?, w?, qty, fuel?}]. type is an id from owned_gear_types. qty defaults to 1. For fuel_gasoline, qty is gallons; for fuel_propane, qty is pounds (a typical grill cylinder is 20 lb). surge_w is the starting (peak) watts from the generator or station label. All specs are optional; blanks use the type's typical values.",
+        "type_library": "owned_gear_types",
+        "help": "You do not have to fill every box. A 3,500 W on the generator's label is enough. If you already told us the running watts of a generator you own (on the later details screen), we still count that as one generator if you have not listed one here.",
+        "legacy_keys": [
+          "power_owned_generator_w"
+        ]
+      },
+      {
+        "id": "comfort",
+        "title": "How comfortable do you want to be in a blackout?",
+        "question": "This sets how much of the house we plan to keep running, and for how many hours.",
+        "type": "select",
+        "answer_keys": [
+          "power_comfort"
+        ],
+        "options": [
+          {
+            "value": "essentials",
+            "label": "Essentials only",
+            "plain": "Fridge, lights, phones, medical devices, and water if you are on a well."
+          },
+          {
+            "value": "comfortable",
+            "label": "Comfortable",
+            "plain": "The essentials, plus a freezer, a fan or one window AC, a TV, and a way to heat a meal."
+          },
+          {
+            "value": "normal_life",
+            "label": "Normal life (live very comfortably)",
+            "plain": "The comfortable list, plus a range or oven, a water heater, washer and dryer, a dishwasher, more lights and electronics, and central air or a window AC as it fits the house. This is the largest load."
+          }
+        ],
+        "default": "household_defaults[<household>].defaults.power_comfort",
+        "help": "You can still uncheck anything on the next screen. We will also show you what the other two levels would take, so you can compare."
+      },
+      {
+        "id": "appliances",
+        "title": "What do you want to keep running in a blackout?",
+        "question": "Check everything you would want to keep running. We have already checked the ones we suggest for your house. You can uncheck any of them.",
+        "type": "multi_select_grouped",
+        "answer_keys": [
+          "power_appliances"
+        ],
+        "answer_shape": "[{id, qty, hours}] (id from appliances[].id; qty and hours optional)",
+        "group_by": "appliances[].category",
+        "show_fields": [
+          "name",
+          "help"
+        ],
+        "default": "household_defaults[<household>].appliances",
+        "help": "Tip: if you are not sure, start with the fridge, lights, phones and internet. You can add more later. Items marked 'avoid on backup' use a lot of power (electric heat, water heater, dryer) and we will show you cheaper ways to get the same result.",
+        "extra": {
+          "custom_loads": "Let people add 'something else' with a name, watts (look for 'W' on the label, or amps x 120) and hours.",
+          "not_recommended_list": [
+            "electric clothes dryer",
+            "electric range or oven",
+            "electric tank water heater",
+            "electric car charging"
+          ]
+        }
+      },
+      {
+        "id": "hours",
+        "title": "About how many hours a day?",
+        "question": "For each thing you checked, about how many hours a day would it run? (We guessed for you; fridges and freezers turn on and off by themselves, so leave those at 24.)",
+        "type": "per_item_number",
+        "answer_keys": [
+          "power_appliances"
+        ],
+        "answer_shape": "sets hours on each item in power_appliances",
+        "default": "appliances[].default_hours_per_day",
+        "help": "Not sure? Leave our guess. We count a fridge motor as running about one-third of the day."
+      },
+      {
+        "id": "days",
+        "title": "How long a blackout do you want to be ready for?",
+        "question": "How many days should you be able to keep going with no grid power?",
+        "type": "select",
+        "answer_keys": [
+          "power_days_offgrid"
+        ],
+        "options": [
+          {
+            "value": 3,
+            "label": "3 days (a typical storm)"
+          },
+          {
+            "value": 7,
+            "label": "7 days (a bad storm)"
+          },
+          {
+            "value": 14,
+            "label": "14 days (a hurricane or ice storm in the country)"
+          },
+          {
+            "value": 30,
+            "label": "30+ days (be fully self-sufficient)"
+          }
+        ],
+        "default": {
+          "demo": 7
+        },
+        "help": "Longer means more fuel or more solar. 30+ means you make your own power."
+      },
+      {
+        "id": "budget",
+        "title": "What is your budget?",
+        "question": "About how much can you spend on backup power?",
+        "type": "money_and_monthly",
+        "answer_keys": [
+          "power_budget_total",
+          "budget_monthly_gear"
+        ],
+        "help": "Give a total ('about $1,500 all at once') or use the monthly gear budget you already set. We will show what fits and what to buy first.",
+        "default": {
+          "budget_monthly_gear": 350
+        },
+        "adjustable": true
+      },
+      {
+        "id": "own_or_rent",
+        "title": "Do you own or rent?",
+        "question": "Do you own your home, rent it, or live on family land?",
+        "type": "select",
+        "answer_keys": [
+          "own_or_rent"
+        ],
+        "options": [
+          "own",
+          "rent",
+          "family_land",
+          "other"
+        ],
+        "help": "Renters cannot change the home's wiring or roof, so we skip the electrician items for them."
+      },
+      {
+        "id": "fuel",
+        "title": "What kind of fuel would you use?",
+        "question": "For a generator, which fuel are you comfortable storing?",
+        "type": "select",
+        "answer_keys": [
+          "power_fuel_pref"
+        ],
+        "options": [
+          {
+            "value": "either",
+            "label": "Either gas or propane (dual-fuel is the most flexible)"
+          },
+          {
+            "value": "gas",
+            "label": "Gasoline"
+          },
+          {
+            "value": "propane",
+            "label": "Propane"
+          },
+          {
+            "value": "none",
+            "label": "No generator (solar and batteries only)"
+          }
+        ],
+        "default": "either",
+        "help": "Propane stores for years; gasoline must be rotated every 6-12 months. A generator is the only source that works every day in any weather."
+      },
+      {
+        "id": "sun",
+        "title": "Roof or yard sun",
+        "question": "Where could solar panels go, and how much sun do they get?",
+        "type": "select",
+        "answer_keys": [
+          "power_sun_site"
+        ],
+        "options": [
+          {
+            "value": "roof_south_clear",
+            "label": "South-facing roof with no shade (or a clear south-facing yard)"
+          },
+          {
+            "value": "yard_can_aim",
+            "label": "I can carry portable panels and aim them at the sun"
+          },
+          {
+            "value": "partial_shade",
+            "label": "Part of the day in shade"
+          },
+          {
+            "value": "mostly_shade",
+            "label": "Mostly shady (tall trees)"
+          },
+          {
+            "value": "none",
+            "label": "No place for panels"
+          }
+        ],
+        "default": "yard_can_aim",
+        "help": "Panels make power only in direct sun. Winter days are short; we plan for the shortest day."
+      },
+      {
+        "id": "wind",
+        "title": "Wind power (optional)",
+        "question": "How windy is your land, and do you want a small wind turbine in the plan?",
+        "type": "select",
+        "answer_keys": [
+          "wind_site",
+          "wind_avg_mph",
+          "power_use_wind",
+          "power_wind_turbine_w"
+        ],
+        "options": [
+          "open_windy",
+          "some_wind",
+          "sheltered",
+          "unknown"
+        ],
+        "default": {
+          "demo": "sheltered"
+        },
+        "help": "Small wind only pays off where the yearly average wind is about 9 to 10 mph or more. Below that it makes very little, so wind is usually a supplement to solar. If you add a turbine, we count only half of its estimated output and keep your battery and generator sized for calm days."
+      },
+      {
+        "id": "more",
+        "title": "A few more details (optional)",
+        "question": "A few more things help us fit your house.",
+        "type": "form",
+        "answer_keys": [
+          "power_already_owned",
+          "panel_brand",
+          "water_source",
+          "power_cpap_make",
+          "power_owned_generator_w",
+          "power_soft_start_ac"
+        ],
+        "fields": [
+          {
+            "key": "power_already_owned",
+            "question": "Do you already own a generator or solar?",
+            "reuse_question_id": "power_already_owned"
+          },
+          {
+            "key": "panel_brand",
+            "question": "What brand is your electrical panel (breaker box)? The label inside the door tells you.",
+            "reuse_question_id": "panel_brand",
+            "help": "This decides which interlock kit fits."
+          },
+          {
+            "key": "water_source",
+            "question": "Well or city water?",
+            "reuse_question_id": "water_source"
+          },
+          {
+            "key": "power_cpap_make",
+            "question": "What kind of CPAP is it?",
+            "type": "select",
+            "options": [
+              "resmed_airsense_11",
+              "resmed_airsense_10",
+              "resmed_airmini",
+              "philips_dreamstation",
+              "other_or_unknown"
+            ],
+            "show_if": "has_cpap == true"
+          },
+          {
+            "key": "power_owned_generator_w",
+            "question": "If you own a generator, what is its running watts? (see the label)",
+            "type": "number",
+            "show_if": "power_already_owned includes a generator",
+            "help": "Kept for older answers. A number here is treated as one generator if you have not listed one under \"What power gear do you already have?\"."
+          },
+          {
+            "key": "power_soft_start_ac",
+            "question": "Does your central AC have a soft-start kit?",
+            "type": "boolean",
+            "show_if": "a central AC is selected"
+          }
+        ]
+      },
+      {
+        "id": "result",
+        "title": "Your power plan",
+        "type": "result",
+        "calls": "plan(input, planner, powerCatalog)",
+        "shows": [
+          "tier label and one_line",
+          "explain[] sentences",
+          "totals (runningW, surgeW, dailyWh)",
+          "gap{} (what owned gear covers and what is still missing)",
+          "comfort_estimates",
+          "generator size",
+          "battery Wh",
+          "solar W and number of panels",
+          "fuel per day and storage for the days chosen",
+          "shopping_list with prices and buy-link lookups by product id",
+          "all_weather",
+          "safety and maintenance"
+        ]
+      }
+    ],
+    "save_to_answers": "The answer keys listed under each step. Save under the household's answers (same shape as answers.json: { answers: { power_household, power_appliances, power_days_offgrid, power_budget_total, ... } })."
+  },
+  "household_defaults": {
+    "demo": {
+      "who": "the demo household (3) and Buddy, the example dog. City or well water unknown. No CPAP or hearing aids.",
+      "appliances": [
+        {
+          "id": "fridge"
+        },
+        {
+          "id": "chest_freezer"
+        },
+        {
+          "id": "led_lights"
+        },
+        {
+          "id": "phones"
+        },
+        {
+          "id": "router_modem"
+        },
+        {
+          "id": "laptop"
+        },
+        {
+          "id": "tv"
+        },
+        {
+          "id": "baby_monitor"
+        },
+        {
+          "id": "furnace_blower_half"
+        },
+        {
+          "id": "box_fan"
+        },
+        {
+          "id": "microwave"
+        },
+        {
+          "id": "coffee_maker"
+        }
+      ],
+      "suggested_extra": [
+        "well_pump_half (only if you have a well)",
+        "electric_blanket (adults)",
+        "meat_freezer (if you stock hunted or garden food)"
+      ],
+      "notes": [
+        "No CPAP at this house, so no medical overlay is pre-checked.",
+        "The child is 3: keep the night-light/monitor and a low-power entertainment option (tablet).",
+        "Buddy is cold-sensitive in winter: warm bed and coat, not a plug-in heater on the generator.",
+        "Furnace blower is pre-checked as a suggestion; remove it if you heat with wood or propane stoves only."
+      ],
+      "defaults": {
+        "power_days_offgrid": 7,
+        "budget_monthly_gear": 350,
+        "wind_site": "sheltered",
+        "climate_priorities": "both",
+        "power_comfort": "comfortable"
+      },
+      "comfort_add": {
+        "normal_life": [
+          {
+            "id": "central_ac_2ton",
+            "hours": 6
+          }
+        ]
+      }
+    }
+  },
+  "glossary": [
+    {
+      "term": "Watt (W)",
+      "plain": "How fast something uses power at one moment. A 60 W bulb uses 60 watts while it is on."
+    },
+    {
+      "term": "Watt-hour (Wh) and kilowatt-hour (kWh)",
+      "plain": "How much power something uses over time: watts x hours. 1,000 Wh = 1 kWh = a 1,000 W microwave running for one hour. Batteries are sold in watt-hours."
+    },
+    {
+      "term": "Running watts and surge (starting) watts",
+      "plain": "Anything with a motor (fridge, well pump, AC, washer) needs an extra jolt for 2-3 seconds to start. The jolt is the surge. A generator must be big enough for the running watts plus the biggest single jolt."
+    },
+    {
+      "term": "Peak sun hours",
+      "plain": "A way to count sunshine: 4 peak sun hours means the day gave as much sun as 4 hours of full noon sun. Winter has the fewest."
+    },
+    {
+      "term": "Power station (solar generator)",
+      "plain": "A big rechargeable battery with wall outlets. Quiet and safe indoors. Charges from the sun, the wall or the car."
+    },
+    {
+      "term": "Inverter generator",
+      "plain": "A quiet, small gas or propane engine that makes clean power safe for electronics. Gets better fuel mileage at light loads."
+    },
+    {
+      "term": "Dual-fuel",
+      "plain": "A generator that runs on either gasoline or propane."
+    },
+    {
+      "term": "Transfer switch / interlock",
+      "plain": "A safe, code-approved way to connect a generator to your breaker box so it can power chosen circuits. An electrician installs it. It stops power from going back out onto the street (backfeeding)."
+    },
+    {
+      "term": "Backfeeding",
+      "plain": "Plugging a generator into a wall outlet with a homemade cord. It is dangerous and can kill lineworkers or start a fire. Never do it."
+    },
+    {
+      "term": "LiFePO4",
+      "plain": "A kind of lithium battery that lasts for thousands of recharges and is safer than older lithium types."
+    },
+    {
+      "term": "Depth of discharge",
+      "plain": "How much of a battery you use before recharging. Using 80% of a LiFePO4 battery is a safe planning number."
+    },
+    {
+      "term": "CO (carbon monoxide)",
+      "plain": "A deadly gas with no smell, made by generators and gas heaters. Run generators outdoors, 20 ft from the house, and have CO alarms."
+    },
+    {
+      "term": "Soft start",
+      "plain": "A small part an HVAC technician adds to an air conditioner so it does not need such a big jolt to start."
+    }
+  ],
+  "caveats": [
+    "All wattages are typical ranges from maker charts and DOE/ENERGY STAR style references, not measurements of your equipment. Check the label on your own appliance; amps x volts = watts.",
+    "Several values were read through third-party compilations of the DOE, Generac, Honda, Champion and Virginia Tech charts (marked in sources[].verified in power-planner.extras.json) because the original pages blocked automatic fetching. Appliances with confidence 'low' are estimates.",
+    "Peak sun hours come from nearby cities with published monthly data (for example Greensboro NC, Roanoke VA and southeast Texas). Use NREL PVWatts with the exact address to refine.",
+    "Cloudy-day output (15%), bad-weather share (35%), fuel Wh per gallon and the wind capacity factors are PLANNING ASSUMPTIONS, not measurements.",
+    "Generator running watts for the Champion 3,500 W dual-fuel, the WEN 4,500 W dual-fuel inverter, and the Champion 7,500 W dual-fuel (propane rating) are estimates from the maker's headline numbers; confirm on the label before buying.",
+    "Product prices are from shared/power.json (Dec 4, 2026), before shipping, tax and electrician labor.",
+    "Whole-home Tier D systems (fixed panels, 10-30 kWh battery banks) need an installer quote: the catalog only prices portable-size parts.",
+    "Nothing here is wiring advice. A licensed electrician must install any interlock, transfer switch or inlet, and decide on permits. Never backfeed a house panel through an outlet.",
+    "Oxygen concentrators and other life-support devices need a plan from the equipment supplier and doctor; a generator alone is not a safe plan.",
+    "shared/power.json has no soft-start kit. Two Micro-Air kits are listed with the planner, priced from the maker on Dec 5, 2026 (EasyStart Flex $389, EasyStart Breeze $345). A 70% surge reduction is a planning figure from the maker's \"up to 75%\" claim, not a measurement of your AC.",
+    "Fuel use figures for the kinds of gear you can say you already own are typical mid-load values for each class, not measurements of a household's machine. Read the manual."
+  ],
+  "wind_turbines": [
+    {
+      "id": "w400",
+      "label": "400 W, 12 V",
+      "rated_w": 400,
+      "volts": 12,
+      "rotor_ft": 3.8,
+      "kit_id": "pw090",
+      "plain": "Smallest and cheapest. About a phone-and-lights supplement."
+    },
+    {
+      "id": "w800",
+      "label": "800 W, 24 V",
+      "rated_w": 800,
+      "volts": 24,
+      "rotor_ft": 4.6,
+      "kit_id": "pw143",
+      "plain": "Mid size. 24 V is better for longer wire runs."
+    },
+    {
+      "id": "w1500",
+      "label": "1.5 kW, 48 V",
+      "rated_w": 1500,
+      "volts": 48,
+      "rotor_ft": 6.9,
+      "kit_id": "pw144",
+      "plain": "Biggest small turbine. Only worth it where the average wind is 10 mph or more."
+    }
+  ]
+}

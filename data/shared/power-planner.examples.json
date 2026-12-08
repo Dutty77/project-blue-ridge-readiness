@@ -1,0 +1,383 @@
+[
+  {
+    "label": "EXAMPLE ONLY (not a real household): renter with a small apartment, phones, lights, CPAP and a fan",
+    "expected_tier": "A",
+    "input": {
+      "household": "demo",
+      "appliances": [
+        {
+          "id": "cpap_dry"
+        },
+        {
+          "id": "led_lights"
+        },
+        {
+          "id": "phones"
+        },
+        {
+          "id": "router_modem"
+        },
+        {
+          "id": "box_fan",
+          "hours": 6
+        }
+      ],
+      "days_offgrid": 3,
+      "own_or_rent": "rent",
+      "fuel_pref": "none",
+      "sun_site": "yard_can_aim",
+      "wind_site": "sheltered",
+      "climate_priorities": "both",
+      "cpap_make": "resmed_airsense_11",
+      "budget_total": 800
+    }
+  },
+  {
+    "label": "EXAMPLE ONLY: example winter ice storm, city water, fridge + freezer + furnace fan, 7 days (a stand-in, not a real household's answers)",
+    "expected_tier": "C",
+    "input": {
+      "household": "demo",
+      "appliances": [
+        "fridge",
+        "chest_freezer",
+        "led_lights",
+        "phones",
+        "router_modem",
+        "laptop",
+        "tv",
+        "baby_monitor",
+        "furnace_blower_half",
+        "microwave",
+        "coffee_maker"
+      ],
+      "days_offgrid": 7,
+      "own_or_rent": "own",
+      "fuel_pref": "either",
+      "sun_site": "yard_can_aim",
+      "wind_site": "sheltered",
+      "climate_priorities": "cold",
+      "panel_brand": "unknown",
+      "budget_monthly_gear": 350
+    }
+  },
+  {
+    "label": "EXAMPLE ONLY: example home on a well with one CPAP (battery-only option), hearing aids and the coop waterer, 7 days",
+    "expected_tier": "C",
+    "input": {
+      "household": "demo",
+      "appliances": [
+        "cpap_dry",
+        "hearing_aid_charger",
+        "fridge",
+        "chest_freezer",
+        "led_lights",
+        "phones",
+        "router_modem",
+        "well_pump_half",
+        "furnace_blower_half",
+        "coop_waterer",
+        "microwave"
+      ],
+      "days_offgrid": 7,
+      "own_or_rent": "own",
+      "fuel_pref": "either",
+      "sun_site": "yard_can_aim",
+      "wind_site": "unknown",
+      "climate_priorities": "cold",
+      "panel_brand": "square_d",
+      "cpap_make": "other_or_unknown"
+    }
+  },
+  {
+    "label": "EXAMPLE ONLY: example hurricane week, one window AC and fans, fridge, sump pump",
+    "expected_tier": "C",
+    "input": {
+      "household": "demo",
+      "appliances": [
+        {
+          "id": "fridge"
+        },
+        {
+          "id": "chest_freezer"
+        },
+        {
+          "id": "led_lights"
+        },
+        {
+          "id": "phones"
+        },
+        {
+          "id": "router_modem"
+        },
+        {
+          "id": "tv"
+        },
+        {
+          "id": "window_ac_10k"
+        },
+        {
+          "id": "box_fan",
+          "qty": 2
+        },
+        {
+          "id": "sump_pump"
+        },
+        {
+          "id": "microwave"
+        }
+      ],
+      "days_offgrid": 7,
+      "own_or_rent": "own",
+      "fuel_pref": "propane",
+      "sun_site": "yard_can_aim",
+      "wind_site": "sheltered",
+      "climate_priorities": "hot",
+      "panel_brand": "siemens",
+      "budget_total": 3000
+    }
+  },
+  {
+    "label": "EXAMPLE ONLY: fridge-and-basics home (no pump, heat or AC) that wants a quiet solar setup, 7 days",
+    "expected_tier": "B",
+    "input": {
+      "household": "demo",
+      "appliances": [
+        "fridge",
+        "led_lights",
+        "phones",
+        "router_modem",
+        "laptop",
+        "box_fan",
+        "cpap_dry"
+      ],
+      "days_offgrid": 7,
+      "own_or_rent": "own",
+      "fuel_pref": "either",
+      "sun_site": "roof_south_clear",
+      "wind_site": "unknown",
+      "climate_priorities": "both",
+      "cpap_make": "resmed_airsense_10"
+    }
+  },
+  {
+    "label": "EXAMPLE ONLY: homestead aiming for 30+ days self-sufficiency with well, freezers, wood-stove house, open windy ridge",
+    "expected_tier": "D",
+    "input": {
+      "household": "demo",
+      "appliances": [
+        "cpap_dry",
+        "fridge",
+        "chest_freezer",
+        "meat_freezer",
+        "led_lights",
+        "phones",
+        "router_modem",
+        "laptop",
+        "well_pump_half",
+        "washing_machine",
+        "coop_waterer",
+        "box_fan",
+        "microwave"
+      ],
+      "days_offgrid": 30,
+      "own_or_rent": "family_land",
+      "fuel_pref": "either",
+      "sun_site": "roof_south_clear",
+      "wind_site": "open_windy",
+      "climate_priorities": "both",
+      "panel_brand": "square_d",
+      "cpap_make": "resmed_airsense_11",
+      "budget_total": 6000
+    }
+  },
+  {
+    "id": "owned_covers_all",
+    "group": "owned_gear",
+    "label": "EXAMPLE ONLY: owned 7,500 W dual-fuel generator with a full propane stock covers fridge, lights, furnace and a well pump",
+    "expected_tier": "C",
+    "input": {
+      "household": "demo",
+      "appliances": [
+        "fridge",
+        "led_lights",
+        "phones",
+        "router_modem",
+        "furnace_blower_half",
+        "well_pump_half"
+      ],
+      "days_offgrid": 7,
+      "own_or_rent": "own",
+      "fuel_pref": "propane",
+      "sun_site": "yard_can_aim",
+      "climate_priorities": "cold",
+      "panel_brand": "square_d",
+      "power_owned_gear": [
+        {
+          "type": "generator_dual_fuel",
+          "running_w": 7500,
+          "surge_w": 9375,
+          "qty": 1,
+          "fuel": "either"
+        },
+        {
+          "type": "fuel_propane",
+          "qty": 200
+        }
+      ]
+    }
+  },
+  {
+    "id": "owned_surge_only_ac",
+    "group": "owned_gear",
+    "label": "EXAMPLE ONLY: owned 2,500 W inverter covers running watts but not a window AC's startup (surge-only gap)",
+    "expected_tier": "C",
+    "input": {
+      "household": "demo",
+      "appliances": [
+        "fridge",
+        "led_lights",
+        "phones",
+        "window_ac_10k"
+      ],
+      "days_offgrid": 3,
+      "own_or_rent": "own",
+      "fuel_pref": "gas",
+      "sun_site": "yard_can_aim",
+      "climate_priorities": "hot",
+      "power_owned_gear": [
+        {
+          "type": "generator_inverter",
+          "running_w": 1850,
+          "surge_w": 2500,
+          "qty": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "owned_fuel_short",
+    "group": "owned_gear",
+    "label": "EXAMPLE ONLY: owned 7,500 W generator covers the electrical load, but 2 gallons of gasoline will not last 7 days",
+    "expected_tier": "C",
+    "input": {
+      "household": "demo",
+      "appliances": [
+        "fridge",
+        "chest_freezer",
+        "led_lights",
+        "phones",
+        "router_modem",
+        "furnace_blower_half",
+        "microwave"
+      ],
+      "days_offgrid": 7,
+      "own_or_rent": "own",
+      "fuel_pref": "gas",
+      "sun_site": "yard_can_aim",
+      "climate_priorities": "cold",
+      "power_owned_gear": [
+        {
+          "type": "generator_dual_fuel",
+          "running_w": 7500,
+          "surge_w": 9375,
+          "qty": 1,
+          "fuel": "gasoline"
+        },
+        {
+          "type": "fuel_gasoline",
+          "qty": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "owned_station_solar_essentials_not_comfortable",
+    "group": "owned_gear",
+    "label": "EXAMPLE ONLY: owned 2 kWh station plus 800 W of solar covers essentials but not the comfortable level",
+    "expected_tier": "C",
+    "input": {
+      "household": "demo",
+      "appliances": [
+        "fridge",
+        "led_lights",
+        "phones",
+        "router_modem",
+        "chest_freezer",
+        "tv",
+        "laptop",
+        "microwave",
+        "box_fan"
+      ],
+      "power_comfort": "comfortable",
+      "days_offgrid": 7,
+      "own_or_rent": "own",
+      "fuel_pref": "none",
+      "sun_site": "yard_can_aim",
+      "climate_priorities": "cold",
+      "power_owned_gear": [
+        {
+          "type": "power_station",
+          "wh": 2000,
+          "w": 1500,
+          "surge_w": 3000,
+          "qty": 1
+        },
+        {
+          "type": "solar_panel",
+          "w": 800,
+          "qty": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "owned_legacy_watts",
+    "group": "owned_gear",
+    "label": "EXAMPLE ONLY: legacy power_owned_generator_w only (7,500 running watts), fridge and lights",
+    "expected_tier": "B",
+    "input": {
+      "household": "demo",
+      "appliances": [
+        "fridge",
+        "led_lights",
+        "phones",
+        "router_modem"
+      ],
+      "days_offgrid": 3,
+      "own_or_rent": "own",
+      "fuel_pref": "either",
+      "sun_site": "yard_can_aim",
+      "power_owned_generator_w": 7500
+    }
+  },
+  {
+    "id": "owned_three_comforts",
+    "group": "owned_gear",
+    "label": "EXAMPLE ONLY: one example household compared at all three comfort levels",
+    "expected_tier": "C",
+    "input": {
+      "household": "demo",
+      "appliances": [
+        "fridge",
+        "chest_freezer",
+        "led_lights",
+        "phones",
+        "router_modem",
+        "laptop",
+        "tv",
+        "window_ac_10k",
+        "box_fan",
+        "ceiling_fan",
+        "sump_pump",
+        "microwave",
+        "coffee_maker",
+        "washing_machine"
+      ],
+      "days_offgrid": 7,
+      "own_or_rent": "own",
+      "fuel_pref": "propane",
+      "sun_site": "yard_can_aim",
+      "climate_priorities": "hot"
+    }
+  }
+]

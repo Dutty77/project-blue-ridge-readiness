@@ -1,0 +1,19 @@
+{
+  "households": [
+    {
+      "id": "demo",
+      "name": "Demo Household",
+      "place": "Example Town, USA",
+      "people": "Two adults and one young child (example only)",
+      "pets": "One dog, about 40 lb (example only)",
+      "hasDog": true,
+      "code": "demo-join-code",
+      "readToken": "demo-read-token-not-a-secret",
+      "storesHeading": "# Stores",
+      "foodBudget": 50,
+      "healthBudget": 50,
+      "gearBudget": null,
+      "relation": "Example household"
+    }
+  ]
+}

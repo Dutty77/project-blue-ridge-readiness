@@ -1,0 +1,2804 @@
+{
+ "version": 1,
+ "note": "Small list-item thumbnails. Each file is a 112x112 WebP cropped and resized from a free-licensed photo. Many items share one picture; rules match the item name. Items with no picture get a category icon.",
+ "generated": "2026-12-06",
+ "sizePx": 112,
+ "images": {
+  "beehive": {
+   "file": "beehive.webp",
+   "title": "Wooden bee hives",
+   "by": "Unknown",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.rawpixel.com/image/6042441/wooden-bee-hives-free-public-domain-cc0-photo",
+   "origin": "Openverse"
+  },
+  "honey": {
+   "file": "honey.webp",
+   "title": "Small Honey Jar with Honeycomb",
+   "by": "Alabama Extension",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.flickr.com/photos/184594136@N08/51330638681",
+   "origin": "Openverse"
+  },
+  "hens": {
+   "file": "hens.webp",
+   "title": "Flock Free-range Chickens Small Farm",
+   "by": "Unknown",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.rawpixel.com/image/6075628/flock-free-range-chickens-small-farm",
+   "origin": "Openverse"
+  },
+  "egg": {
+   "file": "egg.webp",
+   "title": "6-Pack-Chicken-Eggs",
+   "by": "Evan-Amos",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/36734840",
+   "origin": "Wikimedia Commons"
+  },
+  "hay": {
+   "file": "hay.webp",
+   "title": "Round straw bales in Bavaria -02",
+   "by": "High Contrast",
+   "license": "CC BY 3.0 de",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/de/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/30162089",
+   "origin": "Wikimedia Commons"
+  },
+  "fence": {
+   "file": "fence.webp",
+   "title": "Electric Fence",
+   "by": "tjmills1520",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "page": "https://www.flickr.com/photos/154752783@N05/51456256464",
+   "origin": "Openverse"
+  },
+  "mason-jars": {
+   "file": "mason-jars.webp",
+   "title": "Mason Jar with Screw Top",
+   "by": "Dwight Burdette",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/19339149",
+   "origin": "Wikimedia Commons"
+  },
+  "pressure-canner": {
+   "file": "pressure-canner.webp",
+   "title": "Pressure Canner",
+   "by": "Alabama Extension",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.flickr.com/photos/184594136@N08/55166455553",
+   "origin": "Openverse"
+  },
+  "vacuum-sealer": {
+   "file": "vacuum-sealer.webp",
+   "title": "Vacuum sealer with food sealed on wooden table and rolls of plastic for sealing",
+   "by": "Your Best Digs",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/79004718",
+   "origin": "Wikimedia Commons"
+  },
+  "freezer": {
+   "file": "freezer.webp",
+   "title": "US Domestic Refrigerator - Frigidaire",
+   "by": "Infrogmation of New Orleans",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/84039767",
+   "origin": "Wikimedia Commons"
+  },
+  "dehydrator": {
+   "file": "dehydrator.webp",
+   "title": "dehydrator - 1",
+   "by": "thorsonm",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "page": "https://www.flickr.com/photos/197476668@N08/52623705905",
+   "origin": "Openverse"
+  },
+  "beef": {
+   "file": "beef.webp",
+   "title": "Free raw beef steak fillet",
+   "by": "Unknown",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.rawpixel.com/image/5927080/photo-image-public-domain-food-free",
+   "origin": "Openverse"
+  },
+  "pork": {
+   "file": "pork.webp",
+   "title": "HK food ingredient red meat frozen pork chop raw butt steak October 2021 SS2 013",
+   "by": "Presixlla MOON",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/111267415",
+   "origin": "Wikimedia Commons"
+  },
+  "chicken-meat": {
+   "file": "chicken-meat.webp",
+   "title": "Raw chicken slices",
+   "by": "kakyusei",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/140639168",
+   "origin": "Wikimedia Commons"
+  },
+  "venison": {
+   "file": "venison.webp",
+   "title": "Deer Animal",
+   "by": "World Wildlife",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://stocksnap.io/photo/deer-animal-3CD9AYCGJZ",
+   "origin": "Openverse"
+  },
+  "fish": {
+   "file": "fish.webp",
+   "title": "Fillet of salmon with asparagus",
+   "by": "f097653195017",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "page": "https://www.flickr.com/photos/193562395@N02/51340328553",
+   "origin": "Openverse"
+  },
+  "jerky": {
+   "file": "jerky.webp",
+   "title": "Beef-jerky",
+   "by": "Severein",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/13254916",
+   "origin": "Wikimedia Commons"
+  },
+  "canned-tuna": {
+   "file": "canned-tuna.webp",
+   "title": "Tuna can (2)",
+   "by": "I would appreciate being notified if you use my work outside Wikimedia.\nDo not c",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/10505184",
+   "origin": "Wikimedia Commons"
+  },
+  "canned-soup": {
+   "file": "canned-soup.webp",
+   "title": "Campbells condensed soup ampsterdam",
+   "by": "SpanishSnake",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/63989711",
+   "origin": "Wikimedia Commons"
+  },
+  "canned-fruit": {
+   "file": "canned-fruit.webp",
+   "title": "Canned peach halves (3076484663)",
+   "by": "Josefine Stenudd from Gothenburg, Sweden",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/35778997",
+   "origin": "Wikimedia Commons"
+  },
+  "applesauce": {
+   "file": "applesauce.webp",
+   "title": "Apple-sauce-544676",
+   "by": "Taken",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/58200324",
+   "origin": "Wikimedia Commons"
+  },
+  "canned-veg": {
+   "file": "canned-veg.webp",
+   "title": "Canned green beans cooling on rack",
+   "by": "Nutrition, Food Safety &amp; Health",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/100901246",
+   "origin": "Wikimedia Commons"
+  },
+  "rice": {
+   "file": "rice.webp",
+   "title": "Free uncooked rice grain mat",
+   "by": "Unknown",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.rawpixel.com/image/5922922/photo-image-public-domain-food-free",
+   "origin": "Openverse"
+  },
+  "dry-beans": {
+   "file": "dry-beans.webp",
+   "title": "Mixture of beans (small red, cannellini, pinto, roman, red kidney, black), peas (blackeye, yellow split), and ",
+   "by": "Bean appreciator",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/155924874",
+   "origin": "Wikimedia Commons"
+  },
+  "flour": {
+   "file": "flour.webp",
+   "title": "A Bag of Wheat Flour",
+   "by": "Uthman salma",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/203703931",
+   "origin": "Wikimedia Commons"
+  },
+  "oats": {
+   "file": "oats.webp",
+   "title": "Rolled oats 2",
+   "by": "Yonygg",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/48539164",
+   "origin": "Wikimedia Commons"
+  },
+  "wheat": {
+   "file": "wheat.webp",
+   "title": "Light Wheat",
+   "by": "Travel Photographer",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://stocksnap.io/photo/light-wheat-YQ7MCGXGWT",
+   "origin": "Openverse"
+  },
+  "sugar": {
+   "file": "sugar.webp",
+   "title": "Sugar 2xmacro",
+   "by": "Lauri Andler (Phantom)",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/863388",
+   "origin": "Wikimedia Commons"
+  },
+  "salt": {
+   "file": "salt.webp",
+   "title": "Fleur de Sel salt crystals",
+   "by": "Musicaloris",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "page": "https://www.flickr.com/photos/125008237@N07/54273700917",
+   "origin": "Openverse"
+  },
+  "peanut-butter": {
+   "file": "peanut-butter.webp",
+   "title": "Peanut butter 14juni09 001",
+   "by": "Penarc",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/7022682",
+   "origin": "Wikimedia Commons"
+  },
+  "nuts": {
+   "file": "nuts.webp",
+   "title": "Fancy raw mixed nuts macro",
+   "by": "Sage Ross",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/30392736",
+   "origin": "Wikimedia Commons"
+  },
+  "oil": {
+   "file": "oil.webp",
+   "title": "HK SYP \u897f\u71df\u76e4 Sai Ying Pun \u7b2c\u4e8c\u8857 Second Street \u7e09\u57ce\u5cf0 Island Crest shop Market Place Supermarket oliver oil August 202",
+   "by": "Hooetbn Reecso Koewmn",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/93063082",
+   "origin": "Wikimedia Commons"
+  },
+  "coffee": {
+   "file": "coffee.webp",
+   "title": "Roasted coffee beans",
+   "by": "MarkSweep",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/41936",
+   "origin": "Wikimedia Commons"
+  },
+  "tea": {
+   "file": "tea.webp",
+   "title": "Teacup with Tealeaves on Wooden Table",
+   "by": "Apoc2400",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/5597597",
+   "origin": "Wikimedia Commons"
+  },
+  "milk": {
+   "file": "milk.webp",
+   "title": "Abbotts Glass Milk Bottles 1920s-1960s",
+   "by": "Bruce C. Cooper (image)",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/109303148",
+   "origin": "Wikimedia Commons"
+  },
+  "cheese": {
+   "file": "cheese.webp",
+   "title": "Block of Ayrshire cheese",
+   "by": "AchilleT",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/2139500",
+   "origin": "Wikimedia Commons"
+  },
+  "spices": {
+   "file": "spices.webp",
+   "title": "Vintage Griffiths Spice Set",
+   "by": "Gabe Angel",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/3019024",
+   "origin": "Wikimedia Commons"
+  },
+  "baking-soda": {
+   "file": "baking-soda.webp",
+   "title": "Baking Soda",
+   "by": "ajay_suresh",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "page": "https://www.flickr.com/photos/83136374@N05/51839553268",
+   "origin": "Openverse"
+  },
+  "potatoes": {
+   "file": "potatoes.webp",
+   "title": "Potato Purple Rain",
+   "by": "conall..",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "page": "https://www.flickr.com/photos/16176711@N02/52505635982",
+   "origin": "Openverse"
+  },
+  "onions": {
+   "file": "onions.webp",
+   "title": "Liat Portal for Foodie Disorder - Onions and Garlic from San Francisco Farmers Market",
+   "by": "HaJunkiyada",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/182662126",
+   "origin": "Wikimedia Commons"
+  },
+  "dried-fruit": {
+   "file": "dried-fruit.webp",
+   "title": "Red toffee raisins",
+   "by": "Fumikas Sagisavas",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/151039974",
+   "origin": "Wikimedia Commons"
+  },
+  "juice": {
+   "file": "juice.webp",
+   "title": "Juice in a glass bottle on a table with an open book and a camera nearby",
+   "by": "Shixart1985",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/199033744",
+   "origin": "Wikimedia Commons"
+  },
+  "water-jug": {
+   "file": "water-jug.webp",
+   "title": "jerrynologo - 1",
+   "by": "thorsonm",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "page": "https://www.flickr.com/photos/197476668@N08/52639107151",
+   "origin": "Openverse"
+  },
+  "water-filter": {
+   "file": "water-filter.webp",
+   "title": "Water Filter",
+   "by": "bellemarematt",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "page": "https://www.flickr.com/photos/42595976@N06/52587645144",
+   "origin": "Openverse"
+  },
+  "candy": {
+   "file": "candy.webp",
+   "title": "Jolly Rancher sugar-free hard candies",
+   "by": "James St. John",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "page": "https://www.flickr.com/photos/47445767@N05/54556654544",
+   "origin": "Openverse"
+  },
+  "dog-food": {
+   "file": "dog-food.webp",
+   "title": "Dog Food Difference?",
+   "by": "cogdogblog",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.flickr.com/photos/37996646802@N01/55174267871",
+   "origin": "Openverse"
+  },
+  "cat-food": {
+   "file": "cat-food.webp",
+   "title": "Cat eating wet plant-based cat food",
+   "by": "Jay KapLon",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/178346959",
+   "origin": "Wikimedia Commons"
+  },
+  "pet-carrier": {
+   "file": "pet-carrier.webp",
+   "title": "Dogtainers Pet Transport Clipper Cat Cage Plastic Travel Crate Labelled",
+   "by": "Chachacha369",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/9766365",
+   "origin": "Wikimedia Commons"
+  },
+  "first-aid": {
+   "file": "first-aid.webp",
+   "title": "Erste Hilfe 003 2026 02 17",
+   "by": "Friedrich Haag",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/184499576",
+   "origin": "Wikimedia Commons"
+  },
+  "bandages": {
+   "file": "bandages.webp",
+   "title": "Pl\u00e5ster - Adhesive bandage - 2025",
+   "by": "Foto: Jonn Leffmann",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/168433899",
+   "origin": "Wikimedia Commons"
+  },
+  "medicine": {
+   "file": "medicine.webp",
+   "title": "Gfp-medicine-container-and-medicine-tablet",
+   "by": "Yinan Chen",
+   "license": "Public Domain",
+   "licenseUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/33633622",
+   "origin": "Wikimedia Commons"
+  },
+  "thermometer": {
+   "file": "thermometer.webp",
+   "title": "Digital Thermometer",
+   "by": "Srini297",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/113356808",
+   "origin": "Wikimedia Commons"
+  },
+  "masks": {
+   "file": "masks.webp",
+   "title": "Surgical Face Masks used in Hospitals",
+   "by": "https://www.nursetogether.com/",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/89016610",
+   "origin": "Wikimedia Commons"
+  },
+  "gloves-nitrile": {
+   "file": "gloves-nitrile.webp",
+   "title": "Disposable nitrile glove",
+   "by": "Unknown",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/146166",
+   "origin": "Wikimedia Commons"
+  },
+  "sanitizer": {
+   "file": "sanitizer.webp",
+   "title": "Hand sanitizer bottle",
+   "by": "Wikibantu",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/89978079",
+   "origin": "Wikimedia Commons"
+  },
+  "soap": {
+   "file": "soap.webp",
+   "title": "Bars of pure Marseille and Aleppo soap, 2024",
+   "by": "DimiTalen",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/151576471",
+   "origin": "Wikimedia Commons"
+  },
+  "toothbrush": {
+   "file": "toothbrush.webp",
+   "title": "Toothbrush Toothpaste",
+   "by": "WDnet Studio",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://stocksnap.io/photo/toothbrush-toothpaste-UD9953XS1H",
+   "origin": "Openverse"
+  },
+  "toilet-paper": {
+   "file": "toilet-paper.webp",
+   "title": "Toilet paper roll",
+   "by": "Cmann999",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/95105260",
+   "origin": "Wikimedia Commons"
+  },
+  "feminine": {
+   "file": "feminine.webp",
+   "title": "Set-feminine-hygiene-products-menstruation-days-sanitary-pads-tampons-menstrual-cup-pants 168129-1797",
+   "by": "Khilolakhon",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/122829932",
+   "origin": "Wikimedia Commons"
+  },
+  "diapers": {
+   "file": "diapers.webp",
+   "title": "Cloth diaper3",
+   "by": "Ossi Mauno",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/1105943",
+   "origin": "Wikimedia Commons"
+  },
+  "bug-spray": {
+   "file": "bug-spray.webp",
+   "title": "OFF! is an insect repellent",
+   "by": "Tinton5",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/15354770",
+   "origin": "Wikimedia Commons"
+  },
+  "glasses": {
+   "file": "glasses.webp",
+   "title": "Stylish black eyeglasses resting on a wooden desk in a cozy interior during daylight hours",
+   "by": "Shixart1985",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/187475236",
+   "origin": "Wikimedia Commons"
+  },
+  "hearing-aid": {
+   "file": "hearing-aid.webp",
+   "title": "Coin-cells",
+   "by": "Gerhard H Wrodnigg",
+   "license": "CC BY-SA 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/542636",
+   "origin": "Wikimedia Commons"
+  },
+  "cpap": {
+   "file": "cpap.webp",
+   "title": "CPAP-mirage-quatro-full-face-mask",
+   "by": "Zboralski",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/28930740",
+   "origin": "Wikimedia Commons"
+  },
+  "oxygen": {
+   "file": "oxygen.webp",
+   "title": "Portable Oxygen Concentrator by Inogen",
+   "by": "Oxystore",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/49214935",
+   "origin": "Wikimedia Commons"
+  },
+  "bp-monitor": {
+   "file": "bp-monitor.webp",
+   "title": "2020 Sfigmomanometr elektroniczny",
+   "by": "Jacek Halicki",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/93172820",
+   "origin": "Wikimedia Commons"
+  },
+  "flashlight": {
+   "file": "flashlight.webp",
+   "title": "3x AA to D battery converter, MY DAY vintage flashlight, Sofirn SP36 flashlight",
+   "by": "Francis Flinch",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/90186971",
+   "origin": "Wikimedia Commons"
+  },
+  "batteries": {
+   "file": "batteries.webp",
+   "title": "Golden Power Power Plus AA alkaline batteries",
+   "by": "Multicherry",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/132219783",
+   "origin": "Wikimedia Commons"
+  },
+  "radio": {
+   "file": "radio.webp",
+   "title": "Hand Crank Radio",
+   "by": "cogdogblog",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.flickr.com/photos/37996646802@N01/55538619024",
+   "origin": "Openverse"
+  },
+  "lantern": {
+   "file": "lantern.webp",
+   "title": "Enbrighten LED Camping Lantern",
+   "by": "TaurusEmerald",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/195199519",
+   "origin": "Wikimedia Commons"
+  },
+  "candles": {
+   "file": "candles.webp",
+   "title": "Candle orange",
+   "by": "Akkbula",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/183744650",
+   "origin": "Wikimedia Commons"
+  },
+  "matches": {
+   "file": "matches.webp",
+   "title": "Safety matches Independence",
+   "by": "Agnat",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/95649991",
+   "origin": "Wikimedia Commons"
+  },
+  "tent": {
+   "file": "tent.webp",
+   "title": "26 Many Camping Tents On Campground",
+   "by": "The Fun Chronicles",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.flickr.com/photos/196406308@N04/52329677082",
+   "origin": "Openverse"
+  },
+  "sleeping-bag": {
+   "file": "sleeping-bag.webp",
+   "title": "Mummy bag",
+   "by": "Smack (talk)",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/1078412",
+   "origin": "Wikimedia Commons"
+  },
+  "blanket": {
+   "file": "blanket.webp",
+   "title": "Plaid Fabric",
+   "by": "Seacoast Sage",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://stocksnap.io/photo/plaid-fabric-NGJT5MY0VE",
+   "origin": "Openverse"
+  },
+  "mylar-blanket": {
+   "file": "mylar-blanket.webp",
+   "title": "Emergency blanket 20110709",
+   "by": "Tobosha",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/15744846",
+   "origin": "Wikimedia Commons"
+  },
+  "rope": {
+   "file": "rope.webp",
+   "title": "paracord bracelet",
+   "by": "Carriagehouse2011",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "page": "https://www.flickr.com/photos/87866532@N04/8077054565",
+   "origin": "Openverse"
+  },
+  "knife": {
+   "file": "knife.webp",
+   "title": "William Hell Bowie Knife",
+   "by": "Tiny Home Nomad",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/88912911",
+   "origin": "Wikimedia Commons"
+  },
+  "multitool": {
+   "file": "multitool.webp",
+   "title": "Gerber suspension pliers",
+   "by": "Fluzwup at English Wikipedia",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/12067606",
+   "origin": "Wikimedia Commons"
+  },
+  "axe": {
+   "file": "axe.webp",
+   "title": "\u0160palek na \u0161t\u00edp\u00e1n\u00ed",
+   "by": "Chmee2",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/2193889",
+   "origin": "Wikimedia Commons"
+  },
+  "work-gloves": {
+   "file": "work-gloves.webp",
+   "title": "Leather work gloves composite P1010224 copy",
+   "by": "el cajon yacht club",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/115130357",
+   "origin": "Wikimedia Commons"
+  },
+  "boots": {
+   "file": "boots.webp",
+   "title": "Jack Wolfskin, OutDoor 2018, Friedrichshafen (1X7A0425)",
+   "by": "Matti Blume",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/70039229",
+   "origin": "Wikimedia Commons"
+  },
+  "stove": {
+   "file": "stove.webp",
+   "title": "Utilization of A gas cartridge camping stove",
+   "by": "Sumita Roy Dutta",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/42772687",
+   "origin": "Wikimedia Commons"
+  },
+  "propane": {
+   "file": "propane.webp",
+   "title": "Propane tank 20lb",
+   "by": "Hustvedt",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/5762442",
+   "origin": "Wikimedia Commons"
+  },
+  "skillet": {
+   "file": "skillet.webp",
+   "title": "Griswold cast iron skillet",
+   "by": "NMorales (WMF)",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/67792507",
+   "origin": "Wikimedia Commons"
+  },
+  "can-opener": {
+   "file": "can-opener.webp",
+   "title": "Preserving jar opener - patended by Havolit - 1950s 2022-05-27 (focus stack)",
+   "by": "Franz van Duns",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/118509656",
+   "origin": "Wikimedia Commons"
+  },
+  "fire-extinguisher": {
+   "file": "fire-extinguisher.webp",
+   "title": "Fire extinguisher tool",
+   "by": "Denis kasozi",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/151216611",
+   "origin": "Wikimedia Commons"
+  },
+  "co-alarm": {
+   "file": "co-alarm.webp",
+   "title": "FirstAlert Smoke and Carbon Monoxide Alarm",
+   "by": "TaurusEmerald",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/132253089",
+   "origin": "Wikimedia Commons"
+  },
+  "duct-tape": {
+   "file": "duct-tape.webp",
+   "title": "Duct-tape",
+   "by": "Evan-Amos",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/11293743",
+   "origin": "Wikimedia Commons"
+  },
+  "gas-can": {
+   "file": "gas-can.webp",
+   "title": "Diverse Kanisterformen",
+   "by": "Thiemo Schuff",
+   "license": "CC BY-SA 3.0 de",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/18730536",
+   "origin": "Wikimedia Commons"
+  },
+  "cooler": {
+   "file": "cooler.webp",
+   "title": "Rubbermaid DuraChill Cooler - Ice Chest (2613253830)",
+   "by": "Rubbermaid Products from Huntersville, North Carolina, United States",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/63583604",
+   "origin": "Wikimedia Commons"
+  },
+  "compass": {
+   "file": "compass.webp",
+   "title": "Boussole d'orientation \u00e0 plaquette transparente",
+   "by": "Pierre Andr\u00e9 Leclercq",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/197221310",
+   "origin": "Wikimedia Commons"
+  },
+  "cash": {
+   "file": "cash.webp",
+   "title": "Money - Flickr - Tracy O",
+   "by": "Tracy O",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/91773834",
+   "origin": "Wikimedia Commons"
+  },
+  "bucket": {
+   "file": "bucket.webp",
+   "title": "Five gallon bucket 20080716",
+   "by": "SEWilco",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/4393406",
+   "origin": "Wikimedia Commons"
+  },
+  "whistle": {
+   "file": "whistle.webp",
+   "title": "BCB Distress emergency whistle orange (2026-02-25)",
+   "by": "Olgierd Rudak",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/184974248",
+   "origin": "Wikimedia Commons"
+  },
+  "sewing": {
+   "file": "sewing.webp",
+   "title": "Seamstress basics sewing kit",
+   "by": "Unknown",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.rawpixel.com/image/6043228/photo-image-public-domain-free",
+   "origin": "Openverse"
+  },
+  "fishing": {
+   "file": "fishing.webp",
+   "title": "2021 Virgin Islands 36",
+   "by": "anoldent",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "page": "https://www.flickr.com/photos/8563790@N08/51719157380",
+   "origin": "Openverse"
+  },
+  "garden-bed": {
+   "file": "garden-bed.webp",
+   "title": "Raised garden bed and watering can",
+   "by": "districtmedia1",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "page": "https://www.flickr.com/photos/195569204@N05/52084598424",
+   "origin": "Openverse"
+  },
+  "bicycle": {
+   "file": "bicycle.webp",
+   "title": "bicycle",
+   "by": "marcostetter",
+   "license": "Public domain",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://www.flickr.com/photos/149556095@N03/48019235328",
+   "origin": "Openverse"
+  },
+  "hand-pump": {
+   "file": "hand-pump.webp",
+   "title": "Water pump, Vienna ( 1060223)",
+   "by": "Matti Blume",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/71554418",
+   "origin": "Wikimedia Commons"
+  },
+  "solar-panel": {
+   "file": "solar-panel.webp",
+   "title": "Solar panels on a roof",
+   "by": "Pujanak",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/3104490",
+   "origin": "Wikimedia Commons"
+  },
+  "power-station": {
+   "file": "power-station.webp",
+   "title": "Anker SOLIX C300X Portable Power Station",
+   "by": "TaurusEmerald",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/154031417",
+   "origin": "Wikimedia Commons"
+  },
+  "generator": {
+   "file": "generator.webp",
+   "title": "Portable electrical generator angle",
+   "by": "Unknown",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/409428",
+   "origin": "Wikimedia Commons"
+  },
+  "inverter": {
+   "file": "inverter.webp",
+   "title": "Inverter CJC01",
+   "by": "C J Cowie at English Wikipedia",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/1531403",
+   "origin": "Wikimedia Commons"
+  },
+  "lifepo4": {
+   "file": "lifepo4.webp",
+   "title": "Counterfeit Samsung 12V 50000mAh Lithium-ion battery",
+   "by": "Michael Brooks",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/180786641",
+   "origin": "Wikimedia Commons"
+  },
+  "cord": {
+   "file": "cord.webp",
+   "title": "Cable reel extension cord",
+   "by": "Fumikas Sagisavas",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/151569029",
+   "origin": "Wikimedia Commons"
+  },
+  "wind": {
+   "file": "wind.webp",
+   "title": "Evance R9000 5kW small domestic wind turbine",
+   "by": "Tobi Kellner",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/25275689",
+   "origin": "Wikimedia Commons"
+  },
+  "multimeter": {
+   "file": "multimeter.webp",
+   "title": "2017 Cyfrowy miernik uniwersalny",
+   "by": "Jacek Halicki",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/64007458",
+   "origin": "Wikimedia Commons"
+  },
+  "handgun": {
+   "file": "handgun.webp",
+   "title": "Walther P22 Corrected",
+   "by": "The original uploader was Davken1102 at English Wikipedia.",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/13401121",
+   "origin": "Wikimedia Commons"
+  },
+  "shotgun": {
+   "file": "shotgun.webp",
+   "title": "Combat Shotgun",
+   "by": "Mesa Tactical",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/32020896",
+   "origin": "Wikimedia Commons"
+  },
+  "rifle": {
+   "file": "rifle.webp",
+   "title": "Rifle, bolt action (AM 776242-3)",
+   "by": "Savage Arms Company; Holland &amp; Holland",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/83917461",
+   "origin": "Wikimedia Commons"
+  },
+  "ammo": {
+   "file": "ammo.webp",
+   "title": "Ammunition box green",
+   "by": "Antonio Kless",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/64181461",
+   "origin": "Wikimedia Commons"
+  },
+  "gun-safe": {
+   "file": "gun-safe.webp",
+   "title": "Gun Safe Recycling",
+   "by": "btw55",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "page": "https://www.flickr.com/photos/143912784@N08/51788761835",
+   "origin": "Openverse"
+  },
+  "gun-cleaning": {
+   "file": "gun-cleaning.webp",
+   "title": "PutzzeugKadetten",
+   "by": "Gian Studer",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/54689975",
+   "origin": "Wikimedia Commons"
+  },
+  "body-armor": {
+   "file": "body-armor.webp",
+   "title": "Face of Acquisition - Lead engineer takes unconventional path to get Marines better body armor 170925-M-YB119-",
+   "by": "U.S. Marine Corps photo by Jennifer Sevier",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/128868688",
+   "origin": "Wikimedia Commons"
+  },
+  "blaze-orange": {
+   "file": "blaze-orange.webp",
+   "title": "USMC-11410",
+   "by": "Unknown",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/23146573",
+   "origin": "Wikimedia Commons"
+  },
+  "camera": {
+   "file": "camera.webp",
+   "title": "CCTV camera in Poland (1)",
+   "by": "MichalPL",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/107886263",
+   "origin": "Wikimedia Commons"
+  },
+  "targets": {
+   "file": "targets.webp",
+   "title": "Free close shooting target image",
+   "by": "Unknown",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.rawpixel.com/image/5917170/image-public-domain-blue-red",
+   "origin": "Openverse"
+  },
+  "garden-tools": {
+   "file": "garden-tools.webp",
+   "title": "Gardening Tools",
+   "by": "Alabama Extension",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.flickr.com/photos/184594136@N08/55395556340",
+   "origin": "Openverse"
+  },
+  "clothing": {
+   "file": "clothing.webp",
+   "title": "Polo Ralph Lauren winter coat jacket",
+   "by": "Menswear Market",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/118273615",
+   "origin": "Wikimedia Commons"
+  },
+  "crop-tomato": {
+   "file": "crop-tomato.webp",
+   "title": "Solanum lycopersicum 'Brandywine Red' (tomato), ripe fruits on the plant (SaatPilot)",
+   "by": "Steffen Bauer (www.saatpilot.de)",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/203585127",
+   "origin": "Wikimedia Commons"
+  },
+  "crop-pepper_sweet": {
+   "file": "crop-pepper_sweet.webp",
+   "title": "Green-Yellow-Red-Pepper-2009",
+   "by": "Kham Tran - www.khamtran.com",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/6411532",
+   "origin": "Wikimedia Commons"
+  },
+  "crop-pepper_hot": {
+   "file": "crop-pepper_hot.webp",
+   "title": "Red hot chili peppers",
+   "by": "Unknown",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.rawpixel.com/image/6039692/photo-image-public-domain-plant-free",
+   "origin": "Openverse"
+  },
+  "crop-eggplant": {
+   "file": "crop-eggplant.webp",
+   "title": "Solanum melongena 24 08 2012 (1)",
+   "by": "Joydeep",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/20825279",
+   "origin": "Wikimedia Commons"
+  },
+  "crop-cucumber": {
+   "file": "crop-cucumber.webp",
+   "title": "Ryerson Market cucumbers on sale",
+   "by": "Jason Zhang",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/71017074",
+   "origin": "Wikimedia Commons"
+  },
+  "crop-squash_summer": {
+   "file": "crop-squash_summer.webp",
+   "title": "Calabac\u00edn, M\u00fanich, Alemania, 2013-03-30, DD 01",
+   "by": "Diego Delso",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/25478739",
+   "origin": "Wikimedia Commons"
+  },
+  "crop-squash_winter": {
+   "file": "crop-squash_winter.webp",
+   "title": "Cucurbita moschata Butternut 2012 G2",
+   "by": "George Chernilevsky",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/21476676",
+   "origin": "Wikimedia Commons"
+  },
+  "crop-okra": {
+   "file": "crop-okra.webp",
+   "title": "Bucket of raw okra pods",
+   "by": "Bill Tarpenning",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/129645",
+   "origin": "Wikimedia Commons"
+  },
+  "crop-carrot": {
+   "file": "crop-carrot.webp",
+   "title": "Carrots",
+   "by": "joyosity",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "page": "https://www.flickr.com/photos/33993074@N00/8078209958",
+   "origin": "Openverse"
+  },
+  "crop-beet": {
+   "file": "crop-beet.webp",
+   "title": "Beets-Bundle",
+   "by": "Evan-Amos",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/16069395",
+   "origin": "Wikimedia Commons"
+  },
+  "crop-radish": {
+   "file": "crop-radish.webp",
+   "title": "A Bunch of Radishes",
+   "by": "TeWeBs",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/135269753",
+   "origin": "Wikimedia Commons"
+  },
+  "crop-lettuce": {
+   "file": "crop-lettuce.webp",
+   "title": "Leafy greens",
+   "by": "CAJC: in the PNW",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "page": "https://www.flickr.com/photos/88913562@N00/53705493862",
+   "origin": "Openverse"
+  },
+  "crop-spinach": {
+   "file": "crop-spinach.webp",
+   "title": "Spinach leaves",
+   "by": "Nillerdk",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/4069958",
+   "origin": "Wikimedia Commons"
+  },
+  "crop-kale": {
+   "file": "crop-kale.webp",
+   "title": "Kale-Bundle",
+   "by": "Evan-Amos",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/16918206",
+   "origin": "Wikimedia Commons"
+  },
+  "crop-collards": {
+   "file": "crop-collards.webp",
+   "title": "Collard Greens",
+   "by": "edenpictures",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "page": "https://www.flickr.com/photos/10485077@N06/51994856446",
+   "origin": "Openverse"
+  },
+  "crop-cabbage_broccoli": {
+   "file": "crop-cabbage_broccoli.webp",
+   "title": "Brassica oleracea var. italica Calabrese (broccoli), view 2 (SaatPilot)",
+   "by": "Steffen Bauer (www.saatpilot.de)",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/203385942",
+   "origin": "Wikimedia Commons"
+  },
+  "crop-chard": {
+   "file": "crop-chard.webp",
+   "title": "Vegetable Leaves",
+   "by": "Foodie Girl",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://stocksnap.io/photo/vegetable-leaves-VOVT9BMUMY",
+   "origin": "Openverse"
+  },
+  "crop-sweet_potato": {
+   "file": "crop-sweet_potato.webp",
+   "title": "Ipomoea batatas 006",
+   "by": "Llez",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/10483011",
+   "origin": "Wikimedia Commons"
+  },
+  "crop-bean_snap_pole": {
+   "file": "crop-bean_snap_pole.webp",
+   "title": "Mmmm Home Grown Green Beans",
+   "by": "cogdogblog",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.flickr.com/photos/37996646802@N01/51430717977",
+   "origin": "Openverse"
+  },
+  "crop-pea_garden": {
+   "file": "crop-pea_garden.webp",
+   "title": "Pisum sativum Early Onward (garden pea), harvested pods (SaatPilot)",
+   "by": "Steffen Bauer (www.saatpilot.de)",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/203385961",
+   "origin": "Wikimedia Commons"
+  },
+  "crop-peanut": {
+   "file": "crop-peanut.webp",
+   "title": "Rhizoctonia-solani-infected-pods-which-cause-a-dry-russet-brown-rot",
+   "by": "Lindsey D. Thiessen, Jason E. Woodward",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/84836664",
+   "origin": "Wikimedia Commons"
+  },
+  "crop-watermelon": {
+   "file": "crop-watermelon.webp",
+   "title": "Slice of Watermelon from Wilson Farm, Lexington MA",
+   "by": "John Phelan",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/31221058",
+   "origin": "Wikimedia Commons"
+  },
+  "crop-cantaloupe": {
+   "file": "crop-cantaloupe.webp",
+   "title": "Cucumis melo var. reticulatus (photo by Scott Bauer)",
+   "by": "USDA photo by Scott Bauer. Image Number K7355-11.",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/320487",
+   "origin": "Wikimedia Commons"
+  },
+  "crop-corn_dent": {
+   "file": "crop-corn_dent.webp",
+   "title": "YellowCorn",
+   "by": "Jonathunder",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/11274543",
+   "origin": "Wikimedia Commons"
+  },
+  "crop-corn_sweet": {
+   "file": "crop-corn_sweet.webp",
+   "title": "Yellow corn",
+   "by": "Dalia fathallah",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/93147706",
+   "origin": "Wikimedia Commons"
+  },
+  "crop-corn_pop": {
+   "file": "crop-corn_pop.webp",
+   "title": "Popcorn grown in garden",
+   "by": "Geo Lightspeed7",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/121750361",
+   "origin": "Wikimedia Commons"
+  },
+  "crop-sorghum": {
+   "file": "crop-sorghum.webp",
+   "title": "Sorghum bicolor (sorghum, milo), seed head (SaatPilot)",
+   "by": "Steffen Bauer (www.saatpilot.de)",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/203393259",
+   "origin": "Wikimedia Commons"
+  },
+  "crop-basil": {
+   "file": "crop-basil.webp",
+   "title": "Basil leaves",
+   "by": "Paul Goyette",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/1008187",
+   "origin": "Wikimedia Commons"
+  },
+  "plant-pear": {
+   "file": "plant-pear.webp",
+   "title": "Pear fruit on a tree close-up",
+   "by": "Ivan Radic",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "page": "https://www.flickr.com/photos/26344495@N05/51400809610",
+   "origin": "Openverse"
+  },
+  "plant-peach": {
+   "file": "plant-peach.webp",
+   "title": "Peach",
+   "by": "Miroslav Vajdi\u0107",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "page": "https://www.flickr.com/photos/64079936@N08/25910765042",
+   "origin": "Openverse"
+  },
+  "plant-fig": {
+   "file": "plant-fig.webp",
+   "title": "Fig fruit. Ficus carica. Purple fig variety",
+   "by": "TopTropicals.com",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "page": "https://www.flickr.com/photos/196483904@N08/52335020972",
+   "origin": "Openverse"
+  },
+  "plant-persimmon": {
+   "file": "plant-persimmon.webp",
+   "title": "Fuyu Persimmon (Diospyros Kaki)",
+   "by": "Joe Ravi",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/17127053",
+   "origin": "Wikimedia Commons"
+  },
+  "plant-pawpaw": {
+   "file": "plant-pawpaw.webp",
+   "title": "Pawpaws",
+   "by": "deckerme",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "page": "https://www.flickr.com/photos/61686453@N02/51492552106",
+   "origin": "Openverse"
+  },
+  "plant-pecan": {
+   "file": "plant-pecan.webp",
+   "title": "Whole Foods Bag of Pecans (40125763905)",
+   "by": "Willis Lam",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/78706382",
+   "origin": "Wikimedia Commons"
+  },
+  "plant-chestnut": {
+   "file": "plant-chestnut.webp",
+   "title": "Cincinnati - Spring Grove Cemetery & Arboretum 'Chinese Chestnut Tree'",
+   "by": "David Paul Ohmer",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "page": "https://www.flickr.com/photos/50965924@N00/52393682346",
+   "origin": "Openverse"
+  },
+  "plant-citrus": {
+   "file": "plant-citrus.webp",
+   "title": "Tree Ripe Satsuma Mandarin Orange Citrus Fruit",
+   "by": "Jennifer Bourn",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://wordpress.org/photos/photo/15361f9890/",
+   "origin": "Openverse"
+  },
+  "plant-plum": {
+   "file": "plant-plum.webp",
+   "title": "Tree of 40 Fruit - 2011 plum harvest",
+   "by": "Sam Van Aken courtesy Ronald Feldman Fine Art",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/50264529",
+   "origin": "Wikimedia Commons"
+  },
+  "plant-blackberry": {
+   "file": "plant-blackberry.webp",
+   "title": "Blackberry fruits 2008 G1",
+   "by": "George Chernilevsky",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/7245174",
+   "origin": "Wikimedia Commons"
+  },
+  "plant-raspberry": {
+   "file": "plant-raspberry.webp",
+   "title": "Framboise Margy 3",
+   "by": "Vassil",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/2698999",
+   "origin": "Wikimedia Commons"
+  },
+  "plant-strawberry": {
+   "file": "plant-strawberry.webp",
+   "title": "Garden strawberry (Fragaria \u00d7 ananassa) single2",
+   "by": "Ivar Leidus",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/114685374",
+   "origin": "Wikimedia Commons"
+  },
+  "plant-grape": {
+   "file": "plant-grape.webp",
+   "title": "Wild Muscadine Grape (6003368320)",
+   "by": "Bob Peterson from North Palm Beach, Florida, Planet Earth!",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/24650127",
+   "origin": "Wikimedia Commons"
+  },
+  "plant-elderberry": {
+   "file": "plant-elderberry.webp",
+   "title": "Black Elderberry",
+   "by": "pk2morgan",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.flickr.com/photos/196257575@N03/52286537280",
+   "origin": "Openverse"
+  },
+  "plant-asparagus": {
+   "file": "plant-asparagus.webp",
+   "title": "Fresh asparagus spears on plate",
+   "by": "Nutrition, Food Safety &amp; Health",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/100901929",
+   "origin": "Wikimedia Commons"
+  },
+  "plant-rhubarb": {
+   "file": "plant-rhubarb.webp",
+   "title": "Rheum rhabarbarum.2006-04-27.uellue",
+   "by": "Dieter Weber (User:Uellue)",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/743387",
+   "origin": "Wikimedia Commons"
+  },
+  "plant-echinacea": {
+   "file": "plant-echinacea.webp",
+   "title": "Purple coneflower cone (74439)",
+   "by": "Rhododendrites",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/107968391",
+   "origin": "Wikimedia Commons"
+  },
+  "plant-comfrey": {
+   "file": "plant-comfrey.webp",
+   "title": "Symphytum officinale RF",
+   "by": "Robert Flogaus-Faust",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/159161558",
+   "origin": "Wikimedia Commons"
+  },
+  "plant-yarrow": {
+   "file": "plant-yarrow.webp",
+   "title": "Misumena vatia on Achillea millefolium qtl2",
+   "by": "Quartl",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/15771728",
+   "origin": "Wikimedia Commons"
+  },
+  "plant-lemon_balm": {
+   "file": "plant-lemon_balm.webp",
+   "title": "Melissa officinalis (lemon balm), close-up of wrinkled leaves and small pale flowers in the leaf axils (SaatPi",
+   "by": "Steffen Bauer (www.saatpilot.de)",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/204110543",
+   "origin": "Wikimedia Commons"
+  },
+  "plant-aloe": {
+   "file": "plant-aloe.webp",
+   "title": "Green Plant",
+   "by": "Joe deSousa",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://stocksnap.io/photo/green-plant-VZGMASNPEV",
+   "origin": "Openverse"
+  },
+  "seed-packet": {
+   "file": "seed-packet.webp",
+   "title": "Packets of Vegetable Seeds",
+   "by": "ParentingPatch",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/26561774",
+   "origin": "Wikimedia Commons"
+  },
+  "pasta": {
+   "file": "pasta.webp",
+   "title": "(Pasta) by David Adam Kess (pic.2)",
+   "by": "David Adam Kess",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/50109961",
+   "origin": "Wikimedia Commons"
+  },
+  "tomato-sauce": {
+   "file": "tomato-sauce.webp",
+   "title": "Fresh Tomato Sauce (Unsplash)",
+   "by": "Dennis Klein klein2",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/61664031",
+   "origin": "Wikimedia Commons"
+  },
+  "vinegar": {
+   "file": "vinegar.webp",
+   "title": "Synthetic vinegar bottles",
+   "by": "Sgroey",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/178958619",
+   "origin": "Wikimedia Commons"
+  },
+  "bread": {
+   "file": "bread.webp",
+   "title": "Loaf raisin bread",
+   "by": "Unknown",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.rawpixel.com/image/6033688/photo-image-public-domain-food-free",
+   "origin": "Openverse"
+  },
+  "freeze-dried": {
+   "file": "freeze-dried.webp",
+   "title": "sack2 - 1",
+   "by": "thorsonm",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "page": "https://www.flickr.com/photos/197476668@N08/52623706275",
+   "origin": "Openverse"
+  },
+  "bird-seed": {
+   "file": "bird-seed.webp",
+   "title": "Downey Woodpecker",
+   "by": "John Brighenti",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+   "page": "https://www.flickr.com/photos/94359914@N06/51978515838",
+   "origin": "Openverse"
+  },
+  "shovel": {
+   "file": "shovel.webp",
+   "title": "Digging a Hole",
+   "by": "Alabama Extension",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.flickr.com/photos/184594136@N08/51315845651",
+   "origin": "Openverse"
+  },
+  "backpack": {
+   "file": "backpack.webp",
+   "title": "A backpack with trekking poles and shoes",
+   "by": "SGrabarczuk (WMF)",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/108964100",
+   "origin": "Wikimedia Commons"
+  },
+  "heater": {
+   "file": "heater.webp",
+   "title": "Fan heater 2005",
+   "by": "No machine-readable author provided. Roger McLassus 1951 assumed (based on copyr",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/467141",
+   "origin": "Wikimedia Commons"
+  },
+  "books": {
+   "file": "books.webp",
+   "title": "Old Books 01",
+   "by": "Ch. Maderthoner",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/37987842",
+   "origin": "Wikimedia Commons"
+  },
+  "trash-bags": {
+   "file": "trash-bags.webp",
+   "title": "Brooklyn NY assorted photos 12 garbage bags near No Dumping sign",
+   "by": "Tomwsulcer",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/24759490",
+   "origin": "Wikimedia Commons"
+  },
+  "fan": {
+   "file": "fan.webp",
+   "title": "Vornado Model 160 Desk Fan",
+   "by": "FanFan61618",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "page": "https://www.flickr.com/photos/129344407@N05/34542493893",
+   "origin": "Openverse"
+  },
+  "ear-protection": {
+   "file": "ear-protection.webp",
+   "title": "Peltor earmuffs",
+   "by": "JiriMatejicek",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/79435908",
+   "origin": "Wikimedia Commons"
+  },
+  "crop-pumpkin": {
+   "file": "crop-pumpkin.webp",
+   "title": "Cucurbita 2011 G1",
+   "by": "George Chernilevsky",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/16436572",
+   "origin": "Wikimedia Commons"
+  },
+  "crop-herbs_cool": {
+   "file": "crop-herbs_cool.webp",
+   "title": "Liat Portal for Foodie Disorder - Parsley",
+   "by": "HaJunkiyada",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/180280937",
+   "origin": "Wikimedia Commons"
+  },
+  "plant-apple": {
+   "file": "plant-apple.webp",
+   "title": "Tree with red apples in Barkedal 3",
+   "by": "W.carter",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/81330227",
+   "origin": "Wikimedia Commons"
+  },
+  "plant-blueberry": {
+   "file": "plant-blueberry.webp",
+   "title": "Blueberry-patriot-ripe-2012",
+   "by": "Rob Duval",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/30051615",
+   "origin": "Wikimedia Commons"
+  },
+  "sunscreen": {
+   "file": "sunscreen.webp",
+   "title": "LRP sunscreen bottle",
+   "by": "Netstars22",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/196106654",
+   "origin": "Wikimedia Commons"
+  },
+  "canned-chicken": {
+   "file": "canned-chicken.webp",
+   "title": "2021-10-22 11 26 59 A can of Fancy Feast Gravy Lovers Chicken Feast in Grilled Chicken Flavor Gravy Cat Food i",
+   "by": "Famartin",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/111494735",
+   "origin": "Wikimedia Commons"
+  },
+  "feed-bin": {
+   "file": "feed-bin.webp",
+   "title": "My chicken",
+   "by": "Biso",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/4839830",
+   "origin": "Wikimedia Commons"
+  },
+  "herb-rosemary": {
+   "file": "herb-rosemary.webp",
+   "title": "Rosmarinus officinalis (1)",
+   "by": "T137",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/11760719",
+   "origin": "Wikimedia Commons"
+  },
+  "herb-thyme": {
+   "file": "herb-thyme.webp",
+   "title": "Thyme-Bundle",
+   "by": "Evan-Amos",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/16918725",
+   "origin": "Wikimedia Commons"
+  },
+  "herb-oregano": {
+   "file": "herb-oregano.webp",
+   "title": "Origanum vulgare-Blattl\u00e4use-2-Josef Schlaghecken",
+   "by": "Schlaghecken Josef",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/157791706",
+   "origin": "Wikimedia Commons"
+  },
+  "herb-sage": {
+   "file": "herb-sage.webp",
+   "title": "Salvia officinalis (common sage), common sage with grey-green leaves and upright spikes of violet-blue flowers",
+   "by": "Steffen Bauer (www.saatpilot.de)",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/204110164",
+   "origin": "Wikimedia Commons"
+  },
+  "herb-mint": {
+   "file": "herb-mint.webp",
+   "title": "Fresh Mint",
+   "by": "Nature Backgrounds",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://stocksnap.io/photo/fresh-mint-RIMKWUWIXW",
+   "origin": "Openverse"
+  },
+  "herb-chives": {
+   "file": "herb-chives.webp",
+   "title": "Allium schoenoprasum 001",
+   "by": "H. Zell",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/8993005",
+   "origin": "Wikimedia Commons"
+  },
+  "herb-lavender": {
+   "file": "herb-lavender.webp",
+   "title": "Lavender Flowers",
+   "by": "Kassey Downard",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://stocksnap.io/photo/lavender-flowers-POJBN5GI7U",
+   "origin": "Openverse"
+  },
+  "herb-chamomile": {
+   "file": "herb-chamomile.webp",
+   "title": "Chamomile Flower",
+   "by": "Mustang Joe",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.flickr.com/photos/63234672@N04/52991508485",
+   "origin": "Openverse"
+  },
+  "herbs-fresh": {
+   "file": "herbs-fresh.webp",
+   "title": "Freshly picked herbs held high against a lush green backdrop in an outdoor farm setting",
+   "by": "Shixart1985",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/191269190",
+   "origin": "Wikimedia Commons"
+  },
+  "ac-unit": {
+   "file": "ac-unit.webp",
+   "title": "Frigidaire Window Air Conditioner - interior",
+   "by": "FanFan61618",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/133802869",
+   "origin": "Wikimedia Commons"
+  },
+  "wood-stove": {
+   "file": "wood-stove.webp",
+   "title": "Wood-burning stove Hope School, National",
+   "by": "Unknown",
+   "license": "CC0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://www.rawpixel.com/image/8849964/wood-burning-stove-from-the-hope-school",
+   "origin": "Openverse"
+  },
+  "firewood": {
+   "file": "firewood.webp",
+   "title": "Firewood supply in Zell 01",
+   "by": "Kritzolina",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/143904128",
+   "origin": "Wikimedia Commons"
+  },
+  "thermostat": {
+   "file": "thermostat.webp",
+   "title": "T-86 Round Thermostat, 1953",
+   "by": "Cooper Hewitt, Smithsonian Design Museum",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/44175071",
+   "origin": "Wikimedia Commons"
+  },
+  "crop-bean_lima": {
+   "file": "crop-bean_lima.webp",
+   "title": "Phaseoulus lunatus",
+   "by": "Howard F. Schwartz, Colorado State University, Bugwood.org",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/22772537",
+   "origin": "Wikimedia Commons"
+  },
+  "crop-southern_pea": {
+   "file": "crop-southern_pea.webp",
+   "title": "BlackEyedPeas",
+   "by": "Toby Hudson",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/18417691",
+   "origin": "Wikimedia Commons"
+  }
+ },
+ "aliases": {
+  "canning-lids": "mason-jars",
+  "crop-greens_mustard_turnip": "crop-collards",
+  "fridge": "freezer",
+  "crop-onion": "onions",
+  "crop-garlic": "onions",
+  "crop-potato": "potatoes",
+  "crop-bean_dry": "dry-beans",
+  "crop-bean_snap_bush": "crop-bean_snap_pole"
+ },
+ "rules": [
+  {
+   "id": "blaze-orange",
+   "match": "blaze"
+  },
+  {
+   "id": "pepper-spray",
+   "match": "pepper spray"
+  },
+  {
+   "id": "ear-protection",
+   "match": "earmuff|ear protection|hearing protection|safety glasses|shooting glasses"
+  },
+  {
+   "id": "body-armor",
+   "match": "armor|steel plates|plate carrier|ar500|ballistic"
+  },
+  {
+   "id": "gun-cleaning",
+   "match": "bore snake|\\bclp\\b|gun cleaning|cleaning (kit|mat)|padded gun|solvent"
+  },
+  {
+   "id": "ammo",
+   "match": "\\bammo\\b|\\bgr\\b|\\brounds?\\b|buckshot|birdshot|slugs?\\b|\\bfmj\\b|\\bjhp\\b|cartridge|lr bulk"
+  },
+  {
+   "id": "gun-safe",
+   "match": "(?<!-)\\bsafe\\b(?!-room)|gun lock|trigger lock|security cabinet"
+  },
+  {
+   "id": "handgun",
+   "match": "handgun|pistol|revolver|holster|p365|m&p"
+  },
+  {
+   "id": "shotgun",
+   "match": "shotgun|12-gauge"
+  },
+  {
+   "id": "rifle",
+   "match": "\\brifles?\\b|\\bar-?15\\b|carbine|\\bsling\\b|\\bscope\\b|\\boptics?\\b|magazine"
+  },
+  {
+   "id": "targets",
+   "match": "target|backstop|bipod|shooting (rest|bench)"
+  },
+  {
+   "id": "lockbox",
+   "match": "lockable|lock box|lockbox|padlock|document box|fireproof"
+  },
+  {
+   "id": "camera",
+   "match": "camera|doorbell|motion (light|sensor)"
+  },
+  {
+   "id": "door-security",
+   "match": "door (guard|reinforcement|security|bar)|security (bar|strike)|swing-bar|deadbolt|strike (plate|kit)|window (film|bar|lock)|safe-room|hardening|window film|window security|strike plates|driveway alarm|perimeter alarm"
+  },
+  {
+   "id": "hunting-license",
+   "match": "license|hunter education|permit"
+  },
+  {
+   "id": "beehive",
+   "match": "\\bhives?\\b|nuc box|queen excluder|entrance reducer|frame grip|deep frames|honey super|\\bsmoker\\b|veil|beekeep|\\bbees?\\b|swarm|varroa|apivar|formic|oxalic|mite|uncapping|extractor|wax melter|fondant|pollen|top feeder|goatskin|3-layer|moisture board|wintering|insulation for wintering"
+  },
+  {
+   "id": "fence",
+   "match": "netting|energizer|fence|fencing|hardware cloth|chicken wire"
+  },
+  {
+   "id": "feed-bin",
+   "match": "waterer|feeder|feed storage|feed container|rodent-proof"
+  },
+  {
+   "id": "chicken-meat",
+   "match": "^chicken$|^turkey$|chicken breast|wings|drumstick"
+  },
+  {
+   "id": "jerky",
+   "match": "jerky|cured meat|^cured"
+  },
+  {
+   "id": "canned-chicken",
+   "match": "canned (chicken|meat|meals?)|chef boyardee|ravioli|potted meat"
+  },
+  {
+   "id": "canned-tuna",
+   "match": "tuna|sardine|\\bspam\\b|luncheon|vienna|corned beef|canned (fish|salmon)"
+  },
+  {
+   "id": "canned-soup",
+   "match": "soup|broth|bouillon|\\bchili\\b|\\bstew\\b"
+  },
+  {
+   "id": "canned-fruit",
+   "match": "fruit cups?|canned fruit|peaches|pineapple|mandarin"
+  },
+  {
+   "id": "applesauce",
+   "match": "applesauce"
+  },
+  {
+   "id": "tomato-sauce",
+   "match": "tomato|salsa|ketchup|marinara|pasta sauce|spaghetti sauce|passata"
+  },
+  {
+   "id": "condiments",
+   "match": "soy sauce|hot sauce|mustard|mayo|bbq|condiment|dressing|relish|pickles?"
+  },
+  {
+   "id": "canned-veg",
+   "match": "canned|green beans|\\bpeas\\b|carrots|mixed vegetables"
+  },
+  {
+   "id": "hens",
+   "match": "\\bhens?\\b|chickens?\\b|\\bchicks?\\b|layer feed|poultry|\\bcoop\\b|egg (skelter|candler|cartons?)|incubator|brooder|pop.door|oyster shell|\\bgrit\\b|nest box|killing cone|water glassing|dust.bath|coccidiosis|bumblefoot|wound care spray|antiseptic marking|rooster|predator|pecking|flock|pine shavings|deworming|fenbendazole"
+  },
+  {
+   "id": "hay",
+   "match": "\\bhay\\b|timothy|rabbit pellets|\\bgoats?\\b|sheep|cattle|livestock"
+  },
+  {
+   "id": "first-aid",
+   "match": "first-?aid|trauma|gauze|burn gel|tourniquet|splint|wound|dressing|vet wrap|saline|eyewash|eye wash|styptic|medical kit|stop the bleed|bleeding|cannulas?"
+  },
+  {
+   "id": "bug-spray",
+   "match": "repellent|mosquito|\\bflea\\b|\\bticks?\\b|\\bdeet\\b|bug spray"
+  },
+  {
+   "id": "hearing-aid",
+   "match": "hearing aid|hearing-aid"
+  },
+  {
+   "id": "pet-care",
+   "match": "coat care|nail trimmer|dog shampoo|grooming|\\bvet\\b|pet (carrier|first)|slicker|dog (waste|poop)|heartworm|cooling (mat|bed|tiles)|elevated cooling|microchip|id tags?"
+  },
+  {
+   "id": "pet-carrier",
+   "match": "carrier|\\bcrate\\b|kennel|leash|harness|collar|\\bpets?\\b"
+  },
+  {
+   "id": "dog-food",
+   "match": "\\bdog\\b|kibble|puppy|dogs\\b|water bowl|food bowl|\\bbowls?\\b"
+  },
+  {
+   "id": "cat-food",
+   "match": "\\bcats?\\b|kitten|litter"
+  },
+  {
+   "id": "bird-seed",
+   "match": "\\bbirds?\\b|cuttlebone|parrot|avian"
+  },
+  {
+   "id": "honey",
+   "match": "honey"
+  },
+  {
+   "id": "vacuum-sealer",
+   "match": "vacuum seal|sealer|impulse"
+  },
+  {
+   "id": "canning-lids",
+   "match": "canning (flat )?lids|screw bands|lids and (spare )?bands|flat lids|bands \\(rings\\)|\\bbands\\b"
+  },
+  {
+   "id": "pressure-canner",
+   "match": "canner|jar lifter|canning (funnel|book)|water-bath|gasket|nchfp|canning rack|canning recipes"
+  },
+  {
+   "id": "mason-jars",
+   "match": "mason|canning jars?|half-pint|\\bjars?\\b|jar-opener|fermentation|crock"
+  },
+  {
+   "id": "dehydrator",
+   "match": "dehydrator|drying rack|cheesecloth|food dryer"
+  },
+  {
+   "id": "butcher",
+   "match": "butcher|freezer paper"
+  },
+  {
+   "id": "beef",
+   "match": "\\bbeef\\b|steak|roast|brisket|burger"
+  },
+  {
+   "id": "pork",
+   "match": "\\bpork\\b|bacon|\\bham\\b(?! (radio|handheld))|sausage|\\bhog\\b"
+  },
+  {
+   "id": "venison",
+   "match": "venison|^deer|wild game|^other game|\\belk\\b"
+  },
+  {
+   "id": "fish",
+   "match": "^fish$|salmon fillet|trout|catfish"
+  },
+  {
+   "id": "thermometer",
+   "match": "thermometer|hygrometer"
+  },
+  {
+   "id": "freezer",
+   "match": "freezer|deep freeze|fridge|refrigerator"
+  },
+  {
+   "id": "radio",
+   "match": "radio|noaa|walkie|two-way|\\bham\\b|dual-band|\\bgmrs\\b"
+  },
+  {
+   "id": "vinegar",
+   "match": "vinegar"
+  },
+  {
+   "id": "salt",
+   "match": "\\bsalt\\b|curing salt|pickling"
+  },
+  {
+   "id": "rice",
+   "match": "\\brice\\b"
+  },
+  {
+   "id": "pasta",
+   "match": "pasta|spaghetti|macaroni|noodle|ramen|penne"
+  },
+  {
+   "id": "dry-beans",
+   "match": "\\bbeans?\\b|lentil|split pea|chickpea|garbanzo|legumes?"
+  },
+  {
+   "id": "flour",
+   "match": "flour|baking mix|cornmeal|masa|grits|pancake|biscuit mix"
+  },
+  {
+   "id": "wheat",
+   "match": "wheat|grain mill|hard red|berries"
+  },
+  {
+   "id": "oats",
+   "match": "\\boats?\\b|oatmeal|granola|cereal|muesli"
+  },
+  {
+   "id": "sugar",
+   "match": "sugar|sweetener|molasses|syrup"
+  },
+  {
+   "id": "peanut-butter",
+   "match": "peanut butter|nut butter|jelly|\\bjam\\b"
+  },
+  {
+   "id": "nuts",
+   "match": "\\bnuts?\\b|almonds?|walnuts?|trail mix|sunflower"
+  },
+  {
+   "id": "gas-can",
+   "match": "gas can|jerry|fuel (can|stabil)|gasoline|diesel|engine oil|\\bfuel\\b"
+  },
+  {
+   "id": "oil",
+   "match": "\\boil\\b|shortening|\\blard\\b|ghee|olive"
+  },
+  {
+   "id": "coffee",
+   "match": "coffee|creamer"
+  },
+  {
+   "id": "tea",
+   "match": "\\btea\\b|chamomile"
+  },
+  {
+   "id": "milk",
+   "match": "\\bmilk\\b|formula|evaporated"
+  },
+  {
+   "id": "cheese",
+   "match": "cheese|yogurt|\\bbutter\\b"
+  },
+  {
+   "id": "egg",
+   "match": "\\beggs?\\b"
+  },
+  {
+   "id": "baking-soda",
+   "match": "baking (soda|powder)|yeast|cornstarch|pectin"
+  },
+  {
+   "id": "spices",
+   "match": "spices?|seasoning|\\bpepper\\b|garlic powder|cinnamon|vanilla|oregano|paprika|cumin"
+  },
+  {
+   "id": "bread",
+   "match": "bread|cracker|tortilla|bagel|biscuit"
+  },
+  {
+   "id": "potatoes",
+   "match": "potato|hash brown|mashed"
+  },
+  {
+   "id": "onions",
+   "match": "onion|garlic|shallot"
+  },
+  {
+   "id": "dried-fruit",
+   "match": "dried fruit|raisin|cranberr|\\bdates\\b|prunes?\\b|apricots?"
+  },
+  {
+   "id": "juice",
+   "match": "juice|drink mix|lemonade|gatorade|powdered drink|\\bsoda\\b|electrolyte drink"
+  },
+  {
+   "id": "candy",
+   "match": "candy|chocolate|cookie|\\btreats?\\b|snack|granola bar|cocoa"
+  },
+  {
+   "id": "bucket",
+   "match": "bucket|\\bpails?\\b|gamma lid"
+  },
+  {
+   "id": "freeze-dried",
+   "match": "freeze.?dried|\\bmre\\b|mylar|emergency food|oxygen absorber|long-term food"
+  },
+  {
+   "id": "cpap",
+   "match": "cpap|dreamstation|airsense|airfit|airtouch|climateline|sleep apnea|machine filters"
+  },
+  {
+   "id": "oxygen",
+   "match": "oxygen|concentrator|inhaler|nebuli"
+  },
+  {
+   "id": "bp-monitor",
+   "match": "blood pressure|glucose|pulse ox|oximeter|diabet|test strips"
+  },
+  {
+   "id": "co-alarm",
+   "match": "carbon monoxide|\\bco alarm|smoke (alarm|detector)|detector"
+  },
+  {
+   "id": "fire-extinguisher",
+   "match": "extinguisher|fire blanket"
+  },
+  {
+   "id": "gloves-nitrile",
+   "match": "exam gloves|nitrile|disposable gloves"
+  },
+  {
+   "id": "masks",
+   "match": "\\bn95\\b|respirator|face mask|\\bmasks?\\b"
+  },
+  {
+   "id": "bandages",
+   "match": "bandage|medical tape"
+  },
+  {
+   "id": "sanitizer",
+   "match": "sanitizer|isopropyl|rubbing alcohol|hydrogen peroxide|disinfect|\\bwipes\\b"
+  },
+  {
+   "id": "soap",
+   "match": "soap|shampoo|body wash|detergent|laundry"
+  },
+  {
+   "id": "toothbrush",
+   "match": "tooth|floss|mouthwash|denture|dental"
+  },
+  {
+   "id": "toilet-paper",
+   "match": "toilet paper|paper towel|tissue"
+  },
+  {
+   "id": "feminine",
+   "match": "menstrual|tampon|\\bpads\\b|feminine|cotton pads"
+  },
+  {
+   "id": "diapers",
+   "match": "diaper|infant|\\bbaby\\b"
+  },
+  {
+   "id": "sunscreen",
+   "match": "sunscreen|lotion|\\bbalm\\b|\\blip\\b|deodorant|razor|\\bcream\\b"
+  },
+  {
+   "id": "glasses",
+   "match": "glasses|eyeglass|contact solution"
+  },
+  {
+   "id": "medicine",
+   "match": "pain|fever|allerg|antacid|antidiarr|antiseptic|antibiotic|ointment|cough|\\bcold\\b|decongest|laxative|medicine|medication|prescription|vitamin|supplement|multivit|electrolytes?|\\bors\\b|iodine|aspirin|ibuprofen|acetaminophen|melatonin|probiotic|lozenge|pill organizer"
+  },
+  {
+   "id": "seed-packet",
+   "match": "\\bseeds?\\b|seed bank|seed catalog|heirloom"
+  },
+  {
+   "id": "herbs-fresh",
+   "match": "\\bherbs?\\b|parsley|cilantro|\\bdill\\b"
+  },
+  {
+   "id": "herb-rosemary",
+   "match": "rosemary"
+  },
+  {
+   "id": "herb-thyme",
+   "match": "thyme"
+  },
+  {
+   "id": "herb-oregano",
+   "match": "oregano|marjoram"
+  },
+  {
+   "id": "herb-sage",
+   "match": "\\bsage\\b"
+  },
+  {
+   "id": "herb-mint",
+   "match": "\\bmint\\b|peppermint|spearmint|lemon balm"
+  },
+  {
+   "id": "herb-chives",
+   "match": "chives"
+  },
+  {
+   "id": "herb-lavender",
+   "match": "lavender"
+  },
+  {
+   "id": "herb-chamomile",
+   "match": "chamomile"
+  },
+  {
+   "id": "ac-unit",
+   "match": "air.?conditioner|mini.?split|window unit|\\bac\\b|heat pump"
+  },
+  {
+   "id": "thermostat",
+   "match": "thermostat"
+  },
+  {
+   "id": "wood-stove",
+   "match": "wood stove|woodstove|wood-burning stove|pellet stove|fireplace"
+  },
+  {
+   "id": "firewood",
+   "match": "firewood|kindling|split wood|wood chips"
+  },
+  {
+   "id": "multimeter",
+   "match": "multimeter|mm400|kill a watt|watt ?meter"
+  },
+  {
+   "id": "lantern",
+   "match": "lantern|lamp oil|kerosene"
+  },
+  {
+   "id": "candles",
+   "match": "candles?"
+  },
+  {
+   "id": "flashlight",
+   "match": "flashlight|headlamp|head lamp|\\btorch|spotlight|work light|night ?light|weapon light|floodlight"
+  },
+  {
+   "id": "matches",
+   "match": "matches|lighters?|ferro|fire.?starter|tinder"
+  },
+  {
+   "id": "power-station",
+   "match": "power station|ecoflow|anker|jackery|bluetti|\\bstation\\b|kwh|\\bups\\b|power bank|river 2|delta|alternative: (ecoflow|anker)|ecoflow|explorer 300|solar generator"
+  },
+  {
+   "id": "generator",
+   "match": "generator|dual-fuel|dual fuel|inverter generator|champion|\\bwen\\b|honda"
+  },
+  {
+   "id": "cord",
+   "match": "cord\\b|power inlet|inlet box|extension|cable|connector|crimper|adapter|dc converter|l14-30"
+  },
+  {
+   "id": "inverter",
+   "match": "inverter|transfer switch|breaker|interlock"
+  },
+  {
+   "id": "solar-panel",
+   "match": "solar (panel|kit|charger)|\\bpanels?\\b|\\bpv\\b|mc4|solar"
+  },
+  {
+   "id": "wind",
+   "match": "turbine|\\bwind\\b|tower kit|hydro (turbine|power)"
+  },
+  {
+   "id": "blanket",
+   "match": "blanket|quilt|comforter|bed sheets|pillow|bedding"
+  },
+  {
+   "id": "lifepo4",
+   "match": "lifepo4|lithium|battery bank|12 ?v|charge controller|mppt|deep.?cycle|load tester|battery (tender|charger)|dc charger"
+  },
+  {
+   "id": "batteries",
+   "match": "batter(y|ies)|\\baaa?\\b|rechargeables?|smart charger|charger"
+  },
+  {
+   "id": "fan",
+   "match": "\\bfans?\\b|ventilat|swamp cooler|dehumid"
+  },
+  {
+   "id": "heater",
+   "match": "heater|heating|furnace|space heat"
+  },
+  {
+   "id": "propane",
+   "match": "propane|butane|canister|cylinders?"
+  },
+  {
+   "id": "stove",
+   "match": "stove|burner|cooktop|grill|rocket"
+  },
+  {
+   "id": "skillet",
+   "match": "skillet|dutch oven|cast-iron|\\bpots?\\b|\\bpans?\\b|cookware|kettle|cookpot"
+  },
+  {
+   "id": "can-opener",
+   "match": "can opener|bottle opener|opener"
+  },
+  {
+   "id": "water-filter",
+   "match": "filter|purification|water-treatment|treatment tab|bleach|berkey|gravity"
+  },
+  {
+   "id": "water-jug",
+   "match": "water jug|\\bjugs?\\b|water container|barrel|rain barrel|water storage|carboy|7-gal|55-gal"
+  },
+  {
+   "id": "hand-pump",
+   "match": "hand pump|well pump|pitcher pump|siphon"
+  },
+  {
+   "id": "sleeping-bag",
+   "match": "sleeping bag|sleeping pad|bedroll"
+  },
+  {
+   "id": "mylar-blanket",
+   "match": "space blanket|mylar blanket|emergency blanket|poncho"
+  },
+  {
+   "id": "tent",
+   "match": "\\btents?\\b|\\btarps?\\b|canopy|bivy"
+  },
+  {
+   "id": "rope",
+   "match": "rope|paracord|cordage|bungee|carabiner|snaps"
+  },
+  {
+   "id": "knife",
+   "match": "knife|knives|machete|hori hori|boning"
+  },
+  {
+   "id": "axe",
+   "match": "\\baxes?\\b|hatchet|\\bmaul\\b|splitting|bow saw|chainsaw"
+  },
+  {
+   "id": "shovel",
+   "match": "shovel|spade|\\bhoe\\b|\\brake\\b|trowel|pruners?|loppers|wheelbarrow|digging"
+  },
+  {
+   "id": "garden-bed",
+   "match": "raised bed|trellis|shade cloth|row cover|greenhouse|cold frame|mulch|compost|\\bsoil\\b|fertiliz|\\bhoses?\\b|irrigation|\\bdrip\\b"
+  },
+  {
+   "id": "books",
+   "match": "\\bbooks?\\b|manual|guide|handbook|catalog|skills|games|playing cards|notebook|crayon|puzzle|\\bpaper\\b|reading"
+  },
+  {
+   "id": "garden-tools",
+   "match": "garden|hand tools|foraging"
+  },
+  {
+   "id": "multitool",
+   "match": "multi-?tool|leatherman|pliers|wrench|screwdriver|hammer|socket|tool ?kit|toolbox|\\btools?\\b|\\bsaws?\\b"
+  },
+  {
+   "id": "work-gloves",
+   "match": "gloves?|gauntlet"
+  },
+  {
+   "id": "boots",
+   "match": "\\bboots?\\b|shoes|slippers|footwear"
+  },
+  {
+   "id": "cooler",
+   "match": "cooler|ice chest|insulated|cooling vest|cooling (towel|vest)|evaporative"
+  },
+  {
+   "id": "clothing",
+   "match": "socks|merino|thermal(?! monocular)|base layer|\\bcoats?\\b|jackets?|\\bhats?\\b|clothing|raincoat|bibs|gaiter|underwear|\\bvests?\\b|shirts?"
+  },
+  {
+   "id": "backpack",
+   "match": "backpack|go.?bag|bug.?out|daypack|duffel"
+  },
+  {
+   "id": "compass",
+   "match": "compass|\\bmaps?\\b|\\bgps\\b|atlas|binocular|monocular|night-vision"
+  },
+  {
+   "id": "cash",
+   "match": "\\bcash\\b|small bills|safe deposit|coins"
+  },
+  {
+   "id": "trash-bags",
+   "match": "trash bags?|garbage|contractor bags?|waste bags|zip.?top|freezer bags?|\\bbags\\b"
+  },
+  {
+   "id": "whistle",
+   "match": "whistle|signal mirror|flare|air horn"
+  },
+  {
+   "id": "sewing",
+   "match": "sewing|needle|thread|repair kit|patch kit"
+  },
+  {
+   "id": "fishing",
+   "match": "fishing|tackle|snare|\\btraps?\\b|rod and reel|spinning rod|hook, swivel"
+  },
+  {
+   "id": "duct-tape",
+   "match": "duct tape|zip ties?|plastic sheeting|\\btape\\b"
+  },
+  {
+   "id": "wheel-chair",
+   "match": "walker|\\bcane\\b|wheelchair|shower chair|stool|lift chair|commode|grab bars|raised toilet|stair|mobility|power chair|scooter"
+  },
+  {
+   "id": "bicycle",
+   "match": "bicycle|\\bbike|wagon"
+  }
+ ],
+ "seeds": {
+  "crop-tomato": "crop-tomato",
+  "crop-pepper_sweet": "crop-pepper_sweet",
+  "crop-pepper_hot": "crop-pepper_hot",
+  "crop-eggplant": "crop-eggplant",
+  "crop-cucumber": "crop-cucumber",
+  "crop-squash_summer": "crop-squash_summer",
+  "crop-squash_winter": "crop-squash_winter",
+  "crop-pumpkin": "crop-pumpkin",
+  "crop-okra": "crop-okra",
+  "crop-carrot": "crop-carrot",
+  "crop-beet": "crop-beet",
+  "crop-radish": "crop-radish",
+  "crop-lettuce": "crop-lettuce",
+  "crop-spinach": "crop-spinach",
+  "crop-kale": "crop-kale",
+  "crop-collards": "crop-collards",
+  "crop-greens_mustard_turnip": "crop-collards",
+  "crop-cabbage_broccoli": "crop-cabbage_broccoli",
+  "crop-chard": "crop-chard",
+  "crop-onion": "onions",
+  "crop-garlic": "onions",
+  "crop-potato": "potatoes",
+  "crop-sweet_potato": "crop-sweet_potato",
+  "crop-bean_snap_pole": "crop-bean_snap_pole",
+  "crop-bean_snap_bush": "crop-bean_snap_pole",
+  "crop-bean_lima": "crop-bean_lima",
+  "crop-bean_dry": "dry-beans",
+  "crop-southern_pea": "crop-southern_pea",
+  "crop-pea_garden": "crop-pea_garden",
+  "crop-peanut": "crop-peanut",
+  "crop-watermelon": "crop-watermelon",
+  "crop-cantaloupe": "crop-cantaloupe",
+  "crop-corn_dent": "crop-corn_dent",
+  "crop-corn_sweet": "crop-corn_sweet",
+  "crop-corn_pop": "crop-corn_pop",
+  "crop-sorghum": "crop-sorghum",
+  "crop-basil": "crop-basil",
+  "crop-herbs_cool": "crop-herbs_cool",
+  "plant-apple": "plant-apple",
+  "plant-pear": "plant-pear",
+  "plant-peach": "plant-peach",
+  "plant-fig": "plant-fig",
+  "plant-persimmon": "plant-persimmon",
+  "plant-pawpaw": "plant-pawpaw",
+  "plant-pecan": "plant-pecan",
+  "plant-chestnut": "plant-chestnut",
+  "plant-citrus": "plant-citrus",
+  "plant-plum": "plant-plum",
+  "plant-blueberry": "plant-blueberry",
+  "plant-blackberry": "plant-blackberry",
+  "plant-raspberry": "plant-raspberry",
+  "plant-strawberry": "plant-strawberry",
+  "plant-grape": "plant-grape",
+  "plant-elderberry": "plant-elderberry",
+  "plant-asparagus": "plant-asparagus",
+  "plant-rhubarb": "plant-rhubarb",
+  "plant-echinacea": "plant-echinacea",
+  "plant-comfrey": "plant-comfrey",
+  "plant-yarrow": "plant-yarrow",
+  "plant-lemon_balm": "plant-lemon_balm",
+  "plant-aloe": "plant-aloe",
+  "crop-cannabis": "seed-packet",
+  "cannabis": "seed-packet"
+ },
+ "listIcons": {
+  "default": "compass",
+  "food": "wheat",
+  "health": "kitaid",
+  "gear": "tent",
+  "power": "bolt",
+  "defense": "shield",
+  "livestock": "chicken",
+  "seedbank": "sprout",
+  "dogfood": "bone",
+  "doghealth": "bone",
+  "jars": "mason",
+  "meat": "bowl"
+ },
+ "icons": {
+  "blaze-orange": "shield",
+  "pepper-spray": "shield",
+  "ear-protection": "shield",
+  "body-armor": "shield",
+  "gun-cleaning": "shield",
+  "ammo": "shield",
+  "gun-safe": "shield",
+  "handgun": "shield",
+  "shotgun": "shield",
+  "rifle": "shield",
+  "targets": "shield",
+  "lockbox": "shield",
+  "camera": "camera",
+  "door-security": "shield",
+  "hunting-license": "book",
+  "beehive": "honey",
+  "fence": "hook",
+  "feed-bin": "bowl",
+  "chicken-meat": "bowl",
+  "jerky": "bowl",
+  "canned-chicken": "tin",
+  "canned-tuna": "tincans",
+  "canned-soup": "tincans",
+  "canned-fruit": "tincans",
+  "applesauce": "tincans",
+  "tomato-sauce": "tincans",
+  "condiments": "salt",
+  "canned-veg": "tincans",
+  "hens": "chicken",
+  "hay": "wheat",
+  "first-aid": "kitaid",
+  "bug-spray": "drop",
+  "hearing-aid": "plug",
+  "pet-care": "bone",
+  "pet-carrier": "bone",
+  "dog-food": "bone",
+  "cat-food": "bone",
+  "bird-seed": "seeds",
+  "honey": "honey",
+  "vacuum-sealer": "jar",
+  "canning-lids": "mason",
+  "pressure-canner": "mason",
+  "mason-jars": "mason",
+  "dehydrator": "wheat",
+  "butcher": "sheet",
+  "beef": "bowl",
+  "pork": "bowl",
+  "venison": "bowl",
+  "fish": "bowl",
+  "thermometer": "kitaid",
+  "freezer": "battbank",
+  "radio": "radio",
+  "vinegar": "drop",
+  "salt": "salt",
+  "rice": "bowl",
+  "pasta": "bowl",
+  "dry-beans": "seeds",
+  "flour": "sack",
+  "wheat": "wheat",
+  "oats": "wheat",
+  "sugar": "sack",
+  "peanut-butter": "jar",
+  "nuts": "seeds",
+  "gas-can": "jerrycan",
+  "oil": "drop",
+  "coffee": "coffee",
+  "tea": "coffee",
+  "milk": "bowl",
+  "cheese": "bowl",
+  "egg": "bowl",
+  "baking-soda": "sack",
+  "spices": "salt",
+  "bread": "sack",
+  "potatoes": "sack",
+  "onions": "sack",
+  "dried-fruit": "bowl",
+  "juice": "drop",
+  "candy": "bowl",
+  "bucket": "tin",
+  "freeze-dried": "tin",
+  "cpap": "plug",
+  "oxygen": "aid",
+  "bp-monitor": "aid",
+  "co-alarm": "plug",
+  "fire-extinguisher": "fire",
+  "gloves-nitrile": "aid",
+  "masks": "aid",
+  "bandages": "kitaid",
+  "sanitizer": "soap",
+  "soap": "soap",
+  "toothbrush": "toothbrush",
+  "toilet-paper": "soap",
+  "feminine": "soap",
+  "diapers": "soap",
+  "sunscreen": "soap",
+  "glasses": "aid",
+  "medicine": "pillbottle",
+  "seed-packet": "seeds",
+  "herbs-fresh": "sprout",
+  "herb-rosemary": "sprout",
+  "herb-thyme": "sprout",
+  "herb-oregano": "sprout",
+  "herb-sage": "sprout",
+  "herb-mint": "sprout",
+  "herb-chives": "sprout",
+  "herb-lavender": "sprout",
+  "herb-chamomile": "sprout",
+  "ac-unit": "drop",
+  "thermostat": "drop",
+  "wood-stove": "fire",
+  "firewood": "fire",
+  "multimeter": "plug",
+  "lantern": "lantern",
+  "candles": "lantern",
+  "flashlight": "flashlight",
+  "matches": "matches",
+  "power-station": "battbank",
+  "generator": "generator",
+  "cord": "cord",
+  "inverter": "plug",
+  "solar-panel": "solar",
+  "wind": "turbine",
+  "blanket": "tent",
+  "lifepo4": "battery",
+  "batteries": "battery",
+  "fan": "drop",
+  "heater": "fire",
+  "propane": "fire",
+  "stove": "campfire",
+  "skillet": "skillet",
+  "can-opener": "tin",
+  "water-filter": "drop",
+  "water-jug": "canteen",
+  "hand-pump": "drop",
+  "sleeping-bag": "tent",
+  "mylar-blanket": "tent",
+  "tent": "tent",
+  "rope": "hook",
+  "knife": "hatchet",
+  "axe": "axe",
+  "shovel": "axe",
+  "garden-bed": "sprout",
+  "books": "book",
+  "garden-tools": "sprout",
+  "multitool": "axe",
+  "work-gloves": "hook",
+  "boots": "hook",
+  "cooler": "drop",
+  "clothing": "hook",
+  "backpack": "sack",
+  "compass": "compass",
+  "cash": "tag",
+  "trash-bags": "sack",
+  "whistle": "radio",
+  "sewing": "hook",
+  "fishing": "hook",
+  "duct-tape": "hook",
+  "wheel-chair": "kitaid",
+  "bicycle": "hook",
+  "crop-herbs_cool": "sprout",
+  "plant-aloe": "sprout",
+  "crop-tomato": "sprout",
+  "crop-pepper_sweet": "sprout",
+  "crop-pepper_hot": "sprout",
+  "crop-eggplant": "sprout",
+  "crop-cucumber": "sprout",
+  "crop-squash_summer": "sprout",
+  "crop-squash_winter": "sprout",
+  "crop-pumpkin": "sprout",
+  "crop-okra": "sprout",
+  "crop-carrot": "sprout",
+  "crop-beet": "sprout",
+  "crop-radish": "sprout",
+  "crop-lettuce": "sprout",
+  "crop-spinach": "sprout",
+  "crop-kale": "sprout",
+  "crop-collards": "sprout",
+  "crop-greens_mustard_turnip": "sprout",
+  "crop-cabbage_broccoli": "sprout",
+  "crop-chard": "sprout",
+  "crop-onion": "sprout",
+  "crop-garlic": "sprout",
+  "crop-potato": "sprout",
+  "crop-sweet_potato": "sprout",
+  "crop-bean_snap_pole": "sprout",
+  "crop-bean_snap_bush": "sprout",
+  "crop-bean_lima": "sprout",
+  "crop-bean_dry": "sprout",
+  "crop-southern_pea": "sprout",
+  "crop-pea_garden": "sprout",
+  "crop-peanut": "sprout",
+  "crop-watermelon": "sprout",
+  "crop-cantaloupe": "sprout",
+  "crop-corn_dent": "sprout",
+  "crop-corn_sweet": "sprout",
+  "crop-corn_pop": "sprout",
+  "crop-sorghum": "sprout",
+  "crop-basil": "sprout",
+  "plant-apple": "sprout",
+  "plant-pear": "sprout",
+  "plant-peach": "sprout",
+  "plant-fig": "sprout",
+  "plant-persimmon": "sprout",
+  "plant-pawpaw": "sprout",
+  "plant-pecan": "sprout",
+  "plant-chestnut": "sprout",
+  "plant-citrus": "sprout",
+  "plant-plum": "sprout",
+  "plant-blueberry": "sprout",
+  "plant-blackberry": "sprout",
+  "plant-raspberry": "sprout",
+  "plant-strawberry": "sprout",
+  "plant-grape": "sprout",
+  "plant-elderberry": "sprout",
+  "plant-asparagus": "sprout",
+  "plant-rhubarb": "sprout",
+  "plant-echinacea": "sprout",
+  "plant-comfrey": "sprout",
+  "plant-yarrow": "sprout",
+  "plant-lemon_balm": "sprout",
+  "crop-cannabis": "sprout",
+  "cannabis": "sprout"
+ }
+}
