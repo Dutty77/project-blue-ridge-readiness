@@ -1,11 +1,7 @@
-import { bearerToken, householdById, tokenMatches } from "@/lib/households";
-import { memberFromRequest } from "@/lib/session";
+import { authorizeHousehold } from "@/lib/tenant";
 
-/** Signed-in members of the household, or the household read token (Bearer or ?token=) for the nightly snapshot. */
+/** Signed-in members of the household, or anyone reading the demo sample. Read tokens are not accepted. */
 export async function canReadSheet(request: Request, id: string): Promise<boolean> {
-  if (!householdById(id)) return false;
-  const token = bearerToken(request) || new URL(request.url).searchParams.get("token") || "";
-  if (token && tokenMatches(id, token)) return true;
-  const member = await memberFromRequest(request);
-  return Boolean(member && member.householdId === id);
+  const access = await authorizeHousehold(request, id, "read");
+  return access.ok;
 }

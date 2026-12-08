@@ -1,5 +1,5 @@
-import { HousePicker } from "@/components/house-picker";
+import { PublicHome } from "@/components/public-home";
 
 export default function LandingPage() {
-  return <HousePicker />;
+  return <PublicHome />;
 }

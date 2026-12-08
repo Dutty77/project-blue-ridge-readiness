@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
-import { memberFromRequest } from "@/lib/session";
+import { featureResponse } from "@/lib/entitlements";
 import { listDeals } from "@/lib/deals";
+import { authorizeHousehold } from "@/lib/tenant";
 
 export async function GET(request: Request, context: { params: Promise<{ id: string }> }) {
   const { id } = await context.params;
-  const member = await memberFromRequest(request);
-  if (!member || member.householdId !== id) return NextResponse.json({ error: "Sign in to this household first." }, { status: 401 });
+  const access = await authorizeHousehold(request, id, "read");
+  if (!access.ok) return access.response;
+  const locked = await featureResponse(id, "deals");
+  if (locked) return locked;
   return NextResponse.json(await listDeals(id));
 }

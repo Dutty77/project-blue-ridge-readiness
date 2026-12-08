@@ -9,5 +9,14 @@ export async function GET(request: Request) {
   const member = await memberFromRequest(request);
   if (!member) return NextResponse.json({ error: "Sign in first." }, { status: 401 });
   const data = await computeLeaderboard();
-  return NextResponse.json({ ...data, you: member.householdId }, { headers: { "cache-control": "no-store" } });
+  const visible = new Set([member.householdId, "demo"]);
+  return NextResponse.json(
+    {
+      ...data,
+      winnerId: data.winnerId && visible.has(data.winnerId) ? data.winnerId : null,
+      standings: data.standings.filter((row) => visible.has(row.id)),
+      you: member.householdId,
+    },
+    { headers: { "cache-control": "no-store" } },
+  );
 }

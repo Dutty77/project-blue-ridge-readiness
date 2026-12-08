@@ -1,22 +1,21 @@
 import { idempotent } from "@/lib/idempotency";
 import { NextResponse } from "next/server";
-import { householdById } from "@/lib/households";
 import { memberFromRequest } from "@/lib/session";
+import { authorizeHousehold } from "@/lib/tenant";
 import { hideItem, listHidden, unhideItem, validHiddenKey } from "@/lib/hidden";
 
 type Ctx = { params: Promise<{ id: string }> };
 
-async function guard(request: Request, id: string) {
-  if (!householdById(id)) return { error: NextResponse.json({ error: "Unknown household." }, { status: 404 }) };
-  const member = await memberFromRequest(request);
-  if (!member || member.householdId !== id) return { error: NextResponse.json({ error: "Sign in to this household first." }, { status: 401 }) };
-  return { member };
+async function guard(request: Request, id: string, mode: "read" | "write") {
+  const access = await authorizeHousehold(request, id, mode);
+  if (!access.ok) return { error: access.response };
+  return { member: access.member };
 }
 
 /** GET: the household's "Don't need" items. */
 export async function GET(request: Request, context: Ctx) {
   const { id } = await context.params;
-  const g = await guard(request, id);
+  const g = await guard(request, id, "read");
   if (g.error) return g.error;
   return NextResponse.json({ hidden: await listHidden(id) });
 }
@@ -24,7 +23,7 @@ export async function GET(request: Request, context: Ctx) {
 /** POST {key, name?}: mark an item as not needed for the whole household. */
 async function POST_impl(request: Request, context: Ctx) {
   const { id } = await context.params;
-  const g = await guard(request, id);
+  const g = await guard(request, id, "write");
   if (g.error) return g.error;
   const body = (await request.json().catch(() => ({}))) as { key?: string; name?: string };
   const key = String(body.key ?? "");
@@ -37,7 +36,7 @@ async function POST_impl(request: Request, context: Ctx) {
 /** DELETE ?key=: put an item back on the list. */
 async function DELETE_impl(request: Request, context: Ctx) {
   const { id } = await context.params;
-  const g = await guard(request, id);
+  const g = await guard(request, id, "write");
   if (g.error) return g.error;
   const key = new URL(request.url).searchParams.get("key") ?? "";
   if (!validHiddenKey(key)) return NextResponse.json({ error: "Bad item key." }, { status: 400 });

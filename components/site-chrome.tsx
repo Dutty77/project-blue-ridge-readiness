@@ -6,6 +6,7 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState } from 
 import { OfflineBanner, OfflineWarmup, useNet } from "@/components/offline-status";
 import { useLists } from "@/components/bundle";
 import { SHOW_LEADERBOARD, SHOW_PLANNER } from "@/lib/flags";
+import { LegalLinks } from "@/components/legal-links";
 import { useProgress } from "@/components/progress-provider";
 import { Icon, Photo, ScriptTitle } from "@/components/r4";
 import { NavContext, type NavEntry } from "@/components/nav-context";
@@ -61,6 +62,7 @@ export function SiteChrome({ children, notices }: { children: React.ReactNode; n
     { href: `${base}/health`, label: "Health", icon: "aidtin" },
     ...(gearHasItems ? [{ href: `${base}/gear`, label: "Gear", icon: "axe" }] : []),
     { href: `${base}/power`, label: "Power", icon: "plug" },
+    ...(SHOW_PLANNER ? [{ href: `${base}/power-planner`, label: "Power planner", icon: "plug" }] : []),
     { href: `${base}/defense`, label: "Hunting & Defense", icon: "shield" },
     { href: `${base}/seeds`, label: "Seed Bank", icon: "seeds" },
     ...(hasLivestock ? [{ href: `${base}/livestock`, label: "Livestock", icon: "chicken" }] : []),
@@ -78,6 +80,7 @@ export function SiteChrome({ children, notices }: { children: React.ReactNode; n
     { href: `${base}/photos`, label: "Photos", icon: "camera" },
     { href: `${base}/binder`, label: "Print binder", icon: "type" },
     { href: `${base}/added-print`, label: "Added items (print)", icon: "type" },
+    { href: "/upgrade", label: "Upgrade", icon: "tag" },
     { href: "/credits", label: "Credits", icon: "book" },
     { href: "/install", label: "Install", icon: "tent" },
     { href: "/", label: "All houses", icon: "compass" },
@@ -194,6 +197,10 @@ export function SiteChrome({ children, notices }: { children: React.ReactNode; n
                 ) : null}
               </nav>
               <small>Project Blue Ridge Readiness · a stockpile plan for your household</small>
+              {user && user.emailVerified === false ? (
+                <p className="mt-2 text-base">Confirm your email. In this preview the link is printed in the server console.</p>
+              ) : null}
+              <LegalLinks />
             </div>
           </footer>
           {showTop && !onPlanner ? (

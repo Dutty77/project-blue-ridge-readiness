@@ -1,14 +1,17 @@
 import { getStore } from "@/lib/db";
 import { productImageFor } from "@/lib/deal-image";
-import { memberFromRequest } from "@/lib/session";
+import { authorizeHousehold } from "@/lib/tenant";
+import { featureResponse } from "@/lib/entitlements";
 
 type Ctx = { params: Promise<{ id: string; dealId: string }> };
 
 /** GET: redirects to the retailer's own product picture for this deal (og:image of its product page). 404 when there is none; the page then shows the item's thumbnail. */
 export async function GET(request: Request, context: Ctx) {
   const { id, dealId } = await context.params;
-  const member = await memberFromRequest(request);
-  if (!member || member.householdId !== id) return new Response(null, { status: 401 });
+  const access = await authorizeHousehold(request, id, "read");
+  if (!access.ok) return access.response;
+  const locked = await featureResponse(id, "deals");
+  if (locked) return locked;
   const store = await getStore();
   const row = await store.get("SELECT url FROM deals WHERE household_id = ? AND id = ? AND active = 1", [id, dealId]);
   const url = row?.url ? String(row.url) : "";

@@ -1,18 +1,18 @@
 import { NextResponse } from "next/server";
 import { SHOW_LEADERBOARD } from "@/lib/flags";
-import { adminAuthorized } from "@/lib/admin";
+import { ownerOrDeny } from "@/lib/admin";
 import { getStore } from "@/lib/db";
 import { householdById } from "@/lib/households";
 import { computeLeaderboard, ensureLeaderboardTables, loadSettings, saveSettings } from "@/lib/leaderboard";
 import type { LeaderboardSettings } from "@/lib/leaderboard-config";
 
-const deny = () => NextResponse.json({ error: "Admin token required." }, { status: 401 });
 const isDate = (v: unknown): v is string => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`));
 
 /** GET /api/admin/leaderboard[?asof=YYYY-MM-DD]  Settings, the claimed "first to finish" rows, and the current standings. */
 export async function GET(request: Request) {
   if (!SHOW_LEADERBOARD) return NextResponse.json({ error: "Not found." }, { status: 404 });
-  if (!adminAuthorized(request)) return deny();
+  const owner = await ownerOrDeny(request);
+  if (owner instanceof NextResponse) return owner;
   const store = await getStore();
   const settings = await loadSettings(store);
   const firsts = await store.all("SELECT season_id, category, household_id, achieved_at FROM leaderboard_firsts ORDER BY achieved_at");
@@ -29,7 +29,8 @@ export async function GET(request: Request) {
  */
 export async function PUT(request: Request) {
   if (!SHOW_LEADERBOARD) return NextResponse.json({ error: "Not found." }, { status: 404 });
-  if (!adminAuthorized(request)) return deny();
+  const owner = await ownerOrDeny(request);
+  if (owner instanceof NextResponse) return owner;
   const body = (await request.json().catch(() => null)) as Partial<Record<keyof LeaderboardSettings, unknown>> | null;
   if (!body || typeof body !== "object") return NextResponse.json({ error: "JSON body required." }, { status: 400 });
   const store = await getStore();
@@ -52,7 +53,7 @@ export async function PUT(request: Request) {
     }
   }
   if (body.winner !== undefined) {
-    if (body.winner !== null && (typeof body.winner !== "string" || !householdById(body.winner))) return NextResponse.json({ error: "winner must be a household id or null." }, { status: 400 });
+    if (body.winner !== null && (typeof body.winner !== "string" || (body.winner !== owner.householdId && !householdById(body.winner)))) return NextResponse.json({ error: "winner must be a household id or null." }, { status: 400 });
     next.winner = body.winner as string | null;
   }
   if (next.seasonEnd < next.seasonStart) return NextResponse.json({ error: "seasonEnd is before seasonStart." }, { status: 400 });
@@ -66,7 +67,8 @@ export async function PUT(request: Request) {
  */
 export async function DELETE(request: Request) {
   if (!SHOW_LEADERBOARD) return NextResponse.json({ error: "Not found." }, { status: 404 });
-  if (!adminAuthorized(request)) return deny();
+  const owner = await ownerOrDeny(request);
+  if (owner instanceof NextResponse) return owner;
   const url = new URL(request.url);
   const reset = url.searchParams.get("reset");
   const store = await getStore();

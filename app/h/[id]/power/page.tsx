@@ -1,13 +1,14 @@
 import { notFound } from "next/navigation";
 import { PowerView } from "@/components/power-view";
 import { readPower } from "@/lib/catalog";
-import { householdById, loadQuestions } from "@/lib/households";
+import { loadQuestions } from "@/lib/households";
+import { householdExists } from "@/lib/tenant";
 import { profileAnswers } from "@/lib/inventory-sheet";
 import { resolvePower, type PowerFile } from "@/lib/power";
 
 export default async function PowerPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  if (!householdById(id)) notFound();
+  if (!(await householdExists(id))) notFound();
   const power = readPower() as unknown as PowerFile & { summary?: unknown; priced?: string };
   const answers = await profileAnswers(id);
   const resolved = resolvePower(power, id, answers);

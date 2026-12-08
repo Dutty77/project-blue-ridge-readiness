@@ -1,20 +1,21 @@
 import { NextResponse } from "next/server";
 import { getStore } from "@/lib/db";
-import { adminAuthorized } from "@/lib/admin";
+import { ownerOrDeny } from "@/lib/admin";
 import { RECEIPT_COLUMNS, rowToReceipt } from "@/lib/receipts";
 
-const deny = () => NextResponse.json({ error: "Admin token required." }, { status: 401 });
-
-/** GET /api/admin/receipts?status=pending|done|unreadable|all&household=<id>  (oldest first) */
+/** GET /api/admin/receipts?status=pending|done|unreadable|all  Owner's household only. */
 export async function GET(request: Request) {
-  if (!adminAuthorized(request)) return deny();
+  const owner = await ownerOrDeny(request);
+  if (owner instanceof NextResponse) return owner;
   const url = new URL(request.url);
   const status = url.searchParams.get("status") ?? "pending";
-  const household = url.searchParams.get("household");
-  const where: string[] = [];
-  const args: string[] = [];
+  const requested = url.searchParams.get("household");
+  if (requested && requested !== owner.householdId) {
+    return NextResponse.json({ error: "That household belongs to another account." }, { status: 403 });
+  }
+  const where: string[] = ["household_id = ?"];
+  const args: string[] = [owner.householdId];
   if (status !== "all") { where.push("status = ?"); args.push(status); }
-  if (household) { where.push("household_id = ?"); args.push(household); }
   const store = await getStore();
   const rows = await store.all(
     `SELECT ${RECEIPT_COLUMNS} FROM receipts ${where.length ? `WHERE ${where.join(" AND ")}` : ""} ORDER BY created_at ASC LIMIT 200`,

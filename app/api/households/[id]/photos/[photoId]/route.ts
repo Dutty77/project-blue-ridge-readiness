@@ -1,22 +1,14 @@
 import { NextResponse } from "next/server";
 import { getStore } from "@/lib/db";
-import { bearerToken, tokenMatches } from "@/lib/households";
-import { memberFromRequest } from "@/lib/session";
-
-async function allowed(request: Request, id: string): Promise<boolean> {
-  if (tokenMatches(id, bearerToken(request))) return true;
-  const member = await memberFromRequest(request);
-  return Boolean(member && member.householdId === id);
-}
+import { authorizeHousehold } from "@/lib/tenant";
 
 export async function GET(
   request: Request,
   context: { params: Promise<{ id: string; photoId: string }> },
 ) {
   const { id, photoId } = await context.params;
-  if (!(await allowed(request, id))) {
-    return NextResponse.json({ error: "Not allowed." }, { status: 401 });
-  }
+  const access = await authorizeHousehold(request, id, "read");
+  if (!access.ok) return access.response;
   const store = await getStore();
   const row = await store.get(
     "SELECT mime, image_base64 FROM photos WHERE id = ? AND household_id = ?",
@@ -34,9 +26,8 @@ export async function POST(
   context: { params: Promise<{ id: string; photoId: string }> },
 ) {
   const { id, photoId } = await context.params;
-  if (!tokenMatches(id, bearerToken(request))) {
-    return NextResponse.json({ error: "The read token is required to review a photo." }, { status: 401 });
-  }
+  const access = await authorizeHousehold(request, id, "write");
+  if (!access.ok) return access.response;
   const body = (await request.json()) as { status?: string; note?: string };
   if (body.status !== "confirmed" && body.status !== "rejected") {
     return NextResponse.json({ error: "Status must be confirmed or rejected." }, { status: 400 });

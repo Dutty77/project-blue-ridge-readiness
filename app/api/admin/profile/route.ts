@@ -1,14 +1,16 @@
 import { NextResponse } from "next/server";
 import { getStore } from "@/lib/db";
-import { adminAuthorized } from "@/lib/admin";
+import { foreignHousehold, ownerOrDeny } from "@/lib/admin";
 
 type Row = { data: string; updated_by: string | null; updated_at: number | null } | null;
 
 /** GET /api/admin/profile?household=<id>  Test support: the raw stored profile row (not merged with seed answers), or null. */
 export async function GET(request: Request) {
-  if (!adminAuthorized(request)) return NextResponse.json({ error: "Admin token required." }, { status: 401 });
+  const owner = await ownerOrDeny(request);
+  if (owner instanceof NextResponse) return owner;
   const household = new URL(request.url).searchParams.get("household") ?? "";
-  if (!household) return NextResponse.json({ error: "household is required." }, { status: 400 });
+  const denied = foreignHousehold(owner, household);
+  if (denied) return denied;
   const store = await getStore();
   const row = await store.get("SELECT data, updated_by, updated_at FROM profiles WHERE household_id = ?", [household]);
   const out: Row = row ? { data: String(row.data), updated_by: row.updated_by ? String(row.updated_by) : null, updated_at: row.updated_at ? Number(row.updated_at) : null } : null;
@@ -17,9 +19,12 @@ export async function GET(request: Request) {
 
 /** PUT /api/admin/profile  { household, row }  Test cleanup: put a snapshot from GET back exactly (row null deletes the row). */
 export async function PUT(request: Request) {
-  if (!adminAuthorized(request)) return NextResponse.json({ error: "Admin token required." }, { status: 401 });
+  const owner = await ownerOrDeny(request);
+  if (owner instanceof NextResponse) return owner;
   const body = (await request.json()) as { household?: string; row?: Row };
   if (!body.household || body.row === undefined) return NextResponse.json({ error: "household and row are required." }, { status: 400 });
+  const denied = foreignHousehold(owner, body.household);
+  if (denied) return denied;
   const store = await getStore();
   if (body.row === null) {
     await store.run("DELETE FROM profiles WHERE household_id = ?", [body.household]);

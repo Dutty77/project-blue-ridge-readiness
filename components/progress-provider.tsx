@@ -1,6 +1,7 @@
 "use client";
 
 import { ScriptTitle, WaxSeal } from "@/components/r4";
+import { usePathname } from "next/navigation";
 import {
   createContext,
   useCallback,
@@ -21,7 +22,14 @@ const QUEUE_KEY = "blue-ridge-readiness-outbox-v2";
 const USER_KEY = "blue-ridge-readiness-user";
 
 type SyncState = "shared" | "saving" | "queued" | "error" | "local";
-type Member = { username: string; householdId: string };
+type Member = {
+  username: string;
+  householdId: string;
+  email?: string;
+  emailVerified?: boolean;
+  onboardingComplete?: boolean;
+  tier?: "free" | "premium";
+};
 
 type ProgressApi = {
   ready: boolean;
@@ -117,6 +125,8 @@ function rememberUser(user: Member | null) {
 }
 
 export function ProgressProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname() ?? "";
+  const readOnlySample = pathname.startsWith("/h/demo");
   const [booted, setBooted] = useState(false);
   const [user, setUser] = useState<Member | null>(null);
   const [state, setState] = useState<ProgressState>(EMPTY_PROGRESS);
@@ -282,6 +292,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
 
   const queueChange = useCallback(
     (next: ProgressState, delta: ProgressState) => {
+      if (readOnlySample) return;
       const before = stateRef.current;
       for (const key of Object.keys(delta.checks)) if (mem.base[`c:${key}`] === undefined) mem.base[`c:${key}`] = before.checks[key]?.at ?? 0;
       for (const key of Object.keys(delta.have)) if (mem.base[`h:${key}`] === undefined) mem.base[`h:${key}`] = before.have[key]?.at ?? 0;
@@ -294,7 +305,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       }
       void flush();
     },
-    [flush, remember],
+    [flush, readOnlySample, remember],
   );
 
   const api = useMemo<ProgressApi>(
@@ -392,10 +403,8 @@ export function AuthGate({
   householdId: string;
   householdName: string;
 }) {
-  const [mode, setMode] = useState<"in" | "up">("in");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const [familyCode, setFamilyCode] = useState("");
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
 
@@ -404,15 +413,11 @@ export function AuthGate({
     setPending(true);
     setError("");
     try {
-      const response = await fetch(mode === "in" ? "/api/auth/login" : "/api/auth/signup", {
+      const response = await fetch("/api/auth/login", {
         method: "POST",
         credentials: "include",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify(
-          mode === "in"
-            ? { username, password }
-            : { username, password, familyCode, householdId },
-        ),
+        body: JSON.stringify({ email: username, password }),
       });
       const body = (await response.json()) as { error?: string; user?: Member };
       if (!response.ok || !body.user) {
@@ -446,38 +451,26 @@ export function AuthGate({
           <p className="eyebrow text-center">{householdName}</p>
           <ScriptTitle className="small mx-auto text-center" />
           <p className="mt-4 text-center text-xl leading-relaxed">
-            Sign in for this household. The checklist is shared with the other people in the house. No email.
+            Sign in with the email for this household. New accounts start from the sign-up page. There is no household code.
           </p>
           <form onSubmit={submit} className="paper-card mt-6 p-5">
-            <div className="grid grid-cols-2 gap-2">
-              <Button type="button" className="h-14" variant={mode === "in" ? "default" : "outline"} onClick={() => setMode("in")}>
-                Sign in
-              </Button>
-              <Button type="button" className="h-14" variant={mode === "up" ? "default" : "outline"} onClick={() => setMode("up")}>
-                Create account
-              </Button>
-            </div>
             <label className="mt-4 block text-lg font-bold" htmlFor="username">
-              Username
+              Email
             </label>
-            <Input id="username" autoComplete="username" value={username} onChange={(event) => setUsername(event.target.value)} className="mt-1 h-14 text-lg" />
+            <Input id="username" type="email" autoComplete="email" value={username} onChange={(event) => setUsername(event.target.value)} className="mt-1 h-14 text-lg" />
             <label className="mt-3 block text-lg font-bold" htmlFor="password">
               Password
             </label>
-            <Input id="password" type="password" autoComplete={mode === "in" ? "current-password" : "new-password"} value={password} onChange={(event) => setPassword(event.target.value)} className="mt-1 h-14 text-lg" />
-            {mode === "up" ? (
-              <>
-                <label className="mt-3 block text-lg font-bold" htmlFor="family-code">
-                  Family code
-                </label>
-                <Input id="family-code" autoComplete="off" value={familyCode} onChange={(event) => setFamilyCode(event.target.value)} className="mt-1 h-14 text-lg" />
-                <p className="mt-1 text-base">Enter the household code you were given.</p>
-              </>
-            ) : null}
+            <Input id="password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} className="mt-1 h-14 text-lg" />
             {error ? <p className="mt-3 text-lg font-bold text-[var(--copper-d)]">{error}</p> : null}
             <Button type="submit" className="mt-5 h-14 w-full text-lg" disabled={pending}>
-              {pending ? "One moment…" : mode === "in" ? "Sign in" : "Create account"}
+              {pending ? "One moment…" : "Sign in"}
             </Button>
+            <p className="mt-4 text-base">
+              <a href="/signup">Create an account</a>
+              {" · "}
+              <a href="/forgot">Forgot password</a>
+            </p>
           </form>
         </div>
       </main>

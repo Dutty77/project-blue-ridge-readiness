@@ -30,7 +30,10 @@ export const metadata: Metadata = {
   applicationName: "Project Blue Ridge Readiness",
   appleWebApp: { capable: true, title: "Project Blue Ridge Readiness", statusBarStyle: "black-translucent" },
   icons: {
-    icon: "/icons/icon-192.png",
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
     apple: "/icons/apple-touch-icon.png",
   },
 };

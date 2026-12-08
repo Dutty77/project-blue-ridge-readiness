@@ -2,9 +2,10 @@ import { idempotent } from "@/lib/idempotency";
 import { NextResponse } from "next/server";
 import { randomBytes } from "node:crypto";
 import { getStore } from "@/lib/db";
-import { householdById } from "@/lib/households";
 import { PHOTO_MAX_BYTES } from "@/lib/photo-size";
 import { memberFromRequest } from "@/lib/session";
+import { authorizeHousehold } from "@/lib/tenant";
+import { limitResponse } from "@/lib/entitlements";
 import { ADDITION_COLUMNS, applyAllocation, applyMatch, catalogFor, getAddition, matchItem, revertMatch, rowToAddition, type JarStored, type MeatStored } from "@/lib/additions";
 import { cleanJar, cleanMeat, planJar, planMeat } from "@/lib/stock";
 import { sizeByFlOz } from "@/lib/jars";
@@ -13,13 +14,10 @@ import { logPurchase, parseMoney } from "@/lib/purchases";
 
 type Ctx = { params: Promise<{ id: string }> };
 
-async function guard(request: Request, id: string) {
-  if (!householdById(id)) return { error: NextResponse.json({ error: "Unknown household." }, { status: 404 }) };
-  const member = await memberFromRequest(request);
-  if (!member || member.householdId !== id) {
-    return { error: NextResponse.json({ error: "Sign in to this household first." }, { status: 401 }) };
-  }
-  return { member };
+async function guard(request: Request, id: string, mode: "read" | "write") {
+  const access = await authorizeHousehold(request, id, mode);
+  if (!access.ok) return { error: access.response };
+  return { member: access.member };
 }
 
 function safeJson(text: string): unknown {
@@ -28,7 +26,7 @@ function safeJson(text: string): unknown {
 
 export async function GET(request: Request, context: Ctx) {
   const { id } = await context.params;
-  const g = await guard(request, id);
+  const g = await guard(request, id, "read");
   if (g.error) return g.error;
   const store = await getStore();
   const rows = await store.all(`SELECT ${ADDITION_COLUMNS} FROM additions WHERE household_id = ? ORDER BY created_at DESC`, [id]);
@@ -37,8 +35,10 @@ export async function GET(request: Request, context: Ctx) {
 
 async function POST_impl(request: Request, context: Ctx) {
   const { id } = await context.params;
-  const g = await guard(request, id);
+  const g = await guard(request, id, "write");
   if (g.error) return g.error;
+  const limited = await limitResponse(id, "additions");
+  if (limited) return limited;
   const member = g.member!;
   const form = await request.formData();
   const name = String(form.get("name") ?? "").trim().slice(0, 160);
@@ -148,7 +148,7 @@ async function POST_impl(request: Request, context: Ctx) {
 
 async function DELETE_impl(request: Request, context: Ctx) {
   const { id } = await context.params;
-  const g = await guard(request, id);
+  const g = await guard(request, id, "write");
   if (g.error) return g.error;
   const addId = new URL(request.url).searchParams.get("id") ?? "";
   const addition = await getAddition(addId);
@@ -166,7 +166,7 @@ async function DELETE_impl(request: Request, context: Ctx) {
  */
 async function PATCH_impl(request: Request, context: Ctx) {
   const { id } = await context.params;
-  const g = await guard(request, id);
+  const g = await guard(request, id, "write");
   if (g.error) return g.error;
   const member = g.member!;
   const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;

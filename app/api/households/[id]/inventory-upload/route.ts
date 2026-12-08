@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { householdById } from "@/lib/households";
-import { memberFromRequest } from "@/lib/session";
+import { authorizeHousehold } from "@/lib/tenant";
+import { featureResponse } from "@/lib/entitlements";
 import { buildSheetModel, planUpload } from "@/lib/sheet-model";
 import { readUploadCsv, readUploadXlsx } from "@/lib/sheet-export";
 
@@ -8,9 +8,10 @@ import { readUploadCsv, readUploadXlsx } from "@/lib/sheet-export";
  *  Nothing is saved here; the page applies the plan through the normal progress, notes and additions APIs. */
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
   const { id } = await context.params;
-  if (!householdById(id)) return NextResponse.json({ error: "Unknown household." }, { status: 404 });
-  const member = await memberFromRequest(request);
-  if (!member || member.householdId !== id) return NextResponse.json({ error: "Sign in to this household first." }, { status: 401 });
+  const access = await authorizeHousehold(request, id, "write");
+  if (!access.ok) return access.response;
+  const locked = await featureResponse(id, "spreadsheet");
+  if (locked) return locked;
   const form = await request.formData().catch(() => null);
   const file = form?.get("file");
   if (!file || typeof file === "string") return NextResponse.json({ error: "Choose a spreadsheet file (.xlsx or .csv)." }, { status: 400 });

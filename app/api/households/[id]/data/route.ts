@@ -1,15 +1,13 @@
 import { NextResponse } from "next/server";
 import { getStore } from "@/lib/db";
-import { bearerToken, householdById, tokenMatches } from "@/lib/households";
+import { authorizeHousehold } from "@/lib/tenant";
 
 const SLOTS = ["food", "health", "weeklyFood", "weeklyHealth", "gear", "stores", "meals", "plan"] as const;
 
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
   const { id } = await context.params;
-  if (!householdById(id)) return NextResponse.json({ error: "Unknown household." }, { status: 404 });
-  if (!tokenMatches(id, bearerToken(request))) {
-    return NextResponse.json({ error: "The read token is required." }, { status: 401 });
-  }
+  const access = await authorizeHousehold(request, id, "write");
+  if (!access.ok) return access.response;
   const body = (await request.json()) as {
     note?: string;
     food?: unknown;

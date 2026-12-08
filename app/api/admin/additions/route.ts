@@ -1,21 +1,22 @@
 import { NextResponse } from "next/server";
 import { getStore } from "@/lib/db";
-import { adminAuthorized } from "@/lib/admin";
+import { ownerOrDeny } from "@/lib/admin";
 import { ADDITION_COLUMNS, applyMatch, catalogFor, getAddition, matchItem, revertMatch, rowToAddition } from "@/lib/additions";
 import { ADD_CATEGORIES } from "@/lib/catalog";
 
-const deny = () => NextResponse.json({ error: "Admin token required." }, { status: 401 });
-
-/** GET /api/admin/additions?status=needs_sorting|added|matched|all&household=<id> */
+/** GET /api/admin/additions?status=needs_sorting|added|matched|all  Owner's household only. */
 export async function GET(request: Request) {
-  if (!adminAuthorized(request)) return deny();
+  const owner = await ownerOrDeny(request);
+  if (owner instanceof NextResponse) return owner;
   const url = new URL(request.url);
   const status = url.searchParams.get("status") ?? "needs_sorting";
-  const household = url.searchParams.get("household");
-  const where: string[] = [];
-  const args: string[] = [];
+  const requested = url.searchParams.get("household");
+  if (requested && requested !== owner.householdId) {
+    return NextResponse.json({ error: "That household belongs to another account." }, { status: 403 });
+  }
+  const where: string[] = ["household_id = ?"];
+  const args: string[] = [owner.householdId];
   if (status !== "all") { where.push("status = ?"); args.push(status); }
-  if (household) { where.push("household_id = ?"); args.push(household); }
   const store = await getStore();
   const rows = await store.all(
     `SELECT ${ADDITION_COLUMNS} FROM additions ${where.length ? `WHERE ${where.join(" AND ")}` : ""} ORDER BY created_at ASC`,
@@ -37,10 +38,11 @@ export async function GET(request: Request) {
  * Without one, the name is matched automatically; if nothing matches it goes to My Additions.
  */
 export async function POST(request: Request) {
-  if (!adminAuthorized(request)) return deny();
+  const owner = await ownerOrDeny(request);
+  if (owner instanceof NextResponse) return owner;
   const body = (await request.json()) as Record<string, unknown>;
   const addition = await getAddition(String(body.id ?? ""));
-  if (!addition) return NextResponse.json({ error: "Not found." }, { status: 404 });
+  if (!addition || addition.householdId !== owner.householdId) return NextResponse.json({ error: "Not found." }, { status: 404 });
   const store = await getStore();
   await revertMatch(store, addition, "your assistant");
   const name = typeof body.name === "string" && body.name.trim() ? body.name.trim().slice(0, 160) : addition.name;
@@ -72,9 +74,10 @@ export async function POST(request: Request) {
 
 /** DELETE /api/admin/additions?id=<id>  (reverses any list change it made) */
 export async function DELETE(request: Request) {
-  if (!adminAuthorized(request)) return deny();
+  const owner = await ownerOrDeny(request);
+  if (owner instanceof NextResponse) return owner;
   const addition = await getAddition(new URL(request.url).searchParams.get("id") ?? "");
-  if (!addition) return NextResponse.json({ error: "Not found." }, { status: 404 });
+  if (!addition || addition.householdId !== owner.householdId) return NextResponse.json({ error: "Not found." }, { status: 404 });
   const store = await getStore();
   await revertMatch(store, addition, "your assistant");
   await store.run("DELETE FROM additions WHERE id = ?", [addition.id]);

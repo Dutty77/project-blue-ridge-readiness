@@ -3,6 +3,8 @@ import { NextResponse } from "next/server";
 import { randomBytes } from "node:crypto";
 import { getStore } from "@/lib/db";
 import { memberFromRequest } from "@/lib/session";
+import { authorizeHousehold } from "@/lib/tenant";
+import { featureResponse } from "@/lib/entitlements";
 import { getDeal } from "@/lib/deals";
 import { logPurchase } from "@/lib/purchases";
 
@@ -11,8 +13,11 @@ type Ctx = { params: Promise<{ id: string; dealId: string }> };
 /** POST {qty?} — logs that the household got this deal. Matched deals log a purchase (the page updates the list itself); unmatched ones go to My Additions. */
 async function POST_impl(request: Request, context: Ctx) {
   const { id, dealId } = await context.params;
-  const member = await memberFromRequest(request);
-  if (!member || member.householdId !== id) return NextResponse.json({ error: "Sign in to this household first." }, { status: 401 });
+  const access = await authorizeHousehold(request, id, "write");
+  if (!access.ok) return access.response;
+  const locked = await featureResponse(id, "deals");
+  if (locked) return locked;
+  const member = access.member;
   const deal = await getDeal(id, dealId);
   if (!deal) return NextResponse.json({ error: "That deal is gone." }, { status: 404 });
   const body = (await request.json().catch(() => ({}))) as { qty?: number };
@@ -56,8 +61,10 @@ async function POST_impl(request: Request, context: Ctx) {
 /** DELETE — undoes "Got it": removes the purchase row and any My Additions entry it made. */
 async function DELETE_impl(request: Request, context: Ctx) {
   const { id, dealId } = await context.params;
-  const member = await memberFromRequest(request);
-  if (!member || member.householdId !== id) return NextResponse.json({ error: "Sign in to this household first." }, { status: 401 });
+  const access = await authorizeHousehold(request, id, "write");
+  if (!access.ok) return access.response;
+  const locked = await featureResponse(id, "deals");
+  if (locked) return locked;
   const store = await getStore();
   const rows = await store.all("SELECT id, addition_id FROM purchases WHERE household_id = ? AND deal_id = ?", [id, dealId]);
   for (const row of rows) {

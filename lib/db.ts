@@ -229,6 +229,25 @@ CREATE TABLE IF NOT EXISTS not_for_us (
   source TEXT
 );
 CREATE INDEX IF NOT EXISTS not_for_us_household ON not_for_us (household_id, created_at);
+CREATE TABLE IF NOT EXISTS email_tokens (
+  id TEXT PRIMARY KEY,
+  user_id INTEGER NOT NULL,
+  purpose TEXT NOT NULL,
+  token_hash TEXT NOT NULL,
+  expires_at INTEGER NOT NULL,
+  used_at INTEGER
+);
+CREATE INDEX IF NOT EXISTS email_tokens_lookup ON email_tokens (token_hash, purpose);
+CREATE TABLE IF NOT EXISTS subscriptions (
+  household_id TEXT PRIMARY KEY,
+  user_id INTEGER NOT NULL,
+  plan TEXT NOT NULL,
+  status TEXT NOT NULL,
+  stripe_customer_id TEXT,
+  stripe_subscription_id TEXT,
+  current_period_end INTEGER,
+  updated_at INTEGER NOT NULL
+);
 `;
 
 const EXTRA_TABLES = SCHEMA.slice(SCHEMA.indexOf("CREATE TABLE IF NOT EXISTS help_questions"));
@@ -291,6 +310,16 @@ function remoteStore(client: Client): Store {
       await client.execute({ sql, args });
     },
   };
+}
+
+async function addColumn(store: Store, table: string, name: string, type: string) {
+  const cols = await store.all(`PRAGMA table_info(${table})`);
+  if (cols.some((column) => String(column.name) === name)) return;
+  try {
+    await store.exec(`ALTER TABLE ${table} ADD COLUMN ${name} ${type}`);
+  } catch {
+    /* Another instance may have added it first. */
+  }
 }
 
 async function migrate(store: Store) {
@@ -356,6 +385,19 @@ async function migrate(store: Store) {
     updated_at INTEGER NOT NULL
   )`);
   await store.exec(EXTRA_TABLES);
+  await addColumn(store, "users", "email", "TEXT");
+  await addColumn(store, "users", "email_lower", "TEXT");
+  await addColumn(store, "users", "email_verified_at", "INTEGER");
+  await addColumn(store, "users", "role", "TEXT NOT NULL DEFAULT 'member'");
+  await addColumn(store, "users", "google_sub", "TEXT");
+  await addColumn(store, "users", "onboarding_done", "INTEGER NOT NULL DEFAULT 0");
+  await addColumn(store, "household_access", "zip", "TEXT");
+  await store.exec(
+    "CREATE UNIQUE INDEX IF NOT EXISTS users_email_lower ON users(email_lower) WHERE email_lower IS NOT NULL",
+  );
+  await store.exec(
+    "CREATE UNIQUE INDEX IF NOT EXISTS users_google_sub ON users(google_sub) WHERE google_sub IS NOT NULL",
+  );
   const addCols = new Set((await store.all("PRAGMA table_info(additions)")).map((c) => String(c.name)));
   const wanted: Array<[string, string]> = [
     ["receipt_id", "TEXT"],
@@ -397,7 +439,7 @@ export async function getStore(): Promise<Store> {
 
 async function openLibsql(url: string, authToken?: string): Promise<Store> {
   const { createClient } = await import("@libsql/client");
-  const client = createClient({ url, authToken });
+  const client = createClient(authToken ? { url, authToken } : { url });
   const store = remoteStore(client);
   await store.exec(SCHEMA);
   return store;

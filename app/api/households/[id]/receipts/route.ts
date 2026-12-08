@@ -2,26 +2,28 @@ import { idempotent } from "@/lib/idempotency";
 import { NextResponse } from "next/server";
 import { randomBytes } from "node:crypto";
 import { getStore } from "@/lib/db";
-import { householdById } from "@/lib/households";
 import { PHOTO_MAX_BYTES } from "@/lib/photo-size";
 import { memberFromRequest } from "@/lib/session";
+import { authorizeHousehold } from "@/lib/tenant";
+import { featureResponse } from "@/lib/entitlements";
 import { RECEIPT_COLUMNS, RECEIPT_MAX_IMAGES, deleteReceipt, getReceipt, rowToReceipt } from "@/lib/receipts";
 
 type Ctx = { params: Promise<{ id: string }> };
 
-async function guard(request: Request, id: string) {
-  if (!householdById(id)) return { error: NextResponse.json({ error: "Unknown household." }, { status: 404 }) };
-  const member = await memberFromRequest(request);
-  if (!member || member.householdId !== id) {
-    return { error: NextResponse.json({ error: "Sign in to this household first." }, { status: 401 }) };
+async function guard(request: Request, id: string, mode: "read" | "write") {
+  const access = await authorizeHousehold(request, id, mode);
+  if (!access.ok) return { error: access.response };
+  if (mode === "write") {
+    const locked = await featureResponse(id, "receipts");
+    if (locked) return { error: locked };
   }
-  return { member };
+  return { member: access.member };
 }
 
 /** GET  the household's receipts (newest first, no image data). */
 export async function GET(request: Request, context: Ctx) {
   const { id } = await context.params;
-  const g = await guard(request, id);
+  const g = await guard(request, id, "read");
   if (g.error) return g.error;
   const store = await getStore();
   const rows = await store.all(`SELECT ${RECEIPT_COLUMNS} FROM receipts WHERE household_id = ? ORDER BY created_at DESC LIMIT 50`, [id]);
@@ -31,7 +33,7 @@ export async function GET(request: Request, context: Ctx) {
 /** POST multipart: photos (1–12 files, each under the photo limit), store?, date? (YYYY-MM-DD). */
 async function POST_impl(request: Request, context: Ctx) {
   const { id } = await context.params;
-  const g = await guard(request, id);
+  const g = await guard(request, id, "write");
   if (g.error) return g.error;
   const member = g.member!;
   const form = await request.formData();
@@ -71,7 +73,7 @@ async function POST_impl(request: Request, context: Ctx) {
 /** DELETE ?id=  a family member can withdraw a receipt that is still pending or was unreadable. */
 async function DELETE_impl(request: Request, context: Ctx) {
   const { id } = await context.params;
-  const g = await guard(request, id);
+  const g = await guard(request, id, "write");
   if (g.error) return g.error;
   const store = await getStore();
   const receipt = await getReceipt(store, new URL(request.url).searchParams.get("id") ?? "");

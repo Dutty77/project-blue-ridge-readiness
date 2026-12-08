@@ -975,6 +975,21 @@ function AddFood({
   openPicker: (current: string, onPick: (sub: string) => void) => void;
 }) {
   const [step, setStep] = useState<Step>({ kind: "scan" });
+  const [allowScan, setAllowScan] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/entitlements", { credentials: "include" })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((body: { features?: { barcode?: boolean } } | null) => {
+        if (alive) setAllowScan(Boolean(body?.features?.barcode));
+      })
+      .catch(() => {
+        if (alive) setAllowScan(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
   const [q, setQ] = useState("");
   const [results, setResults] = useState<Candidate[]>([]);
   const [busy, setBusy] = useState("");
@@ -1042,7 +1057,15 @@ function AddFood({
         {step.kind === "scan" ? (
           <>
             <p className="mp-premium-note"><span className="mp-premium">Premium</span> Scanning is part of Premium. Typing items in is always free.</p>
-            <Scanner onCode={(code) => void byUpc(code)} busy={busy} upc={upc} setUpc={setUpc} />
+            {allowScan ? (
+              <Scanner onCode={(code) => void byUpc(code)} busy={busy} upc={upc} setUpc={setUpc} />
+            ) : (
+              <div className="mp-confirm">
+                <p><b>Barcode scanning is locked on the free plan.</b></p>
+                <p className="mp-small">Upgrade to Premium to use the camera. Typing a name stays free.</p>
+                <a className="mp-save" href="/upgrade">See Premium</a>
+              </div>
+            )}
             <button type="button" className="mp-chip-btn mp-wide" onClick={() => setStep({ kind: "search" })}>
               Type it in instead (free)
             </button>

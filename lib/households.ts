@@ -91,7 +91,8 @@ export type HouseholdBundle = {
 };
 
 export async function loadHouseholdBundle(id: string): Promise<HouseholdBundle | null> {
-  const meta = householdById(id);
+  const { resolveHousehold } = await import("@/lib/tenant");
+  const meta = await resolveHousehold(id);
   if (!meta) return null;
   const store = await getStore();
   const saved = await store.all(

@@ -2,16 +2,15 @@ import { idempotent } from "@/lib/idempotency";
 import { NextResponse } from "next/server";
 import { randomBytes } from "node:crypto";
 import { getStore } from "@/lib/db";
-import { householdById } from "@/lib/households";
 import { PHOTO_MAX_BYTES } from "@/lib/photo-size";
 import { memberFromRequest } from "@/lib/session";
+import { authorizeHousehold } from "@/lib/tenant";
+import { limitResponse } from "@/lib/entitlements";
 
 export async function GET(request: Request, context: { params: Promise<{ id: string }> }) {
   const { id } = await context.params;
-  const member = await memberFromRequest(request);
-  if (!member || member.householdId !== id) {
-    return NextResponse.json({ error: "Sign in to this household first." }, { status: 401 });
-  }
+  const access = await authorizeHousehold(request, id, "read");
+  if (!access.ok) return access.response;
   const itemKey = new URL(request.url).searchParams.get("itemKey");
   const store = await getStore();
   const rows = itemKey
@@ -41,11 +40,11 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
 
 async function POST_impl(request: Request, context: { params: Promise<{ id: string }> }) {
   const { id } = await context.params;
-  if (!householdById(id)) return NextResponse.json({ error: "Unknown household." }, { status: 404 });
-  const member = await memberFromRequest(request);
-  if (!member || member.householdId !== id) {
-    return NextResponse.json({ error: "Sign in to this household first." }, { status: 401 });
-  }
+  const access = await authorizeHousehold(request, id, "write");
+  if (!access.ok) return access.response;
+  const member = access.member;
+  const limited = await limitResponse(id, "photos");
+  if (limited) return limited;
   const form = await request.formData();
   const file = form.get("file");
   if (!(file instanceof File)) {

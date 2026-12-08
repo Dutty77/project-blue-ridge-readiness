@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getStore } from "@/lib/db";
 import type { ProgressState } from "@/lib/progress";
 import { memberFromRequest } from "@/lib/session";
+import { DEMO_HOUSEHOLD_ID } from "@/lib/tenant";
 import { writeMark } from "@/lib/marks";
 import { catalogKeyForMark, logPurchase } from "@/lib/purchases";
 import { buildCatalog } from "@/lib/catalog";
@@ -38,6 +39,9 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   const member = await memberFromRequest(request);
   if (!member) return NextResponse.json({ error: "Sign in first." }, { status: 401 });
+  if (member.householdId === DEMO_HOUSEHOLD_ID) {
+    return NextResponse.json({ error: "The demo household is a read-only sample." }, { status: 403 });
+  }
   const body = (await request.json()) as ProgressState;
   const store = await getStore();
   const current = asState(

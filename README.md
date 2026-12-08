@@ -1,93 +1,124 @@
 # Project Blue Ridge Readiness
 
-A week-by-week food, health and gear preparedness plan for your household. Food is about $50 a week; health and hygiene is another $50 a week. This is the scrubbed public starting point for the paid app; it ships with one example household (`demo`).
+Local preview of a public emergency-preparedness and stockpile planning app. Owner: Sarah Dutton. One demo household ships with the sample lists. Do not add real names or personal data.
 
-Prices were checked December 4, 2026. The site does not invent a price. A line marked **Estimate** was a planning figure in that check, not a shelf tag. **Listed** means the price was seen in search results. **Verified** means a product page was opened.
+This preview is not deployed, does not use an existing Vercel project or database, and does not connect a live payment account. Stripe is test mode only, and the checked-in env example uses placeholders.
+
+The week-by-week food, health, and gear lists are the existing ones. New accounts, households, and billing live in separate modules (`lib/accounts.ts`, `lib/tenant.ts`, `lib/entitlements.ts`, `lib/billing.ts`) so a newer copy of the list app can be merged with a smaller diff.
 
 ## Run it locally
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Next prints the local address when the dev server starts.
+Open the address Next prints (usually http://localhost:3000). Create an account, finish the household step, then use the lists.
 
 ```bash
 npm test
 npm run build
 ```
 
-## How the checks are saved
+With no Turso variables, accounts and checks are stored in `.data/blue-ridge.sqlite` (Node's SQLite). That folder is gitignored.
 
-Check marks and shelf counts are saved in two places:
+To use the libSQL client against a local file instead:
 
-1. On the website, in a file named `.progress/family.json`, so every phone using this server sees the same list. There is no login. The family word is the only gate.
-2. On the phone or computer itself, so a check is not lost if the shared save fails.
-
-Use **Export progress** on the home page to download `blue-ridge-readiness-progress.json`. Another person can **Import a file** to merge that copy. Newer edits win, one line at a time.
-
-If you deploy this to a host with a read-only disk (a plain Vercel site is like that), the shared file will not stick. Checks still stay on each phone, and export/import is how you move them. A lasting shared list needs a host that can write a file, or a small database. This copy uses the file because it needs no account and no paid service.
-
-## Update the lists each week
-
-The lists live in `data/`. Replace a file and refresh the site. You do not edit the React pages to change a price.
-
-| File | What it is |
-| --- | --- |
-| `data/plan.md` | Goal, how to use the site, storage, buy order, timeline, nutrition, the dog, EBT and the OTC card |
-| `data/food.json` | Food categories, each with items (`pack_price`, `est_year_cost`, `price_status`), plus `gear` |
-| `data/health.json` | Health categories, `optional_benefits`, `children_optional`, `optional_extras`, and `dog` |
-| `data/weekly-food.json` | 52 weeks. People spend is `est_cost`. Dog lines are `dog_items` and `dog_cost` |
-| `data/weekly-health.json` | 52 weeks, same cost fields, including pantry gear |
-| `data/meals.md` | 15 pantry meals |
-| `data/stores.md` | Local stores, Food City, the Church online store, EBT and the OTC card |
-
-The banner reads `priced` from `data/food.json`. Change that field when you replace the files.
-
-A week looks like this. Keep these field names:
-
-```json
-{
-  "week": 1,
-  "date": "2027-01-01",
-  "theme": "Grains & starches + Canned meat & fish",
-  "items": [],
-  "est_cost": 49.73,
-  "cumulative": 49.73,
-  "dog_items": [],
-  "dog_cost": 0,
-  "est_cost_with_dog": 49.73,
-  "note": ""
-}
+```bash
+TURSO_DATABASE_URL='file:./blue-ridge-libsql.db' npm run dev
 ```
 
-Replace the JSON and markdown as they are. Do not rename fields. Do not run `scripts/build_data.py`. That script is an old draft and would overwrite these lists.
+Leave `TURSO_AUTH_TOKEN` unset for a file URL.
 
-Before January 1, 2027, the site opens Week 1 and marks it **Coming up**. After the week of December 24, 2027, it stays on Week 52.
+### Point it at a new Turso database later
+
+Create a **new** Turso database. Do not reuse a family or existing project database.
+
+```bash
+export TURSO_DATABASE_URL='libsql://your-new-db-your-org.turso.io'
+export TURSO_AUTH_TOKEN='paste-the-new-token'
+npm run db:migrate
+```
+
+`npm run db:migrate` creates tables and seeds the demo household lists from `data/`. It does not copy accounts. Put the same two variables in the host's environment when you eventually deploy. Do not commit the token.
 
 ## Accounts
 
-Each household has its own portal and its own family code, listed in `data/access.json`. A person picks a username and a password. There is no email. Passwords are stored as scrypt hashes. The browser keeps an httpOnly session cookie for 30 days. On an https host the cookie is marked Secure.
+Sign-up is email and password. Passwords are hashed with the existing scrypt helper. The session is a random id in the `sessions` table, sent as the `drp_session` cookie (`HttpOnly`, `SameSite=Lax`, `Secure` on https).
 
-Everyone signed in to a household shares that household's checklist. Each check records the username of the person who set it.
+There is no household code. Each new account gets its own household and an onboarding step: people and ages, pets, a place, and a ZIP code. The demo household at `/h/demo` stays a read-only sample.
 
-With no Turso environment variables, the app uses a SQLite file at `.data/blue-ridge.sqlite`. When `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` are set, the same tables are stored in Turso. Photos are JPEG bytes kept in that database, not on disk.
+Email confirmation and password reset links are printed in the server console in this preview. There is no mail provider. Google sign-in is implemented and stays off until `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are set.
 
-## A permanent public address
+The first account is an owner. `OWNER_EMAIL` is also an owner when that address signs up. Owner tools only see that owner's household. The old bearer tokens (`HELP_ADMIN_TOKEN`, `DEALS_ADMIN_TOKEN`) and household read tokens no longer open other people's data.
 
-See `DEPLOY.md` for the Vercel Hobby and Turso commands. The short version is: create a Turso database, run `npm run db:migrate` with its URL and token, set those two variables on the Vercel project, then `vercel deploy --prod`. No session secret is required.
+## Free and Premium
 
-## Don't need
+One entitlement check, `lib/entitlements.ts`, reads the `subscriptions` table.
 
-Every item on the food, health, gear, power, pets and livestock lists has a **Don't need** button. Tapping it removes the item from the lists, totals, cost meters, weekly plan, deals matching and the spreadsheet. The item moves to a **Removed items** section at the bottom of that page, where **Put back** restores it.
+| | Free | Premium |
+| --- | --- | --- |
+| Price | $0 | $2.99/month, $19.99/year, or $39.99 lifetime |
+| Households | 1 | 1 |
+| Food, health, and gear checklists, weekly plan, power checklist, meals, stores, search, profile, help | Yes | Yes |
+| Inventory counts | Yes | Yes |
+| Added items you type in | 40 | Unlimited |
+| Photos | 8 | Unlimited |
+| Barcode scanning | No | Yes |
+| Blackout power planner | No | Yes |
+| Hunting & defense | No | Yes |
+| Seed bank | No | Yes |
+| Livestock planner | No | Yes |
+| Deals | No | Yes |
+| Receipt photos | No | Yes |
+| Print binder | No | Yes |
+| Spreadsheet import and export | No | Yes |
 
-- Stored per household in the `item_hidden` table (household, base key, who, when). Keys look like `food:x`, `health:x`, `gear:x`, `power:pwX`, `livestock:x`, `dogfood:x`, `doghealth:x`; weekly lines map to their base key.
-- API: `GET/POST/DELETE /api/households/<id>/hidden` (signed-in family members only).
-- Livestock removals also apply to partner households that share the same flock.
-- The spreadsheet export has a **Removed** sheet (CSV: `?sheet=removed`).
-- Removing never deletes the original list data, so Put back is always safe.
+The upgrade page is `/upgrade`. Checkout calls Stripe only when a test secret (`sk_test_…`) and test price ids are set. Live keys (`sk_live_…`) are refused. The webhook is `POST /api/billing/webhook`. It checks the Stripe signature and writes the subscription row.
 
-## I bought stuff (receipts)
+On `npm run dev`, or when `BILLING_DEV_TOGGLE=1`, the upgrade page can grant Premium on this machine without Stripe. Set `BILLING_DEV_TOGGLE=0` to hide that switch. `next start` hides it unless the variable is `1`.
 
-Every household page has an **I bought stuff** button. It opens a sheet with Scan receipt (several photos per receipt, saved as a pending receipt for your assistant), Snap item and Type it (the additions flow). Items show under **Just added** on the home page and the I bought page, where anyone can tap Fix to change the name, count or kind, or remove it (which reverses the count). Every list item has big − / + buttons for the have count. Admin endpoints and the processing procedure are in `docs/receipt-processing.md`.
+## Environment variables
+
+Copy `.env.example` to `.env.local`.
+
+| Variable | Purpose |
+| --- | --- |
+| `TURSO_DATABASE_URL` | Unset for local SQLite. `file:…` for a libSQL file. `libsql://…` for a new Turso database. |
+| `TURSO_AUTH_TOKEN` | Required only for a remote Turso URL. |
+| `APP_URL` | Origin used in logged email links and Stripe return URLs. Default `http://localhost:3000`. |
+| `OWNER_EMAIL` | Optional extra owner address. |
+| `STRIPE_SECRET_KEY` | Test secret only. Placeholder disables Checkout. |
+| `STRIPE_WEBHOOK_SECRET` | Test webhook secret (`whsec_…`). |
+| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Test publishable key, unused until Checkout is configured. |
+| `STRIPE_PRICE_MONTH` `STRIPE_PRICE_YEAR` `STRIPE_PRICE_LIFETIME` | Stripe test price ids for $2.99, $19.99, and $39.99. |
+| `BILLING_DEV_TOGGLE` | `1` shows the local Premium switch. `0` hides it. |
+| `GOOGLE_CLIENT_ID` `GOOGLE_CLIENT_SECRET` | Both required or Google sign-in stays off. |
+| `NEXT_PUBLIC_SHOW_PLANNER` | `0` hides the power planner. Default on. |
+| `NEXT_PUBLIC_SHOW_LEADERBOARD` | `0` hides the leaderboard. Standings are limited to your household and the demo. |
+
+## Before a real launch
+
+- Legal review of the Terms, Privacy, and Refund pages. They are marked PLACEHOLDER. Support address: support@projectblueridgereadiness.com.
+- A real Stripe account, live mode only after review, with real price ids. Remove the local Premium switch in production (`BILLING_DEV_TOGGLE=0`).
+- A new Turso database and token. Not an existing one.
+- New hosting. Do not link or deploy an existing Vercel project. See `DEPLOY.md`.
+- A real email sender so verification and reset links are not printed to the console.
+- Google OAuth credentials, if Google sign-in should be on.
+- App store wrapper, if you want iOS and Android. Not built in this preview.
+
+## iOS and Android later (Capacitor and RevenueCat)
+
+Not built now. When you wrap it:
+
+- Keep using the hosted Next.js app inside a Capacitor webview. The API routes, session cookie, and database do not work as a fully static export.
+- Set `APP_URL` to the public https origin. Capacitor needs that origin in the server cookie and in Stripe return URLs.
+- Add RevenueCat for App Store and Play billing. Point a RevenueCat webhook at a new route that calls `grantPlan` in `lib/billing.ts`, the same function Stripe's webhook uses, so `lib/entitlements.ts` stays the only check.
+- Keep Stripe for the website. Store prices should match $2.99 / $19.99 / $39.99 or the stores' required tiers.
+- Ship the same Free vs Premium split. Do not add a second entitlement flag in the UI.
+
+## Lists
+
+Prices were checked December 4, 2026. The site does not invent a price. **Estimate**, **Listed**, and **Verified** mean what they meant in that check.
+
+Edit files in `data/` to change a list. You do not edit the React pages to change a price. Households created at sign-up read the shared files in `data/` until a row is saved for that household. The demo copy is `data/households/demo/`.

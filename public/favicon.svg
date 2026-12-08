@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <rect width="48" height="48" rx="8" fill="#1e3a2f"/>
-  <path d="M24 6 15 20h6L14 31h6l-7 11h22l-7-11h6L27 20h6L24 6Z" fill="#f4efe2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#22352a"/>
+  <path d="M32 8 20 26h8L18 40h8l-8 16h28l-8-16h8L36 26h8L32 8Z" fill="#f4efe2"/>
+  <text x="32" y="58" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="700" fill="#f4efe2">BR</text>
 </svg>

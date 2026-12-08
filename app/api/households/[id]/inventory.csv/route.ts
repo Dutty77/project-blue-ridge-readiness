@@ -1,6 +1,7 @@
 import { householdById } from "@/lib/households";
 import { inventorySheets } from "@/lib/inventory-sheet";
 import { canReadSheet } from "@/lib/sheet-access";
+import { featureResponse } from "@/lib/entitlements";
 import { toCsv } from "@/lib/xlsx";
 import { buildSheetModel } from "@/lib/sheet-model";
 import { buildEditableCsv } from "@/lib/sheet-export";
@@ -9,6 +10,8 @@ import { buildEditableCsv } from "@/lib/sheet-export";
 export async function GET(request: Request, context: { params: Promise<{ id: string }> }) {
   const { id } = await context.params;
   if (!(await canReadSheet(request, id))) return new Response("Sign in to this household first.", { status: 401 });
+  const locked = await featureResponse(id, "spreadsheet");
+  if (locked) return locked;
   const sheets = await inventorySheets(id);
   if (!sheets) return new Response("Unknown household.", { status: 404 });
   const which = new URL(request.url).searchParams.get("sheet") ?? "inventory";

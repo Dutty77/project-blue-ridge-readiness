@@ -1,7 +1,8 @@
 import { withSeedAnswers } from "@/lib/seed-answers";
 import { NextResponse } from "next/server";
 import { getStore } from "@/lib/db";
-import { bearerToken, householdById, loadQuestions, tokenMatches } from "@/lib/households";
+import { loadQuestions } from "@/lib/households";
+import { authorizeHousehold, resolveHousehold } from "@/lib/tenant";
 import { answersFilled, type Answers } from "@/lib/question-schema";
 import { PURCHASE_COLUMNS, rowToPurchase } from "@/lib/purchases";
 import { listHidden } from "@/lib/hidden";
@@ -10,11 +11,10 @@ import { RECEIPT_COLUMNS, rowToReceipt } from "@/lib/receipts";
 
 export async function GET(request: Request, context: { params: Promise<{ id: string }> }) {
   const { id } = await context.params;
-  const house = householdById(id);
+  const access = await authorizeHousehold(request, id, "read");
+  if (!access.ok) return access.response;
+  const house = await resolveHousehold(id);
   if (!house) return NextResponse.json({ error: "Unknown household." }, { status: 404 });
-  if (!tokenMatches(id, bearerToken(request))) {
-    return NextResponse.json({ error: "The read token is required." }, { status: 401 });
-  }
   const store = await getStore();
   const profileRow = await store.get(
     "SELECT data, updated_by, updated_at FROM profiles WHERE household_id = ?",
@@ -51,7 +51,6 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
   const receipts = (await store.all(`SELECT ${RECEIPT_COLUMNS} FROM receipts WHERE household_id = ? ORDER BY created_at DESC`, [id])).map(rowToReceipt);
   const receiptCounts = new Map<string, number>();
   for (const row of additions) if (row.receipt_id) receiptCounts.set(String(row.receipt_id), (receiptCounts.get(String(row.receipt_id)) ?? 0) + 1);
-  const token = house.readToken;
   return NextResponse.json({
     household: { id: house.id, name: house.name, place: house.place, people: house.people, pets: house.pets },
     answers,
@@ -84,7 +83,7 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
       reviewNote: row.review_note ? String(row.review_note) : "",
       by: row.username ? String(row.username) : null,
       at: Number(row.created_at),
-      url: `/api/households/${id}/photos/${row.id}?token=${token}`,
+      url: `/api/households/${id}/photos/${row.id}`,
     })),
     additions: additions.map((row) => ({
       id: String(row.id),

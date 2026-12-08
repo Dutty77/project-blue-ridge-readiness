@@ -1,20 +1,21 @@
 import { NextResponse } from "next/server";
 import { getStore } from "@/lib/db";
-import { adminAuthorized } from "@/lib/admin";
+import { ownerOrDeny } from "@/lib/admin";
 import { HELP_COLUMNS, rowToHelp } from "@/lib/help";
 
-const deny = () => NextResponse.json({ error: "Admin token required." }, { status: 401 });
-
-/** GET /api/admin/help?status=open|answered|all&household=<id> */
+/** GET /api/admin/help?status=open|answered|all  Owner's household only. */
 export async function GET(request: Request) {
-  if (!adminAuthorized(request)) return deny();
+  const owner = await ownerOrDeny(request);
+  if (owner instanceof NextResponse) return owner;
   const url = new URL(request.url);
   const status = url.searchParams.get("status") ?? "open";
-  const household = url.searchParams.get("household");
-  const where: string[] = [];
-  const args: string[] = [];
+  const requested = url.searchParams.get("household");
+  if (requested && requested !== owner.householdId) {
+    return NextResponse.json({ error: "That household belongs to another account." }, { status: 403 });
+  }
+  const where: string[] = ["household_id = ?"];
+  const args: string[] = [owner.householdId];
   if (status !== "all") { where.push("status = ?"); args.push(status); }
-  if (household) { where.push("household_id = ?"); args.push(household); }
   const store = await getStore();
   const rows = await store.all(
     `SELECT ${HELP_COLUMNS} FROM help_questions ${where.length ? `WHERE ${where.join(" AND ")}` : ""} ORDER BY created_at ASC`,
@@ -25,13 +26,14 @@ export async function GET(request: Request) {
 
 /** POST /api/admin/help {id, answer}  — answers (or re-answers) a question. */
 export async function POST(request: Request) {
-  if (!adminAuthorized(request)) return deny();
+  const owner = await ownerOrDeny(request);
+  if (owner instanceof NextResponse) return owner;
   const body = (await request.json().catch(() => ({}))) as { id?: string; answer?: string };
   const answer = String(body.answer ?? "").trim().slice(0, 8000);
   if (!body.id || !answer) return NextResponse.json({ error: "Send id and answer." }, { status: 400 });
   const store = await getStore();
-  const existing = await store.get("SELECT id FROM help_questions WHERE id = ?", [body.id]);
-  if (!existing) return NextResponse.json({ error: "Not found." }, { status: 404 });
+  const existing = await store.get("SELECT id, household_id FROM help_questions WHERE id = ?", [body.id]);
+  if (!existing || String(existing.household_id) !== owner.householdId) return NextResponse.json({ error: "Not found." }, { status: 404 });
   await store.run(
     "UPDATE help_questions SET answer = ?, answered_at = ?, status = 'answered', seen_at = NULL WHERE id = ?",
     [answer, Date.now(), body.id],
@@ -42,9 +44,12 @@ export async function POST(request: Request) {
 
 /** DELETE /api/admin/help?id=<id> */
 export async function DELETE(request: Request) {
-  if (!adminAuthorized(request)) return deny();
+  const owner = await ownerOrDeny(request);
+  if (owner instanceof NextResponse) return owner;
   const id = new URL(request.url).searchParams.get("id") ?? "";
   const store = await getStore();
-  await store.run("DELETE FROM help_questions WHERE id = ?", [id]);
+  const existing = await store.get("SELECT household_id FROM help_questions WHERE id = ?", [id]);
+  if (!existing || String(existing.household_id) !== owner.householdId) return NextResponse.json({ error: "Not found." }, { status: 404 });
+  await store.run("DELETE FROM help_questions WHERE id = ? AND household_id = ?", [id, owner.householdId]);
   return NextResponse.json({ ok: true });
 }

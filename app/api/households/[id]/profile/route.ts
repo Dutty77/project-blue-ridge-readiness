@@ -1,9 +1,10 @@
 import { idempotent } from "@/lib/idempotency";
 import { NextResponse } from "next/server";
 import { getStore } from "@/lib/db";
-import { householdById, loadQuestions } from "@/lib/households";
+import { loadQuestions } from "@/lib/households";
 import { answersFilled, type Answers } from "@/lib/question-schema";
 import { memberFromRequest } from "@/lib/session";
+import { authorizeHousehold } from "@/lib/tenant";
 import { withSeedAnswers } from "@/lib/seed-answers";
 
 function storedAnswers(raw: string | undefined): Answers {
@@ -15,10 +16,8 @@ function storedAnswers(raw: string | undefined): Answers {
 
 export async function GET(request: Request, context: { params: Promise<{ id: string }> }) {
   const { id } = await context.params;
-  const member = await memberFromRequest(request);
-  if (!member || member.householdId !== id) {
-    return NextResponse.json({ error: "Sign in to this household first." }, { status: 401 });
-  }
+  const access = await authorizeHousehold(request, id, "read");
+  if (!access.ok) return access.response;
   const store = await getStore();
   const row = await store.get("SELECT data, updated_by, updated_at FROM profiles WHERE household_id = ?", [
     id,
@@ -34,11 +33,9 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
 
 async function POST_impl(request: Request, context: { params: Promise<{ id: string }> }) {
   const { id } = await context.params;
-  if (!householdById(id)) return NextResponse.json({ error: "Unknown household." }, { status: 404 });
-  const member = await memberFromRequest(request);
-  if (!member || member.householdId !== id) {
-    return NextResponse.json({ error: "Sign in to this household first." }, { status: 401 });
-  }
+  const access = await authorizeHousehold(request, id, "write");
+  if (!access.ok) return access.response;
+  const member = access.member;
   const body = (await request.json()) as { answers?: Answers; merge?: boolean };
   const answers = body.answers && typeof body.answers === "object" ? body.answers : {};
   const store = await getStore();

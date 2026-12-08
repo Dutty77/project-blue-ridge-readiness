@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import { BinderView } from "@/components/binder-view";
-import { householdById } from "@/lib/households";
+import { PremiumLock } from "@/components/premium-lock";
+import { hasFeature } from "@/lib/entitlements";
+import { householdExists } from "@/lib/tenant";
 import { profileAnswers } from "@/lib/inventory-sheet";
 import { readPlannerData } from "@/lib/power-planner-data";
 import { buildSheetModel } from "@/lib/sheet-model";
@@ -10,7 +12,8 @@ import { SHOW_PLANNER } from "@/lib/flags";
 /** Printable household binder: every list with check boxes and have/need columns, household info, contacts, power plan, stores. */
 export default async function BinderPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  if (!householdById(id)) notFound();
+  if (!(await householdExists(id))) notFound();
+  if (!(await hasFeature(id, "binder"))) return <PremiumLock title="Print binder" householdId={id} />;
   const model = await buildSheetModel(id);
   if (!model) notFound();
   const answers = await profileAnswers(id);

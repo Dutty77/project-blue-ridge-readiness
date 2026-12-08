@@ -1,13 +1,18 @@
 import { notFound } from "next/navigation";
 import { SHOW_PLANNER } from "@/lib/flags";
 import { PowerPlanner } from "@/components/power-planner";
-import { HOUSEHOLDS, householdById, loadQuestions } from "@/lib/households";
+import { PremiumLock } from "@/components/premium-lock";
+import { hasFeature } from "@/lib/entitlements";
+import { loadQuestions } from "@/lib/households";
+import { householdExists, resolveHousehold } from "@/lib/tenant";
 import { profileAnswers } from "@/lib/inventory-sheet";
 import { readPlannerData } from "@/lib/power-planner-data";
 
 export default async function PowerPlannerPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  if (!SHOW_PLANNER || !householdById(id)) notFound();
+  if (!(await householdExists(id))) notFound();
+  if (!(await hasFeature(id, "power-planner"))) return <PremiumLock title="Blackout power planner" householdId={id} />;
+  if (!SHOW_PLANNER) notFound();
   const { planner: full, catalog } = readPlannerData();
   // other houses only contribute their starter appliance list; who lives there, health notes and CPAP details stay private to that house
   const planner = {
@@ -19,7 +24,8 @@ export default async function PowerPlannerPage({ params }: { params: Promise<{ i
       ]),
     ),
   };
-  const households = HOUSEHOLDS.map((h) => ({ id: h.id, name: h.name, place: h.place }));
+  const meta = await resolveHousehold(id);
+  const households = meta ? [{ id: meta.id, name: meta.name, place: meta.place }] : [];
   const answers = await profileAnswers(id);
   // option lists for the questions this wizard reuses from the Profile
   const questions = loadQuestions(id);

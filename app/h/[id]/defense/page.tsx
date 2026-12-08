@@ -1,15 +1,19 @@
 import { notFound } from "next/navigation";
+import { PremiumLock } from "@/components/premium-lock";
 import { DefenseView, type DefenseRow } from "@/components/defense-view";
+import { hasFeature } from "@/lib/entitlements";
+import { householdExists } from "@/lib/tenant";
 import { readDefense } from "@/lib/catalog";
 import { localDealsFor, resolveDefense, type DefenseFile, type LawTopic } from "@/lib/defense";
-import { householdById, loadQuestions } from "@/lib/households";
+import { loadQuestions } from "@/lib/households";
 import { profileAnswers } from "@/lib/inventory-sheet";
 
 const STATE_NAME: Record<string, string> = { NC: "North Carolina", VA: "Virginia", TX: "Texas" };
 
 export default async function DefensePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  if (!householdById(id)) notFound();
+  if (!(await householdExists(id))) notFound();
+  if (!(await hasFeature(id, "defense"))) return <PremiumLock title="Hunting & Defense" householdId={id} />;
   const file = readDefense() as unknown as DefenseFile;
   const answers = await profileAnswers(id);
   const r = resolveDefense(file, id, answers);

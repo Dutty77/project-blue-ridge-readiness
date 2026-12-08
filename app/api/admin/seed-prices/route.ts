@@ -1,15 +1,15 @@
 import { NextResponse } from "next/server";
-import { adminOrDealsAuthorized } from "@/lib/admin";
+import { ownerOrDeny } from "@/lib/admin";
 import { readSeedBank } from "@/lib/seed-bank";
 import { deleteSeedPrices, listSeedPrices, normalizeSeedPrice, seedCatalogForPrices, upsertSeedPrices, type SeedPriceRow } from "@/lib/seed-prices";
 
 
-const deny = () => NextResponse.json({ error: "Admin token required." }, { status: 401 });
 const noBank = () => NextResponse.json({ error: "Seed Bank data is not loaded." }, { status: 503 });
 
 /** GET /api/admin/seed-prices[?region=<id>][&item=<id>][&include=catalog] */
 export async function GET(request: Request) {
-  if (!adminOrDealsAuthorized(request)) return deny();
+  const owner = await ownerOrDeny(request);
+  if (owner instanceof NextResponse) return owner;
   const bank = readSeedBank();
   if (!bank) return noBank();
   const url = new URL(request.url);
@@ -31,7 +31,8 @@ export async function GET(request: Request) {
  * Upserts by (item_id, region, vendor). replace_regions first clears every price in those regions.
  */
 export async function PUT(request: Request) {
-  if (!adminOrDealsAuthorized(request)) return deny();
+  const owner = await ownerOrDeny(request);
+  if (owner instanceof NextResponse) return owner;
   const bank = readSeedBank();
   if (!bank) return noBank();
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
@@ -56,7 +57,8 @@ export async function PUT(request: Request) {
 
 /** DELETE /api/admin/seed-prices?region=<id>[&item=<id>][&vendor=<name>]  (region is required; add item and/or vendor to narrow it) */
 export async function DELETE(request: Request) {
-  if (!adminOrDealsAuthorized(request)) return deny();
+  const owner = await ownerOrDeny(request);
+  if (owner instanceof NextResponse) return owner;
   const url = new URL(request.url);
   const region = url.searchParams.get("region");
   if (!region) return NextResponse.json({ error: "region is required." }, { status: 400 });

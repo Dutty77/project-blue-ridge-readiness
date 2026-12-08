@@ -24,9 +24,17 @@ export function useOnline() {
 
 export function SpreadsheetButton({ compact = false }: { compact?: boolean }) {
   const { meta } = useLists();
+  const { user } = useProgress();
   const base = `/api/households/${meta.id}`;
   const [open, setOpen] = useState(false);
   const online = useOnline();
+  if (meta.id === "demo" || user?.tier !== "premium") {
+    return (
+      <p className="no-print text-lg">
+        Spreadsheet import and export are part of Premium. <Link href="/upgrade">Upgrade</Link>
+      </p>
+    );
+  }
   return (
     <div className="no-print sheet-tools">
       <span className="inline-flex flex-wrap items-center gap-2">

@@ -1,6 +1,16 @@
 import { getStore } from "@/lib/db";
 
-export type Member = { id: number; username: string; householdId: string };
+export type MemberRole = "owner" | "member";
+
+export type Member = {
+  id: number;
+  username: string;
+  householdId: string;
+  email: string;
+  role: MemberRole;
+  emailVerified: boolean;
+  onboardingComplete: boolean;
+};
 
 const MONTH = 60 * 60 * 24 * 30;
 
@@ -33,15 +43,25 @@ export async function memberFromRequest(request: Request): Promise<Member | null
   if (!id) return null;
   const store = await getStore();
   const row = await store.get(
-    `SELECT users.id AS id, users.username AS username, users.household_id AS household_id
+    `SELECT users.id AS id, users.username AS username, users.household_id AS household_id,
+            users.email AS email, users.role AS role, users.email_verified_at AS email_verified_at,
+            users.onboarding_done AS onboarding_done
      FROM sessions JOIN users ON users.id = sessions.user_id
      WHERE sessions.id = ? AND sessions.expires_at > ?`,
     [id, Date.now()],
   );
   if (!row) return null;
+  return memberFromRow(row);
+}
+
+export function memberFromRow(row: Record<string, unknown>): Member {
   return {
     id: Number(row.id),
     username: String(row.username),
     householdId: String(row.household_id ?? "demo"),
+    email: row.email ? String(row.email) : "",
+    role: row.role === "owner" ? "owner" : "member",
+    emailVerified: row.email_verified_at != null && Number(row.email_verified_at) > 0,
+    onboardingComplete: Number(row.onboarding_done) === 1,
   };
 }

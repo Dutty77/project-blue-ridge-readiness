@@ -1,22 +1,38 @@
-import { timingSafeEqual } from "node:crypto";
-import { bearerToken } from "@/lib/households";
+import { NextResponse } from "next/server";
+import { memberFromRequest, type Member } from "@/lib/session";
 
-export function adminAuthorized(request: Request): boolean {
-  const expected = process.env.HELP_ADMIN_TOKEN ?? "";
-  const given = bearerToken(request);
-  if (!expected || !given) return false;
-  const a = Buffer.from(given);
-  const b = Buffer.from(expected);
-  return a.length === b.length && timingSafeEqual(a, b);
+/**
+ * Owner tools cover the signed-in owner's own household only.
+ * HELP_ADMIN_TOKEN and DEALS_ADMIN_TOKEN used to open every household for the
+ * single-family back office. Those bearer tokens are not accepted here.
+ */
+export async function requireOwner(
+  request: Request,
+): Promise<{ ok: true; member: Member } | { ok: false; response: NextResponse }> {
+  const member = await memberFromRequest(request);
+  if (!member || member.role !== "owner") {
+    return {
+      ok: false,
+      response: NextResponse.json({ error: "Owner access required." }, { status: 401 }),
+    };
+  }
+  return { ok: true, member };
 }
 
-/** Help admin token, or the deals admin token. Used by the deals and seed-price admin endpoints. */
-export function adminOrDealsAuthorized(request: Request): boolean {
-  if (adminAuthorized(request)) return true;
-  const expected = process.env.DEALS_ADMIN_TOKEN ?? "";
-  const given = bearerToken(request);
-  if (!expected || !given) return false;
-  const a = Buffer.from(given);
-  const b = Buffer.from(expected);
-  return a.length === b.length && timingSafeEqual(a, b);
+export function ownsHousehold(member: Member, householdId: string | null | undefined): boolean {
+  return Boolean(householdId) && householdId === member.householdId;
+}
+
+export async function ownerOrDeny(request: Request): Promise<Member | NextResponse> {
+  const gate = await requireOwner(request);
+  if (!gate.ok) return gate.response;
+  return gate.member;
+}
+
+export function foreignHousehold(member: Member, householdId: string | null | undefined): NextResponse | null {
+  if (!householdId) return NextResponse.json({ error: "household is required." }, { status: 400 });
+  if (!ownsHousehold(member, householdId)) {
+    return NextResponse.json({ error: "That household belongs to another account." }, { status: 403 });
+  }
+  return null;
 }

@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { getStore } from "@/lib/db";
-import { householdById, loadHouseholdBundle } from "@/lib/households";
+import { loadHouseholdBundle } from "@/lib/households";
 import { memberFromRequest } from "@/lib/session";
+import { authorizeHousehold } from "@/lib/tenant";
 import { idempotent } from "@/lib/idempotency";
 import { listNotes, saveNote } from "@/lib/notes";
 import { buildCatalog } from "@/lib/catalog";
@@ -11,18 +12,17 @@ type Ctx = { params: Promise<{ id: string }> };
 /** Household notes and price overrides per item (from the spreadsheet upload or the item card). */
 export async function GET(request: Request, context: Ctx) {
   const { id } = await context.params;
-  const member = await memberFromRequest(request);
-  if (!householdById(id)) return NextResponse.json({ error: "Unknown household." }, { status: 404 });
-  if (!member || member.householdId !== id) return NextResponse.json({ error: "Sign in to this household first." }, { status: 401 });
+  const access = await authorizeHousehold(request, id, "read");
+  if (!access.ok) return access.response;
   return NextResponse.json({ notes: await listNotes(id) });
 }
 
 /** PUT { items: [{ key, note?, price? }] } */
 async function putImpl(request: Request, context: Ctx) {
   const { id } = await context.params;
-  const member = await memberFromRequest(request);
-  if (!householdById(id)) return NextResponse.json({ error: "Unknown household." }, { status: 404 });
-  if (!member || member.householdId !== id) return NextResponse.json({ error: "Sign in to this household first." }, { status: 401 });
+  const access = await authorizeHousehold(request, id, "write");
+  if (!access.ok) return access.response;
+  const member = access.member;
   const body = (await request.json().catch(() => ({}))) as { items?: Array<{ key?: unknown; note?: unknown; price?: unknown }> };
   const items = Array.isArray(body.items) ? body.items.slice(0, 2000) : [];
   const bundle = await loadHouseholdBundle(id);

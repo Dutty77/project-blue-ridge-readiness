@@ -1,10 +1,10 @@
 import { getStore } from "@/lib/db";
-import { memberFromRequest } from "@/lib/session";
+import { authorizeHousehold } from "@/lib/tenant";
 
 export async function GET(request: Request, context: { params: Promise<{ id: string; addId: string }> }) {
   const { id, addId } = await context.params;
-  const member = await memberFromRequest(request);
-  if (!member || member.householdId !== id) return new Response("Sign in first.", { status: 401 });
+  const access = await authorizeHousehold(request, id, "read");
+  if (!access.ok) return access.response;
   const store = await getStore();
   const row = await store.get("SELECT mime, image_base64 FROM additions WHERE id = ? AND household_id = ?", [addId, id]);
   if (!row?.image_base64) return new Response("Not found.", { status: 404 });
