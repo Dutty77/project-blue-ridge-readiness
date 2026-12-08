@@ -5,7 +5,7 @@ import { getStore } from "@/lib/db";
 import { PHOTO_MAX_BYTES } from "@/lib/photo-size";
 import { memberFromRequest } from "@/lib/session";
 import { authorizeHousehold } from "@/lib/tenant";
-import { limitResponse } from "@/lib/entitlements";
+import { featureResponse } from "@/lib/entitlements";
 
 export async function GET(request: Request, context: { params: Promise<{ id: string }> }) {
   const { id } = await context.params;
@@ -43,8 +43,8 @@ async function POST_impl(request: Request, context: { params: Promise<{ id: stri
   const access = await authorizeHousehold(request, id, "write");
   if (!access.ok) return access.response;
   const member = access.member;
-  const limited = await limitResponse(id, "photos");
-  if (limited) return limited;
+  const locked = await featureResponse(id, "photo-scan");
+  if (locked) return locked;
   const form = await request.formData();
   const file = form.get("file");
   if (!(file instanceof File)) {

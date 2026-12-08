@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { BinderView } from "@/components/binder-view";
-import { PremiumLock } from "@/components/premium-lock";
+import { TierLock } from "@/components/premium-lock";
 import { hasFeature } from "@/lib/entitlements";
 import { householdExists } from "@/lib/tenant";
 import { profileAnswers } from "@/lib/inventory-sheet";
@@ -15,7 +15,7 @@ import { SHOW_PLANNER } from "@/lib/flags";
 export default async function BinderPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!(await householdExists(id))) notFound();
-  if (!(await hasFeature(id, "binder"))) return <PremiumLock title="Print binder" householdId={id} />;
+  if (!(await hasFeature(id, "binder"))) return <TierLock title="Print binder" householdId={id} feature="binder" detail="Printing, the binder, and PDF lists are part of Plus." />;
   const model = await buildSheetModel(id);
   if (!model) notFound();
   const answers = await profileAnswers(id);

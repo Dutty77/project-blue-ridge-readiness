@@ -55,7 +55,7 @@ export function OnboardingForm() {
       setPending(false);
       return;
     }
-    window.location.href = `/h/${body.user.householdId}`;
+    window.location.href = "/upgrade";
   }
 
   return (

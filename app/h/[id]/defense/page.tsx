@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { PremiumLock } from "@/components/premium-lock";
+import { TierLock } from "@/components/premium-lock";
 import { DefenseView, type DefenseRow } from "@/components/defense-view";
 import { hasFeature } from "@/lib/entitlements";
 import { householdExists } from "@/lib/tenant";
@@ -13,7 +13,7 @@ import { resolveLocation } from "@/lib/location";
 export default async function DefensePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!(await householdExists(id))) notFound();
-  if (!(await hasFeature(id, "defense"))) return <PremiumLock title="Hunting & Defense" householdId={id} />;
+  if (!(await hasFeature(id, "defense"))) return <TierLock title="Hunting & Defense" householdId={id} feature="defense" detail="Basic can browse the supply lists. Plus opens the full hunting and defense planner." />;
   const file = readDefense() as unknown as DefenseFile;
   const answers = await profileAnswers(id);
   const r = resolveDefense(file, id, answers);

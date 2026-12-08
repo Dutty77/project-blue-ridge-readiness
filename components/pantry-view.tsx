@@ -293,7 +293,7 @@ export function PantryView({ onKcal }: { onKcal?: (kcal: number) => void }) {
         <>
           <div className="mp-row">
             <button type="button" className="mp-chip-btn" onClick={() => setSheet("add")} data-testid="pantry-add">Add food</button>
-            <button type="button" className="mp-chip-btn" onClick={() => (premiumScan ? setSheet("scan") : setToast("Barcode scanning is part of Premium. Typing food in stays free."))} data-testid="pantry-scan">
+            <button type="button" className="mp-chip-btn" onClick={() => (premiumScan ? setSheet("scan") : setToast("Barcode scanning is part of Premium."))} data-testid="pantry-scan">
               Scan a barcode<span className="mp-premium">Premium</span>
             </button>
             {lines.length ? (
@@ -505,7 +505,7 @@ function AddSheet({ householdId, scan, onClose, onSaved }: { householdId: string
     <Sheet title={scan ? "Scan a barcode" : "Add food"} onClose={onClose} premium={scan}>
       {scan ? (
         <>
-          <p className="mp-premium-note"><span className="mp-premium">Premium</span> Barcode scanning is part of Premium. Typing a name stays free.</p>
+          <p className="mp-premium-note"><span className="mp-premium">Premium</span> Barcode scanning is part of Premium.</p>
           {scanning ? <Scanner onCode={(c) => void onCode(c)} upc={upc} setUpc={setUpc} /> : (
             <button type="button" className="mp-chip-btn" onClick={() => { setBusy(""); setScanning(true); }}>Scan again</button>
           )}

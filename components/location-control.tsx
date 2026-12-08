@@ -3,6 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useLists } from "@/components/bundle";
+import { TierNote } from "@/components/premium-lock";
+import { useProgress } from "@/components/progress-provider";
+import { featureUnlocked } from "@/lib/pricing";
 import { ViewOnGoogleMaps } from "@/components/maps-links";
 import {
   formatPlace,
@@ -24,6 +27,7 @@ const STATES = Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1
 
 export function LocationControl({ compact = false }: { compact?: boolean }) {
   const { meta } = useLists();
+  const { user } = useProgress();
   const router = useRouter();
   const [saved, setSaved] = useState<SavedLocation | null>(null);
   const [answers, setAnswers] = useState<Record<string, unknown>>({});
@@ -158,6 +162,9 @@ export function LocationControl({ compact = false }: { compact?: boolean }) {
 
   const mapsQuery = current.mapsQuery;
   const canUndo = Boolean(current.previous && !locationsEqual(current, current.previous));
+  if (meta.id !== "demo" && !featureUnlocked(user?.tier, "household-filter")) {
+    return <TierNote feature="household-filter" title="Location filters and Maps links" />;
+  }
 
   return (
     <div className={`no-print ${compact ? "mt-3" : "mb-5"} paper-card p-4`} data-location-control={compact ? "compact" : "full"}>

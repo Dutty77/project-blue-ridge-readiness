@@ -1056,18 +1056,18 @@ function AddFood({
       <div className="mp-sheet-body">
         {step.kind === "scan" ? (
           <>
-            <p className="mp-premium-note"><span className="mp-premium">Premium</span> Scanning is part of Premium. Typing items in is always free.</p>
+            <p className="mp-premium-note"><span className="mp-premium">Premium</span> Scanning is part of Premium.</p>
             {allowScan ? (
               <Scanner onCode={(code) => void byUpc(code)} busy={busy} upc={upc} setUpc={setUpc} />
             ) : (
               <div className="mp-confirm">
-                <p><b>Barcode scanning is locked on the free plan.</b></p>
-                <p className="mp-small">Upgrade to Premium to use the camera. Typing a name stays free.</p>
+                <p><b>Barcode scanning is part of Premium.</b></p>
+                <p className="mp-small">Upgrade to Premium to use the camera.</p>
                 <a className="mp-save" href="/upgrade">See Premium</a>
               </div>
             )}
             <button type="button" className="mp-chip-btn mp-wide" onClick={() => setStep({ kind: "search" })}>
-              Type it in instead (free)
+              Type it in instead
             </button>
             <QuickList title="Recent" items={recent} onQuick={onQuick} />
             <QuickList title="Frequent" items={frequent} onQuick={onQuick} />

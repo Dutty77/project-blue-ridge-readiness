@@ -28,7 +28,7 @@ type Member = {
   email?: string;
   emailVerified?: boolean;
   onboardingComplete?: boolean;
-  tier?: "free" | "premium";
+  tier?: "none" | "basic" | "plus" | "premium";
 };
 
 type ProgressApi = {

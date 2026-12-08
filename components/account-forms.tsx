@@ -8,7 +8,7 @@ import { ScriptTitle, WaxSeal } from "@/components/r4";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-type PublicUser = { householdId: string; onboardingComplete?: boolean; email?: string };
+type PublicUser = { householdId: string; onboardingComplete?: boolean; email?: string; tier?: string };
 
 function Shell({ kicker, children }: { kicker: string; children: ReactNode }) {
   return (
@@ -41,6 +41,7 @@ function Shell({ kicker, children }: { kicker: string; children: ReactNode }) {
 
 function afterAuth(user: PublicUser) {
   if (!user.onboardingComplete) window.location.href = "/onboarding";
+  else if (!user.tier || user.tier === "none") window.location.href = "/upgrade";
   else window.location.href = `/h/${user.householdId}`;
 }
 

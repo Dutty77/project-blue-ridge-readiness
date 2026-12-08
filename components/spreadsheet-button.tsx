@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useLists } from "@/components/bundle";
 import { Icon } from "@/components/r4";
 import { useProgress } from "@/components/progress-provider";
+import { featureUnlocked } from "@/lib/pricing";
 import { netServerSnapshot, netSnapshot, netSubscribe } from "@/lib/offline/net";
 
 type Change = { sheet: string; row: number; key: string; item: string; field: "Have" | "Notes" | "Price"; from: string; to: string };
@@ -28,10 +29,10 @@ export function SpreadsheetButton({ compact = false }: { compact?: boolean }) {
   const base = `/api/households/${meta.id}`;
   const [open, setOpen] = useState(false);
   const online = useOnline();
-  if (meta.id === "demo" || user?.tier !== "premium") {
+  if (meta.id !== "demo" && !featureUnlocked(user?.tier, "spreadsheet")) {
     return (
       <p className="no-print text-lg">
-        Spreadsheet import and export are part of Premium. <Link href="/upgrade">Upgrade</Link>
+        Spreadsheet import and export are part of Plus. <Link href="/upgrade">See plans</Link>
       </p>
     );
   }

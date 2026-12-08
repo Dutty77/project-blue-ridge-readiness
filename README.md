@@ -52,31 +52,27 @@ Email confirmation and password reset links are printed in the server console in
 
 The first account is an owner. `OWNER_EMAIL` is also an owner when that address signs up. Owner tools only see that owner's household. The old bearer tokens (`HELP_ADMIN_TOKEN`, `DEALS_ADMIN_TOKEN`) and household read tokens no longer open other people's data.
 
-## Free and Premium
+## Plans
 
-One entitlement check, `lib/entitlements.ts`, reads the `subscriptions` table.
+There is no free plan and no free trial. A new account chooses a plan after onboarding. Until then the household is locked. One check, `lib/entitlements.ts`, reads the `subscriptions` table. Each tier includes everything below it. The demo household stays a read-only sample.
 
-| | Free | Premium |
-| --- | --- | --- |
-| Price | $0 | $2.99/month, $19.99/year, or $39.99 lifetime |
-| Households | 1 | 1 |
-| Food, health, and gear checklists, weekly plan, power checklist, meals, stores, search, profile, help | Yes | Yes |
-| Inventory counts | Yes | Yes |
-| Added items you type in | 40 | Unlimited |
-| Photos | 8 | Unlimited |
-| Barcode scanning (Inventory, Food by macros) | No | Yes |
-| Blackout power planner | No | Yes |
-| Hunting & defense | No | Yes |
-| Seed bank | No | Yes |
-| Livestock planner | No | Yes |
-| Deals | No | Yes |
-| Receipt photos and the receipt checklist in Food by macros | No | Yes |
-| Print binder | No | Yes |
-| Spreadsheet import and export | No | Yes |
+| | Basic | Plus | Premium |
+| --- | --- | --- | --- |
+| Price | $2.99/month only | $5.99/month or $59.99/year (save about $12) | $9.99/month or $99.99/year (save about $20) |
+| Browse lists, categories, and guides | Yes | Yes | Yes |
+| Planner pages | Preview only | Full planners | Full planners |
+| Add and edit inventory items | Yes, no item cap | Yes | Yes |
+| Household and location filters | No, generic lists | Yes | Yes |
+| Deals and store Maps links | No | Yes | Yes |
+| Print binder, PDF lists, spreadsheets | No | Yes | Yes |
+| Power, seed bank, livestock, hunting planners | No | Yes | Yes |
+| Food by macros, barcode and photo scanning | No | No | Yes |
+| Receipt photos and the receipt checklist | No | No | Yes |
+| Invite family to the same household | No | No | Yes |
 
-The upgrade page is `/upgrade`. Checkout calls Stripe only when a test secret (`sk_test_…`) and test price ids are set. Live keys (`sk_live_…`) are refused. The webhook is `POST /api/billing/webhook`. It checks the Stripe signature and writes the subscription row.
+The plan page is `/upgrade`, with a Monthly / Yearly toggle. Checkout calls Stripe only when a test secret (`sk_test_…`) and the five test price ids are set. Live keys (`sk_live_…`) are refused. The webhook is `POST /api/billing/webhook`. It checks the Stripe signature and maps each price id to Basic, Plus, or Premium. Cancel and a lower price both update access.
 
-On `npm run dev`, or when `BILLING_DEV_TOGGLE=1`, the upgrade page can grant Premium on this machine without Stripe. Set `BILLING_DEV_TOGGLE=0` to hide that switch. `next start` hides it unless the variable is `1`.
+On `npm run dev`, or when `BILLING_DEV_TOGGLE=1`, the plan page can grant Basic, Plus, or Premium on this machine without Stripe. Set `BILLING_DEV_TOGGLE=0` to hide that switch.
 
 ## Environment variables
 
@@ -91,8 +87,10 @@ Copy `.env.example` to `.env.local`.
 | `STRIPE_SECRET_KEY` | Test secret only. Placeholder disables Checkout. |
 | `STRIPE_WEBHOOK_SECRET` | Test webhook secret (`whsec_…`). |
 | `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Test publishable key, unused until Checkout is configured. |
-| `STRIPE_PRICE_MONTH` `STRIPE_PRICE_YEAR` `STRIPE_PRICE_LIFETIME` | Stripe test price ids for $2.99, $19.99, and $39.99. |
-| `BILLING_DEV_TOGGLE` | `1` shows the local Premium switch. `0` hides it. |
+| `STRIPE_PRICE_BASIC_MONTHLY` | Test price id for Basic at $2.99/month. |
+| `STRIPE_PRICE_PLUS_MONTHLY` `STRIPE_PRICE_PLUS_YEARLY` | Test price ids for Plus at $5.99/month and $59.99/year. |
+| `STRIPE_PRICE_PREMIUM_MONTHLY` `STRIPE_PRICE_PREMIUM_YEARLY` | Test price ids for Premium at $9.99/month and $99.99/year. |
+| `BILLING_DEV_TOGGLE` | `1` shows the local plan switch. `0` hides it. |
 | `GOOGLE_CLIENT_ID` `GOOGLE_CLIENT_SECRET` | Both required or Google sign-in stays off. |
 | `NEXT_PUBLIC_SHOW_PLANNER` | `0` hides the power planner. Default on. |
 | `NEXT_PUBLIC_SHOW_LEADERBOARD` | `0` hides the leaderboard. Standings are limited to your household and the demo. |
@@ -100,7 +98,7 @@ Copy `.env.example` to `.env.local`.
 ## Before a real launch
 
 - Legal review of the Terms, Privacy, and Refund pages. They are marked PLACEHOLDER. Support address: support@projectblueridgereadiness.com.
-- A real Stripe account, live mode only after review, with real price ids. Remove the local Premium switch in production (`BILLING_DEV_TOGGLE=0`).
+- A real Stripe account, live mode only after review, with real price ids. Remove the local plan switch in production (`BILLING_DEV_TOGGLE=0`).
 - A new Turso database and token. Not an existing one.
 - New hosting. Do not link or deploy an existing Vercel project. See `DEPLOY.md`.
 - A real email sender so verification and reset links are not printed to the console.
@@ -114,8 +112,8 @@ Not built now. When you wrap it:
 - Keep using the hosted Next.js app inside a Capacitor webview. The API routes, session cookie, and database do not work as a fully static export.
 - Set `APP_URL` to the public https origin. Capacitor needs that origin in the server cookie and in Stripe return URLs.
 - Add RevenueCat for App Store and Play billing. Point a RevenueCat webhook at a new route that calls `grantPlan` in `lib/billing.ts`, the same function Stripe's webhook uses, so `lib/entitlements.ts` stays the only check.
-- Keep Stripe for the website. Store prices should match $2.99 / $19.99 / $39.99 or the stores' required tiers.
-- Ship the same Free vs Premium split. Do not add a second entitlement flag in the UI.
+- Keep Stripe for the website. Store prices should match Basic $2.99/month, Plus $5.99/month or $59.99/year, and Premium $9.99/month or $99.99/year.
+- Ship the same Basic / Plus / Premium split. Do not add a second entitlement flag in the UI.
 
 ## Lists
 

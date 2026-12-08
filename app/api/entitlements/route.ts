@@ -12,11 +12,6 @@ export async function GET(request: Request) {
     tier: ent.tier,
     plan: ent.plan,
     features: ent.features,
-    limits: {
-      customAdditions: Number.isFinite(ent.limits.customAdditions) ? ent.limits.customAdditions : null,
-      photos: Number.isFinite(ent.limits.photos) ? ent.limits.photos : null,
-      households: ent.limits.households,
-    },
     devToggle: devBillingEnabled(),
     signedIn: Boolean(member),
   });

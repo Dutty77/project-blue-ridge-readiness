@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { SHOW_PLANNER } from "@/lib/flags";
 import { PowerPlanner } from "@/components/power-planner";
-import { PremiumLock } from "@/components/premium-lock";
+import { TierLock } from "@/components/premium-lock";
 import { hasFeature } from "@/lib/entitlements";
 import { loadQuestions } from "@/lib/households";
 import { householdExists, resolveHousehold } from "@/lib/tenant";
@@ -12,7 +12,7 @@ import { applyLocationToPlanner, resolveLocation } from "@/lib/location";
 export default async function PowerPlannerPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!(await householdExists(id))) notFound();
-  if (!(await hasFeature(id, "power-planner"))) return <PremiumLock title="Blackout power planner" householdId={id} />;
+  if (!(await hasFeature(id, "power-planner"))) return <TierLock title="Blackout power planner" householdId={id} feature="power-planner" detail="Basic can browse the power list. Plus opens the blackout power planner." />;
   if (!SHOW_PLANNER) notFound();
   const { planner: full, catalog } = readPlannerData();
   const answers = await profileAnswers(id);

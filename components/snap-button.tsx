@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useProgress } from "@/components/progress-provider";
+import { featureUnlocked } from "@/lib/pricing";
 import { compressPhoto } from "@/lib/compress-photo";
 
 type Photo = {
@@ -87,7 +88,7 @@ export function SnapButton({ itemKey }: { itemKey: string }) {
           </a>
         ))}
       </div>
-      <details className="snap-proof">
+      {featureUnlocked(user?.tier, "photo-scan") ? <details className="snap-proof">
         <summary>Photo of this item (proof it is on the shelf)</summary>
         <div className="mt-2 flex flex-wrap gap-2">
           <label className="print-btn sage cursor-pointer">
@@ -119,7 +120,7 @@ export function SnapButton({ itemKey }: { itemKey: string }) {
           />
         </label>
         <p className="mt-1 text-base text-[var(--ink-soft)]">Just bought it? Use I bought stuff at the top instead.</p>
-      </details>
+      </details> : <p className="mt-2 text-base">Photo scanning is part of Premium. <a href="/upgrade">See plans</a></p>}
       {note ? null : null}
       {busy ? <p className="text-base">Saving the photo…</p> : null}
       {error ? <p className="text-base">{error}</p> : null}

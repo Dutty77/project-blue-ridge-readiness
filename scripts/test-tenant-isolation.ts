@@ -29,6 +29,10 @@ function cookieRequest(url: string, sessionId: string, init?: RequestInit) {
 const password = "test-password-1";
 const owner = await signUpWithPassword("owner@example.com", password);
 const buyer = await signUpWithPassword("buyer@example.com", password);
+if (owner.ok && buyer.ok) {
+  await grantPlan(owner.user.householdId, owner.user.id, "basic");
+  await grantPlan(buyer.user.householdId, buyer.user.id, "basic");
+}
 assert.equal(owner.ok, true);
 assert.equal(buyer.ok, true);
 if (!owner.ok || !buyer.ok) throw new Error("signup failed");
@@ -128,13 +132,14 @@ assert.equal(adminBody.receipts.every((row) => row.householdId === owner.user.ho
 const buyerAdmin = await adminReceipts.GET(cookieRequest("http://localhost/api/admin/receipts", buyer.sessionId));
 assert.equal(buyerAdmin.status, 401);
 
-await grantPlan(buyer.user.householdId, buyer.user.id, "lifetime");
+await grantPlan(buyer.user.householdId, buyer.user.id, "premium");
 const buyerEnt = await entitlementFor(buyer.user.householdId);
 const ownerEnt = await entitlementFor(owner.user.householdId);
 assert.equal(buyerEnt.tier, "premium");
 assert.equal(buyerEnt.features.barcode, true);
-assert.equal(ownerEnt.tier, "free");
+assert.equal(ownerEnt.tier, "basic");
 assert.equal(ownerEnt.features.defense, false);
+assert.equal(ownerEnt.features.barcode, false);
 
 const food = { name: "Sample oats", sub: "oats_cereal", kcalEach: 150, gramsEach: [27, 5, 3] };
 const crossPantry = await pantryRoute.GET(

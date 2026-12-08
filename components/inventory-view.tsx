@@ -24,6 +24,8 @@ import { JarButton, JarSupplies } from "@/components/jar-kit";
 import { MeatSection } from "@/components/meat-kit";
 import { FoodTargets } from "@/components/food-targets";
 import { PantryView } from "@/components/pantry-view";
+import { TierLock } from "@/components/premium-lock";
+import { featureUnlocked } from "@/lib/pricing";
 import { buildFoldGroups, foldLabel, foldSelectionKeys } from "@/lib/category-filter";
 import { catalogItems, type GearItem } from "@/lib/gear-schedule";
 
@@ -32,6 +34,7 @@ type HealthItem = Bundle["health"]["categories"][number]["items"][number];
 
 export function InventoryView({ initialTab = "food" }: { initialTab?: "food" | "health" }) {
   const { food, health, meta } = useLists();
+  const { user, have } = useProgress();
   const [tab, setTabState] = useState<"food" | "health">(initialTab);
   // Which Food/Health tab was showing before a category pick moved it, so "All categories" can put it back.
   const tabBeforeFold = useRef<"food" | "health" | null>(null);
@@ -47,7 +50,6 @@ export function InventoryView({ initialTab = "food" }: { initialTab?: "food" | "
     else if (hash.startsWith("#item-food-")) setTab("food");
   });
   const [filters, setFilters] = useState<FilterState>({});
-  const { have } = useProgress();
   const { isHidden } = useHidden();
   const calories = useMemo(() => calorieProgress(have, food, isHidden), [have, food, isHidden]);
   // Calories from products saved in Food by macros (not linked to a food list line), so the totals move as soon as one is added.
@@ -149,7 +151,16 @@ export function InventoryView({ initialTab = "food" }: { initialTab?: "food" | "
       {tab === "food" ? (
         <div className="no-print">
           <FoodTargets householdId={meta.id} kcalOnHand={kcalHave} planKcalYear={food.summary.kcal_year} />
-          <PantryView onKcal={setPantryKcal} />
+          {meta.id === "demo" || featureUnlocked(user?.tier, "macros") ? (
+            <PantryView onKcal={setPantryKcal} />
+          ) : (
+            <TierLock
+              title="Food by macros"
+              householdId={meta.id}
+              feature="macros"
+              detail="Plus includes the planners. Premium adds Food by macros, barcode scanning, receipt photos, and family invites."
+            />
+          )}
         </div>
       ) : null}
 

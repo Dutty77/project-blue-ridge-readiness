@@ -5,7 +5,6 @@ import { getStore } from "@/lib/db";
 import { PHOTO_MAX_BYTES } from "@/lib/photo-size";
 import { memberFromRequest } from "@/lib/session";
 import { authorizeHousehold } from "@/lib/tenant";
-import { limitResponse } from "@/lib/entitlements";
 import { ADDITION_COLUMNS, applyAllocation, applyMatch, catalogFor, getAddition, matchItem, revertMatch, rowToAddition, type JarStored, type MeatStored } from "@/lib/additions";
 import { cleanJar, cleanMeat, planJar, planMeat } from "@/lib/stock";
 import { sizeByFlOz } from "@/lib/jars";
@@ -37,8 +36,6 @@ async function POST_impl(request: Request, context: Ctx) {
   const { id } = await context.params;
   const g = await guard(request, id, "write");
   if (g.error) return g.error;
-  const limited = await limitResponse(id, "additions");
-  if (limited) return limited;
   const member = g.member!;
   const form = await request.formData();
   const name = String(form.get("name") ?? "").trim().slice(0, 160);

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getStore } from "@/lib/db";
-import { featureResponse, limitResponse } from "@/lib/entitlements";
+import { featureResponse } from "@/lib/entitlements";
 import { addPantry, bumpPantry, cleanItem, confirmReceiptLines, listPantry, receiptLinesToCheck, updatePantry } from "@/lib/pantry";
 import { authorizeHousehold } from "@/lib/tenant";
 
@@ -13,6 +13,8 @@ export async function GET(request: Request, context: Ctx) {
   const { id } = await context.params;
   const access = await authorizeHousehold(request, id, "read");
   if (!access.ok) return access.response;
+  const locked = await featureResponse(id, "macros");
+  if (locked) return locked;
   const store = await getStore();
   const [items, receiptLines] = await Promise.all([listPantry(store, id), receiptLinesToCheck(store, id)]);
   return NextResponse.json({ items, receiptLines }, { headers: noStore });
@@ -40,13 +42,8 @@ export async function POST(request: Request, context: Ctx) {
   const action = String(body.action ?? "");
   if (action === "add") {
     const source = body.source === "scan" ? "scan" : "typed";
-    if (source === "scan") {
-      const locked = await featureResponse(id, "barcode");
-      if (locked) return locked;
-    } else {
-      const limited = await limitResponse(id, "additions");
-      if (limited) return limited;
-    }
+    const locked = await featureResponse(id, source === "scan" ? "barcode" : "macros");
+    if (locked) return locked;
     const item = cleanItem((body.item ?? {}) as Record<string, unknown>);
     const qty = Number(body.qty);
     if (!item) return NextResponse.json({ error: "Add a product name and pick where it goes." }, { status: 400 });

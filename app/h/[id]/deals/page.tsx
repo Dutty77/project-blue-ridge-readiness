@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { DealsView } from "@/components/deals-view";
-import { PremiumLock } from "@/components/premium-lock";
+import { TierLock } from "@/components/premium-lock";
 import { hasFeature } from "@/lib/entitlements";
 import { householdExists } from "@/lib/tenant";
 import { readDefense } from "@/lib/catalog";
@@ -14,7 +14,7 @@ import { householdLocation } from "@/lib/location-server";
 export default async function DealsPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!(await householdExists(id))) notFound();
-  if (!(await hasFeature(id, "deals"))) return <PremiumLock title="Deals" householdId={id} />;
+  if (!(await hasFeature(id, "deals"))) return <TierLock title="Deals" householdId={id} feature="deals" detail="Deals and store Maps links are part of Plus." />;
   const loc = await householdLocation(id);
   const { deals, updatedAt } = await listDeals(id);
   const file = readDefense() as unknown as DefenseFile;

@@ -8,9 +8,9 @@ export default function RefundsPage() {
     <LegalDoc title="Refund policy">
       <p>PLACEHOLDER. Do not treat this as the refund policy customers will receive. Review it before the first charge.</p>
       <p>
-        The intended prices are Free, Premium $2.99 per month, $19.99 per year, and $39.99 lifetime. A finished policy will say how monthly and yearly subscriptions are canceled, whether a partial period is refunded, and how a lifetime purchase is handled. App Store and Google Play purchases, if the app is wrapped later, follow those stores&apos; rules and may be handled through RevenueCat rather than Stripe.
+        The intended prices are Basic $2.99 per month, Plus $5.99 per month or $59.99 per year, and Premium $9.99 per month or $99.99 per year. There is no free plan and no lifetime price. A finished policy will say how a monthly or yearly subscription is canceled, whether a partial period is refunded, and what happens on a downgrade. App Store and Google Play purchases, if the app is wrapped later, follow those stores&apos; rules and may be handled through RevenueCat rather than Stripe.
       </p>
-      <p>This preview cannot charge a card. The local Premium switch does not create a payment.</p>
+      <p>This preview cannot charge a card. The local plan switch does not create a payment.</p>
       <p>Refund questions: support@projectblueridgereadiness.com.</p>
     </LegalDoc>
   );

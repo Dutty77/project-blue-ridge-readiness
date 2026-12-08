@@ -32,9 +32,9 @@ export function appOrigin(request?: Request): string {
 }
 
 /** Preview has no mailer. The link is printed on the server console. Tests read devMailbox. */
-export const devMailbox: Array<{ kind: "verify" | "reset"; email: string; url: string }> = [];
+export const devMailbox: Array<{ kind: "verify" | "reset" | "invite"; email: string; url: string }> = [];
 
-export function logEmailLink(kind: "verify" | "reset", email: string, url: string) {
+export function logEmailLink(kind: "verify" | "reset" | "invite", email: string, url: string) {
   devMailbox.push({ kind, email, url });
   console.log(`[project-blue-ridge-readiness] ${kind} link for ${email}: ${url}`);
 }

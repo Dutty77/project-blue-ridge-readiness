@@ -16,9 +16,9 @@ export function HouseholdGate({
   const { user, ready, logout } = useProgress();
   const router = useRouter();
   useEffect(() => {
-    if (ready && user && user.householdId === id && user.onboardingComplete === false) {
-      router.replace("/onboarding");
-    }
+    if (!ready || !user || user.householdId !== id) return;
+    if (user.onboardingComplete === false) router.replace("/onboarding");
+    else if (!user.tier || user.tier === "none") router.replace("/upgrade");
   }, [ready, user, id, router]);
   if (!ready) return <p className="px-5 py-16 text-lg">Opening the household…</p>;
   if (id === "demo") {
@@ -49,5 +49,6 @@ export function HouseholdGate({
     );
   }
   if (user.onboardingComplete === false) return <p className="px-5 py-16 text-lg">Setting up your household…</p>;
+  if (!user.tier || user.tier === "none") return <p className="px-5 py-16 text-lg">Choose a plan to open this household.</p>;
   return children;
 }

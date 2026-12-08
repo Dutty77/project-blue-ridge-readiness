@@ -8,6 +8,7 @@ import { hasConditions, personalizeLists } from "@/lib/personalize";
 import { spaceProfileFromAnswers, type SpaceProfile } from "@/lib/storage-space";
 import { applyBathroomAndCompost, applyWeeklyHealthBathroom, withBathroomAndCompostQuestions } from "@/lib/bathroom-compost";
 import { seedBankQuestionSection } from "@/lib/seed-bank";
+import { hasFeature } from "@/lib/entitlements";
 import { resolveLocation, substituteStoreName, type ResolvedLocation } from "@/lib/location";
 
 export type HouseholdMeta = {
@@ -137,9 +138,10 @@ export async function loadHouseholdBundle(id: string): Promise<HouseholdBundle |
   let petsText: string | null = null;
   let gearList = savedMap.has("gear") ? (JSON.parse(savedMap.get("gear") as string) as Record<string, unknown>) : gear;
   const answers = await storedAnswers(id, store);
-  const loc = resolveLocation(id, answers, meta.place);
-  // Houses whose lists carry applies_if / qty_formula are filtered and sized from the profile answers.
-  if (hasConditions(foodRaw) || hasConditions(healthRaw) || (gearRaw !== null && hasConditions(gearRaw))) {
+  const tailor = id === "demo" || (await hasFeature(id, "household-filter"));
+  const loc = tailor ? resolveLocation(id, answers, meta.place) : null;
+  // Plus and above size lists from the household profile and location. Basic sees the generic lists.
+  if (tailor && (hasConditions(foodRaw) || hasConditions(healthRaw) || (gearRaw !== null && hasConditions(gearRaw)))) {
     const lists = personalizeLists({ food: foodList, health: healthList, gear: gearList }, answers);
     petsText = describePets(answers.pets);
     foodList = lists.food;
@@ -150,21 +152,24 @@ export async function loadHouseholdBundle(id: string): Promise<HouseholdBundle |
   foodList = applied.food;
   healthList = applied.health;
   gearList = applied.gear;
-  const weeklyHealth = applyWeeklyHealthBathroom(
-    applyStoreNames(JSON.parse(readSlot("weeklyHealth", "weekly-health.json")) as Record<string, unknown>, loc),
-    answers,
-  );
+  const weeklyHealthRaw = JSON.parse(readSlot("weeklyHealth", "weekly-health.json")) as Record<string, unknown>;
+  const weeklyHealth = applyWeeklyHealthBathroom(loc ? applyStoreNames(weeklyHealthRaw, loc) : weeklyHealthRaw, answers);
   const spaceProfile = spaceProfileFromAnswers(answers, meta);
-  foodList = applyStoreNames(foodList, loc);
-  healthList = applyStoreNames(healthList, loc);
-  gearList = gearList ? applyStoreNames(gearList, loc) : gearList;
+  if (loc) {
+    foodList = applyStoreNames(foodList, loc);
+    healthList = applyStoreNames(healthList, loc);
+    gearList = gearList ? applyStoreNames(gearList, loc) : gearList;
+  }
+  const place = loc?.place || meta.place;
   return {
-    meta: petsText ? { ...meta, place: loc.place || meta.place, pets: petsText, hasDog: true } : { ...meta, place: loc.place || meta.place },
+    meta: petsText ? { ...meta, place, pets: petsText, hasDog: true } : { ...meta, place },
     placeholder,
     placeholderNote: placeholder ? PLACEHOLDER_NOTE : "",
     food: foodList,
     health: healthList,
-    weeklyFood: applyStoreNames(JSON.parse(readSlot("weeklyFood", "weekly-food.json")) as Record<string, unknown>, loc),
+    weeklyFood: loc
+      ? applyStoreNames(JSON.parse(readSlot("weeklyFood", "weekly-food.json")) as Record<string, unknown>, loc)
+      : (JSON.parse(readSlot("weeklyFood", "weekly-food.json")) as Record<string, unknown>),
     weeklyHealth,
     stores: savedMap.has("stores")
       ? (savedMap.get("stores") as string)

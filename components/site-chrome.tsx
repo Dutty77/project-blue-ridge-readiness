@@ -77,6 +77,7 @@ export function SiteChrome({ children, notices }: { children: React.ReactNode; n
     { href: `${base}/meals`, label: "Meals", icon: "skillet" },
     ...(library ? [{ href: `${base}/library`, label: "Library", icon: "book" }] : []),
     { href: `${base}/profile`, label: "Profile", icon: "kit" },
+    { href: `${base}/invite`, label: "Invite family", icon: "kit" },
     { href: `${base}/photos`, label: "Photos", icon: "camera" },
     { href: `${base}/binder`, label: "Print binder", icon: "type" },
     { href: `${base}/added-print`, label: "Added items (print)", icon: "type" },

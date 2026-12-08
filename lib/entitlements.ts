@@ -1,125 +1,75 @@
 import { NextResponse } from "next/server";
 import { getStore } from "@/lib/db";
-import { isPremiumPlan, type PremiumPlanId } from "@/lib/pricing";
+import {
+  FEATURE_TIER,
+  featureUnlocked,
+  isPaidTier,
+  tierLabel,
+  type FeatureId,
+  type PaidTier,
+  type Tier,
+} from "@/lib/pricing";
 
 /**
- * Single entitlement check for the public app.
- * Feature pages and limit checks should call this module rather than reading the subscriptions table themselves.
+ * One entitlement check. Features name the minimum tier in lib/pricing.ts.
+ * A household with no active subscription is "none" and cannot use the app.
  */
-
-export const FREE_LIMITS = {
-  customAdditions: 40,
-  photos: 8,
-  households: 1,
-} as const;
-
-export const PREMIUM_FEATURES = [
-  "barcode",
-  "power-planner",
-  "defense",
-  "seeds",
-  "livestock",
-  "binder",
-  "spreadsheet",
-  "deals",
-  "receipts",
-] as const;
-
-export type PremiumFeature = (typeof PREMIUM_FEATURES)[number];
-
-export type Tier = "free" | "premium";
 
 export type Entitlement = {
   tier: Tier;
-  plan: PremiumPlanId | null;
-  features: Record<PremiumFeature, boolean>;
-  limits: { customAdditions: number; photos: number; households: number };
+  plan: PaidTier | null;
+  features: Record<FeatureId, boolean>;
   currentPeriodEnd: number | null;
 };
 
-function featureMap(on: boolean): Record<PremiumFeature, boolean> {
-  return {
-    barcode: on,
-    "power-planner": on,
-    defense: on,
-    seeds: on,
-    livestock: on,
-    binder: on,
-    spreadsheet: on,
-    deals: on,
-    receipts: on,
-  };
+function featureMap(tier: Tier): Record<FeatureId, boolean> {
+  const out = {} as Record<FeatureId, boolean>;
+  for (const feature of Object.keys(FEATURE_TIER) as FeatureId[]) {
+    out[feature] = featureUnlocked(tier, feature);
+  }
+  return out;
 }
 
 export async function entitlementFor(householdId: string): Promise<Entitlement> {
+  if (householdId === "demo") {
+    return { tier: "premium", plan: "premium", features: featureMap("premium"), currentPeriodEnd: null };
+  }
   const store = await getStore();
   const row = await store.get(
     "SELECT plan, status, current_period_end FROM subscriptions WHERE household_id = ?",
     [householdId],
   );
-  const plan = row && isPremiumPlan(String(row.plan)) ? (String(row.plan) as PremiumPlanId) : null;
+  const plan = row && isPaidTier(String(row.plan)) ? (String(row.plan) as PaidTier) : null;
   const status = row ? String(row.status) : "";
   const periodEnd = row?.current_period_end == null ? null : Number(row.current_period_end);
-  const periodOk = plan === "lifetime" || periodEnd == null || periodEnd > Date.now();
-  const premium = status === "active" && plan !== null && periodOk;
+  const periodOk = periodEnd == null || periodEnd > Date.now();
+  const active = status === "active" && plan !== null && periodOk;
+  const tier: Tier = active && plan ? plan : "none";
   return {
-    tier: premium ? "premium" : "free",
-    plan: premium ? plan : null,
-    features: featureMap(premium),
-    limits: premium
-      ? { customAdditions: Number.POSITIVE_INFINITY, photos: Number.POSITIVE_INFINITY, households: 1 }
-      : { ...FREE_LIMITS },
-    currentPeriodEnd: premium ? periodEnd : null,
+    tier,
+    plan: active ? plan : null,
+    features: featureMap(tier),
+    currentPeriodEnd: active ? periodEnd : null,
   };
 }
 
-export async function hasFeature(householdId: string, feature: PremiumFeature): Promise<boolean> {
+export async function hasFeature(householdId: string, feature: FeatureId): Promise<boolean> {
   const ent = await entitlementFor(householdId);
   return ent.features[feature];
 }
 
-export async function featureResponse(householdId: string, feature: PremiumFeature): Promise<NextResponse | null> {
+export async function featureResponse(householdId: string, feature: FeatureId): Promise<NextResponse | null> {
   if (await hasFeature(householdId, feature)) return null;
+  const need = FEATURE_TIER[feature];
   return NextResponse.json(
-    { error: "This is a Premium feature.", feature, upgrade: "/upgrade" },
+    {
+      error: `${tierLabel(need)} unlocks this.`,
+      feature,
+      tier: need,
+      upgrade: "/upgrade",
+    },
     { status: 403 },
   );
 }
 
-export async function limitResponse(
-  householdId: string,
-  kind: "additions" | "photos",
-): Promise<NextResponse | null> {
-  const ent = await entitlementFor(householdId);
-  if (ent.tier === "premium") return null;
-  const store = await getStore();
-  if (kind === "additions") {
-    const added = await store.get("SELECT COUNT(*) AS n FROM additions WHERE household_id = ?", [householdId]);
-    const typed = await store.get(
-      "SELECT COUNT(*) AS n FROM pantry_items WHERE household_id = ? AND source != 'scan'",
-      [householdId],
-    );
-    if (Number(added?.n ?? 0) + Number(typed?.n ?? 0) >= ent.limits.customAdditions) {
-      return NextResponse.json(
-        {
-          error: `The free plan includes ${FREE_LIMITS.customAdditions} added items. Upgrade to Premium for more.`,
-          upgrade: "/upgrade",
-        },
-        { status: 403 },
-      );
-    }
-  }
-  if (kind === "photos") {
-    const row = await store.get("SELECT COUNT(*) AS n FROM photos WHERE household_id = ?", [householdId]);
-    if (Number(row?.n ?? 0) >= ent.limits.photos) {
-      return NextResponse.json(
-        {
-          error: `The free plan includes ${FREE_LIMITS.photos} photos. Upgrade to Premium for more.`,
-          upgrade: "/upgrade",
-        },
-        { status: 403 },
-      );
-    }
-  }
-  return null;
-}
+export { FEATURE_TIER, type FeatureId, type Tier, type PaidTier };

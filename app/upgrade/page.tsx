@@ -30,9 +30,9 @@ export default async function UpgradePage() {
           </Link>
           <ul style={{ justifyContent: "flex-end" }}>
             <li>
-              <Link className="l" href={member ? `/h/${member.householdId}` : "/"}>
+              <Link className="l" href={member && ent && ent.tier !== "none" ? `/h/${member.householdId}` : "/"}>
                 <small>←</small>
-                {member ? "Household" : "Home"}
+                {member && ent && ent.tier !== "none" ? "Household" : "Home"}
               </Link>
             </li>
           </ul>
@@ -41,14 +41,14 @@ export default async function UpgradePage() {
       <main className="band cream from-green" style={{ minHeight: "80vh", paddingTop: "calc(var(--tear) + 120px)" }}>
         <div className="in">
           <ScriptTitle className="small" />
-          <p className="eyebrow mt-4">Free and Premium</p>
-          <h1 className="font-display text-6xl text-[var(--green)]">Upgrade</h1>
+          <p className="eyebrow mt-4">{ent?.tier && ent.tier !== "none" ? "Change plan" : "Choose your plan"}</p>
+          <h1 className="font-display text-6xl text-[var(--green)]">{ent?.tier && ent.tier !== "none" ? "Plans" : "Choose your plan"}</h1>
           <p className="mt-3 max-w-3xl text-xl leading-relaxed">
-            Preview only. Stripe stays in test mode, and no live payment account is connected. Prices shown here are the ones to charge later: Free, Premium $2.99/month, $19.99/year, or $39.99 lifetime.
+            Preview only. Stripe stays in test mode, and no live payment account is connected. Basic is $2.99 a month. Plus is $5.99 a month or $59.99 a year. Premium is $9.99 a month or $99.99 a year. Each plan includes the ones below it. There is no free plan.
           </p>
           <UpgradePanel
             signedIn={Boolean(member)}
-            tier={ent?.tier ?? "free"}
+            tier={ent?.tier ?? "none"}
             devToggle={devBillingEnabled()}
             stripeReady={stripeTestReady().ok}
           />

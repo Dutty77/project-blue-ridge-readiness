@@ -8,7 +8,7 @@
     "start": "next start",
     "db:migrate": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/db-migrate.ts",
     "lint": "eslint",
-    "test": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test-dates.ts && node --experimental-strip-types scripts/test-storage.ts && node --experimental-strip-types scripts/test-space-volume.ts && node --experimental-strip-types scripts/test-bathroom-compost.ts && node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/register-ts.mjs scripts/test-location.ts && node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/register-alias.mjs scripts/test-tenant-isolation.ts"
+    "test": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test-dates.ts && node --experimental-strip-types scripts/test-storage.ts && node --experimental-strip-types scripts/test-space-volume.ts && node --experimental-strip-types scripts/test-bathroom-compost.ts && node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/register-ts.mjs scripts/test-location.ts && node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/register-alias.mjs scripts/test-tenant-isolation.ts && node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/register-alias.mjs scripts/test-billing-tiers.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

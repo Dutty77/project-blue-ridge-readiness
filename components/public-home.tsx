@@ -51,7 +51,7 @@ export function PublicHome() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link className="print-btn" href="/signup">
-              Create a free account
+              Create an account
             </Link>
             <Link className="print-btn sage" href="/login">
               Sign in
@@ -60,16 +60,21 @@ export function PublicHome() {
               Browse the sample
             </Link>
           </div>
-          <ul className="mt-10 grid gap-6 text-left md:grid-cols-2">
+          <ul className="mt-10 grid gap-6 text-left md:grid-cols-3">
             <li className="paper-card p-5">
-              <p className="eyebrow !mb-0">Free</p>
-              <h3 className="mt-1 text-4xl text-[var(--green)]">Core lists</h3>
-              <p className="text-lg">Food, health, gear, and the weekly plan. Inventory counts and up to 40 added items.</p>
+              <p className="eyebrow !mb-0">Basic</p>
+              <h3 className="mt-1 text-4xl text-[var(--green)]">$2.99 / month</h3>
+              <p className="text-lg">Browse the lists and keep your own inventory. Monthly only.</p>
+            </li>
+            <li className="paper-card p-5">
+              <p className="eyebrow !mb-0">Plus</p>
+              <h3 className="mt-1 text-4xl text-[var(--green)]">$5.99 / month</h3>
+              <p className="text-lg">Or $59.99 a year. Filters, deals, maps, printing, and the planners.</p>
             </li>
             <li className="paper-card p-5">
               <p className="eyebrow !mb-0">Premium</p>
-              <h3 className="mt-1 text-4xl text-[var(--green)]">$2.99 / month</h3>
-              <p className="text-lg">Or $19.99 a year, or $39.99 once. Planners, deals, receipts, and barcode scanning.</p>
+              <h3 className="mt-1 text-4xl text-[var(--green)]">$9.99 / month</h3>
+              <p className="text-lg">Or $99.99 a year. Macros, scanning, receipts, and family invites.</p>
               <Link className="print-btn mt-4 inline-block" href="/upgrade">
                 Compare plans
               </Link>

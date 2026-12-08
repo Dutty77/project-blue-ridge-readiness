@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getStore } from "@/lib/db";
 import { householdById, type HouseholdMeta } from "@/lib/households";
+import { entitlementFor } from "@/lib/entitlements";
 import { memberFromRequest, type Member } from "@/lib/session";
 
 /** The bundled sample. It stays readable and never accepts writes. */
@@ -66,6 +67,18 @@ export async function authorizeHousehold(
     return { ok: false, response: NextResponse.json({ error: "Unknown household." }, { status: 404 }) };
   }
   const member = await memberFromRequest(request);
+  if (householdId !== DEMO_HOUSEHOLD_ID) {
+    const ent = await entitlementFor(householdId);
+    if (ent.tier === "none") {
+      return {
+        ok: false,
+        response: NextResponse.json(
+          { error: "Choose a plan to use this household.", upgrade: "/upgrade" },
+          { status: 402 },
+        ),
+      };
+    }
+  }
   if (mode === "write") {
     if (!member) {
       return { ok: false, response: NextResponse.json({ error: "Sign in first." }, { status: 401 }) };
