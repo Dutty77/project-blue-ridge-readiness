@@ -25,7 +25,7 @@ Open these files in any text editor. Save, and the local site refreshes.
 | A single page's browser-tab title, such as Sign in or Terms | The `title` line at the top of that page under `app/`. For example `app/signup/page.tsx` and `app/upgrade/page.tsx` |
 | Home-page plan cards | `components/public-home.tsx` |
 | Tier names, monthly prices, yearly prices, and the bullet lists on the plan page | `lib/pricing.ts` (`PLANS` and `YEARLY_PRICE`) |
-| Which tier unlocks a feature (the lock, not only the words) | `lib/pricing.ts` (`FEATURE_TIER`) |
+| Which tier unlocks a feature (the lock, not only the words). Leaderboard groups are Plus. | `lib/pricing.ts` (`FEATURE_TIER`) |
 | The sentence at the top of the plan page | `app/upgrade/page.tsx` |
 | Terms | `app/legal/terms/page.tsx` |
 | Privacy | `app/legal/privacy/page.tsx` |

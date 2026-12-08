@@ -447,6 +447,32 @@ async function migrate(store: Store) {
     accepted_user_id INTEGER
   )`);
   await store.exec(`CREATE INDEX IF NOT EXISTS household_invites_hh ON household_invites (household_id, email_lower)`);
+  await store.exec(`CREATE TABLE IF NOT EXISTS leaderboard_groups (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    created_by_household TEXT NOT NULL,
+    invite_code TEXT NOT NULL UNIQUE,
+    created_at INTEGER NOT NULL
+  )`);
+  await store.exec(`CREATE TABLE IF NOT EXISTS leaderboard_group_members (
+    group_id TEXT NOT NULL,
+    household_id TEXT NOT NULL,
+    display_name TEXT NOT NULL,
+    role TEXT NOT NULL,
+    joined_at INTEGER NOT NULL,
+    PRIMARY KEY (group_id, household_id)
+  )`);
+  await store.exec(`CREATE TABLE IF NOT EXISTS leaderboard_group_invites (
+    id TEXT PRIMARY KEY,
+    group_id TEXT NOT NULL,
+    email TEXT NOT NULL,
+    email_lower TEXT NOT NULL,
+    token_hash TEXT NOT NULL UNIQUE,
+    invited_by_household TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    expires_at INTEGER NOT NULL,
+    accepted_household_id TEXT
+  )`);
   await store.exec(`CREATE TABLE IF NOT EXISTS pantry_receipt_lines (
     addition_id TEXT PRIMARY KEY,
     household_id TEXT NOT NULL,

@@ -231,12 +231,21 @@ export async function saveSettings(store: Store, settings: LeaderboardSettings) 
   );
 }
 
+const COLORS = ["#3f6b4a", "#b5653a", "#2f5d73", "#6b4a3f", "#3f5d6b", "#6b3f5d"];
+
+function colorFor(seed: string): string {
+  let n = 0;
+  for (const char of seed) n = (n + char.charCodeAt(0)) % COLORS.length;
+  return COLORS[n] ?? COLORS[0];
+}
+
 const DAY = 86_400_000;
 
-export async function computeLeaderboard(options: { now?: number; record?: boolean } = {}): Promise<LeaderboardData> {
+export async function computeLeaderboard(options: { now?: number; record?: boolean; households?: Array<{ id: string; displayName: string }> } = {}): Promise<LeaderboardData> {
   const store = await getStore();
   const now = options.now ?? Date.now();
-  const record = options.record !== false;
+  const recordFirsts = options.record !== false && !options.households;
+  const recordSnapshots = options.record !== false;
   const settings = await loadSettings(store);
   const today = nyToday(new Date(now));
   const phase: LeaderboardData["phase"] = today < settings.seasonStart ? "warmup" : today > settings.seasonEnd ? "over" : "live";
@@ -244,12 +253,14 @@ export async function computeLeaderboard(options: { now?: number; record?: boole
   const started = today >= PLAN_START && planPhase !== "before";
   const weekAgo = now - 7 * DAY;
 
-  const firstsRows = await store.all("SELECT category, household_id FROM leaderboard_firsts WHERE season_id = ?", [settings.seasonId]);
+  const scoped = options.households;
+  const firstsRows = scoped ? [] : await store.all("SELECT category, household_id FROM leaderboard_firsts WHERE season_id = ?", [settings.seasonId]);
   const firstsOwner = new Map<string, string>(firstsRows.map((r) => [String(r.category), String(r.household_id)]));
 
   type Partial = Omit<HouseStanding, "rank" | "tied" | "points" | "badges" | "moved" | "movedPct" | "firsts"> & { logging: number };
   const partials: Partial[] = [];
-  for (const house of HOUSEHOLDS) {
+  const houses = scoped ?? HOUSEHOLDS.map((house) => ({ id: house.id, displayName: "" }));
+  for (const house of houses) {
     const bundle = await loadHouseholdBundle(house.id);
     if (!bundle) continue;
     const hidden = await hiddenKeySet(house.id, store);
@@ -268,12 +279,12 @@ export async function computeLeaderboard(options: { now?: number; record?: boole
     );
     const itemsLogged = num(bought[0]?.n);
     const receiptsLogged = num(receipts[0]?.n);
-    const flair = HOUSE_FLAIR.find((f) => f.id === house.id);
+    const flair = scoped ? undefined : HOUSE_FLAIR.find((f) => f.id === house.id);
     partials.push({
       id: house.id,
-      name: flair?.name ?? house.name,
+      name: scoped ? house.displayName : flair?.name ?? bundle.meta.name,
       mascot: flair?.mascot ?? "",
-      color: flair?.color ?? "#3f6b4a",
+      color: flair?.color ?? colorFor(scoped ? house.displayName : house.id),
       dogs: flair?.dogs ?? [],
       planPct,
       categories,
@@ -285,7 +296,7 @@ export async function computeLeaderboard(options: { now?: number; record?: boole
   }
 
   // First to finish a category: recorded once the season is on, and kept even if a box is unticked later.
-  if (record && phase === "live") {
+  if (recordFirsts && phase === "live") {
     for (const p of partials) {
       for (const c of p.categories) {
         if (c.finished && !firstsOwner.has(c.id)) {
@@ -337,7 +348,7 @@ export async function computeLeaderboard(options: { now?: number; record?: boole
       s.movedPct = Math.round((s.planPct - num(old.plan_pct)) * 10) / 10;
     }
   }
-  if (record) {
+  if (recordSnapshots) {
     for (const s of standings) {
       await store.run(
         `INSERT INTO leaderboard_snapshots (household_id, day, plan_pct, points) VALUES (?, ?, ?, ?)
@@ -355,7 +366,7 @@ export async function computeLeaderboard(options: { now?: number; record?: boole
       const finalKey = `final:${settings.seasonId}`;
       const stored = await store.get("SELECT value FROM leaderboard_settings WHERE key = ?", [finalKey]);
       if (stored) winnerId = String(stored.value);
-      else if (record) {
+      else if (recordFirsts) {
         winnerId = standings[0]?.id ?? null;
         if (winnerId) await store.run("INSERT OR IGNORE INTO leaderboard_settings (key, value, updated_at) VALUES (?, ?, ?)", [finalKey, winnerId, now]);
       } else winnerId = standings[0]?.id ?? null;

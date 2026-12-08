@@ -1,82 +1,79 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import { Icon, SignTitle } from "@/components/r4";
-import { useLists } from "@/components/bundle";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { prettyDate } from "@/lib/dates";
-import type { HouseStanding, LeaderboardData } from "@/lib/leaderboard";
 import { SCORING } from "@/lib/leaderboard-config";
 
-type Payload = LeaderboardData & { you: string };
+type Standing = {
+  displayName: string;
+  you: boolean;
+  rank: number;
+  tied: boolean;
+  planPct: number;
+  categories: Array<{ id: string; label: string; pct: number }>;
+  streakWeeks: number;
+  points: number;
+  moved: number | null;
+  movedPct: number | null;
+  itemsLogged: number;
+  color: string;
+};
+
+type RosterEntry = { displayName: string; role: string; you: boolean; onBoard: boolean; key?: string };
+
+type Board = {
+  group: { id: string; name: string; inviteCode: string; youAreCreator: boolean; yourDisplayName: string };
+  standings: Standing[];
+  roster: RosterEntry[];
+  paceTodayPct: number;
+  daysToFinish: number;
+  finishDate: string;
+  seasonName: string;
+  historyStartedOn: string | null;
+};
+
+type GroupSummary = { id: string; name: string; displayName: string; role: string };
 
 const MEDAL = ["🥇", "🥈", "🥉"];
 const ordinal = (n: number, tied = false) => `${tied ? "T-" : ""}${n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : `${n}th`}`;
-const pts = (n: number) => n.toLocaleString("en-US");
 
-function Avatar({ house, size = 64 }: { house: HouseStanding; size?: number }) {
+function Avatar({ house, size = 64 }: { house: Standing; size?: number }) {
   return (
-    <span
-      className="lb-avatar"
-      style={{ width: size, height: size, fontSize: house.dogs.length > 1 ? size * 0.36 : size * 0.5, background: house.color, letterSpacing: house.dogs.length > 1 ? 0 : undefined, paddingRight: 0 }}
-      role="img"
-      aria-label={`${house.mascot} dogs: ${house.dogs.map((d) => d.name).join(" and ")}`}
-    >
-      {house.dogs.map((d) => d.emoji).join("")}
+    <span className="lb-avatar" style={{ width: size, height: size, fontSize: size * 0.42, background: house.color }} role="img" aria-label={house.displayName}>
+      {house.displayName.slice(0, 1).toUpperCase()}
     </span>
   );
 }
 
-function PrizeBanner({ data, byId }: { data: Payload; byId: Map<string, HouseStanding> }) {
-  const { settings, phase } = data;
-  const winner = data.winnerId ? byId.get(data.winnerId) : null;
-  const end = prettyDate(settings.seasonEnd);
-  const start = prettyDate(settings.seasonStart);
-  const daysLeft = Math.max(0, Math.round((Date.parse(`${settings.seasonEnd}T00:00:00Z`) - Date.parse(`${data.today}T00:00:00Z`)) / 86_400_000));
-  return (
-    <section className="lb-prize" aria-label="Prize">
-      <Icon name="trophy" className="lb-prize-ico" />
-      <div className="lb-prize-body">
-        <p className="lb-prize-kicker">{settings.seasonName}</p>
-        <p className="lb-prize-text">{settings.prize}</p>
-        <p className="lb-prize-note">
-          {phase === "warmup"
-            ? `Warm-up round. Points start counting ${start}. Until then these standings are practice.`
-            : phase === "live"
-              ? `Season ends ${end}. ${daysLeft} day${daysLeft === 1 ? "" : "s"} left. Highest points wins.`
-              : winner
-                ? `Season over. Winner: ${winner.name} ${winner.dogs.map((d) => d.emoji).join("")}`
-                : "Season over."}
-        </p>
-      </div>
-    </section>
-  );
-}
-
-function Podium({ standings, you }: { standings: HouseStanding[]; you: string }) {
-  if (standings.length && standings.every((s) => s.points.total === standings[0].points.total)) {
+function Podium({ standings }: { standings: Standing[] }) {
+  if (!standings.length) return null;
+  if (standings.every((house) => house.points === standings[0].points)) {
     return (
       <section aria-label="Starting line" className="lb-start paper-card">
         <div className="lb-start-row">
           {standings.map((house) => (
-            <Avatar key={house.id} house={house} size={56} />
+            <Avatar key={`${house.rank}-${house.displayName}`} house={house} size={56} />
           ))}
         </div>
-        <p className="lb-start-title">{standings[0].points.total === 0 ? "Everyone is at the starting line" : "Dead heat"}</p>
-        <p className="lb-hint">{standings[0].points.total === 0 ? "Nobody has scored yet. Check a box on the weekly list, type a shelf count, or log a purchase to take the lead." : "Every house has the same points. The next box checked breaks the tie."}</p>
+        <p className="lb-start-title">{standings[0].points === 0 ? "Everyone is at the starting line" : "Dead heat"}</p>
+        <p className="lb-hint">Only a display name and progress are shown. Inventory, notes, location, and receipts stay in each household.</p>
       </section>
     );
   }
   const top = standings.slice(0, 3);
-  // 2nd, 1st, 3rd left to right, like a real podium
-  const places = [top[1], top[0], top[2]].map((house, col) => (house ? { house, place: [2, 1, 3][col] } : null)).filter(Boolean) as Array<{ house: HouseStanding; place: number }>;
+  const places = [top[1], top[0], top[2]].map((house, col) => (house ? { house, place: [2, 1, 3][col] } : null)).filter(Boolean) as Array<{ house: Standing; place: number }>;
   return (
     <section aria-label="Podium" className="lb-podium">
       {places.map(({ house, place }) => (
-        <div key={house.id} className={`lb-step lb-step-${place} ${house.id === you ? "lb-you" : ""}`}>
+        <div key={`${house.rank}-${house.displayName}`} className={`lb-step lb-step-${place} ${house.you ? "lb-you" : ""}`}>
           <span className="lb-medal" aria-hidden="true">{MEDAL[house.rank - 1] ?? MEDAL[place - 1]}</span>
           <Avatar house={house} size={place === 1 ? 76 : 60} />
-          <p className="lb-step-name">{house.name}</p>
-          <p className="lb-step-pts">{pts(house.points.total)}<small> pts</small></p>
+          <p className="lb-step-name">{house.displayName}</p>
+          <p className="lb-step-pts">{house.points.toLocaleString("en-US")}<small> pts</small></p>
           <p className="lb-step-pct">{house.planPct}% of plan</p>
           <div className="lb-block"><span>{ordinal(house.rank, house.tied)}</span></div>
         </div>
@@ -85,182 +82,242 @@ function Podium({ standings, you }: { standings: HouseStanding[]; you: string })
   );
 }
 
-function HouseCard({ house, you }: { house: HouseStanding; you: string }) {
-  const isYou = house.id === you;
-  const { points } = house;
-  const bonus = points.logging + points.streak + points.first;
+function HouseCard({ house }: { house: Standing }) {
   return (
-    <li className={`lb-card paper-card ${isYou ? "lb-you" : ""}`}>
+    <li className={`lb-card paper-card ${house.you ? "lb-you" : ""}`}>
       <div className="lb-card-head">
         <span className="lb-rank">{house.tied ? `T${house.rank}` : house.rank}</span>
         <Avatar house={house} size={52} />
         <div className="lb-card-title">
-          <h3>{house.name}{isYou ? <span className="lb-youtag">You</span> : null}</h3>
-          <p>{house.mascot}</p>
+          <h3>{house.displayName}{house.you ? <span className="lb-youtag">You</span> : null}</h3>
+          <p>{house.streakWeeks}-week streak</p>
         </div>
         <div className="lb-card-score">
-          <strong>{pts(points.total)}</strong>
+          <strong>{house.points.toLocaleString("en-US")}</strong>
           <small>points</small>
         </div>
       </div>
-      <div className="lb-bar" role="progressbar" aria-valuenow={house.planPct} aria-valuemin={0} aria-valuemax={100} aria-label={`${house.name} plan done`}>
+      <div className="lb-bar" role="progressbar" aria-valuenow={house.planPct} aria-valuemin={0} aria-valuemax={100} aria-label={`${house.displayName} plan done`}>
         <span style={{ width: `${Math.max(house.planPct, house.planPct > 0 ? 1.5 : 0)}%`, background: house.color }} />
       </div>
-      <p className="lb-bar-cap"><b>{house.planPct}%</b> of their own plan done · {pts(points.plan)} plan points{bonus ? ` + ${bonus} bonus` : ""}</p>
+      <p className="lb-bar-cap"><b>{house.planPct}%</b> of their own plan done</p>
       <ul className="lb-cats">
-        {house.categories.map((c) => (
-          <li key={c.id}>
-            <div><span>{c.label}</span><b>{c.pct}%</b></div>
-            <div className="lb-bar sm"><span style={{ width: `${c.pct}%`, background: c.finished ? "var(--green-l)" : house.color }} /></div>
+        {house.categories.map((category) => (
+          <li key={category.id}>
+            <div><span>{category.label}</span><b>{category.pct}%</b></div>
+            <div className="lb-bar sm"><span style={{ width: `${category.pct}%`, background: house.color }} /></div>
           </li>
         ))}
       </ul>
-      {house.badges.length ? (
-        <ul className="lb-badges" aria-label="Badges">
-          {house.badges.map((b) => (
-            <li key={b.id}><Icon name={b.icon} className="lb-badge-ico" />{b.label}</li>
-          ))}
-        </ul>
-      ) : (
-        <p className="lb-nobadge">No badges yet. Check a box or log a purchase to earn the first one.</p>
-      )}
     </li>
   );
 }
 
-function Movers({ data }: { data: Payload }) {
-  const rows = [...data.standings].sort((a, b) => (b.moved ?? -1) - (a.moved ?? -1) || b.itemsLogged - a.itemsLogged || a.rank - b.rank);
-  const haveHistory = data.standings.some((s) => s.moved !== null);
-  return (
-    <section className="lb-section" aria-label="This week's movers">
-      <h2 className="lb-h2">This week&apos;s movers</h2>
-      <ul className="lb-movers">
-        {rows.map((s) => (
-          <li key={s.id} className="paper-card">
-            <Avatar house={s} size={44} />
-            <div>
-              <p className="lb-mover-name">{s.name}</p>
-              <p className="lb-mover-sub">
-                {s.itemsLogged} item{s.itemsLogged === 1 ? "" : "s"} logged · {s.receiptsLogged} receipt{s.receiptsLogged === 1 ? "" : "s"} · {s.streakWeeks}-week streak
-              </p>
-            </div>
-            {s.moved === null ? (
-              <b className="lb-move up">
-                {s.itemsLogged}
-                <small>logged / 7 days</small>
-              </b>
-            ) : (
-              <b className={`lb-move ${s.moved > 0 ? "up" : ""}`}>
-                {s.moved > 0 ? "▲ +" : s.moved < 0 ? "▼ " : ""}{s.moved}
-                <small>pts / 7 days</small>
-              </b>
-            )}
-          </li>
-        ))}
-      </ul>
-      {!haveHistory ? (
-        <p className="lb-hint">
-          Point changes show up once the board has a week of history{data.historyStartedOn ? ` (tracking began ${prettyDate(data.historyStartedOn)})` : ""}. Until then you see what each house logged in the last 7 days.
-        </p>
-      ) : null}
-    </section>
-  );
-}
+export function LeaderboardView({ householdId }: { householdId: string }) {
+  const [groups, setGroups] = useState<GroupSummary[]>([]);
+  const [board, setBoard] = useState<Board | null>(null);
+  const [name, setName] = useState("");
+  const [displayName, setDisplayName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [pending, setPending] = useState(false);
 
-function Race({ data, you }: { data: Payload; you: string }) {
-  const finish = prettyDate(data.settings.finishDate);
-  return (
-    <section className="lb-section" aria-label="Race to the finish line">
-      <h2 className="lb-h2">Race to the {data.settings.finishDate.slice(0, 4)} finish line</h2>
-      <div className="lb-race paper-card">
-        <ul>
-          {[...data.standings].map((s) => (
-            <li key={s.id} className={s.id === you ? "lb-you" : ""}>
-              <p className="lb-lane-name">{s.name} <b>{s.planPct}%</b></p>
-              <div className="lb-lane">
-                <span className="lb-pace" style={{ left: `${data.paceTodayPct}%` }} aria-hidden="true" />
-                <span className="lb-runner" style={{ left: `${Math.min(s.planPct, 100)}%`, background: s.color }} aria-hidden="true">{s.dogs[0]?.emoji}</span>
-                <span className="lb-flag" aria-hidden="true">🏁</span>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <p className="lb-hint">
-          The dashed line is where a house would be if it were exactly on schedule today ({data.paceTodayPct}%). Finish line: {finish}, {data.daysToFinish.toLocaleString("en-US")} days away.
-        </p>
-      </div>
-    </section>
-  );
-}
-
-function HowScoring() {
-  return (
-    <section className="lb-section" aria-label="How scoring works">
-      <details className="lb-how paper-card" open>
-        <summary>How scoring works</summary>
-        <ol>
-          <li><b>Main score: how much of your own plan is done.</b> Houses have different sizes, so everyone is measured against their own list. That is fair to a house of two and a house of three.</li>
-          <li>Food, Health, Gear and Water each get a percent. A line counts by its price, so a $150 line matters more than a $3 line. A half-stocked line counts half. Items you mark &quot;Don&apos;t need&quot; are left out. A section only counts when your list has at least {SCORING.minCategoryItems} priced lines in it.</li>
-          <li>Plan percent is the average of your sections. Every 1% is {SCORING.pointsPerPercent} points, so a finished plan is {pts(100 * SCORING.pointsPerPercent)} points.</li>
-          <li><b>Bonus points:</b> +{SCORING.perItemLogged} for each different item logged in the last 7 days (up to {SCORING.maxItemsLogged}), +{SCORING.perReceipt} for each receipt sent in the last 7 days (up to {SCORING.maxReceipts}), +{SCORING.perStreakWeek} for each week in a row you check off something on the weekly list (up to {SCORING.maxStreakWeeks} weeks), and +{SCORING.firstToFinish} for being the first house to finish a whole section.</li>
-          <li>Only percentages and points are shown here. Nobody sees what another house owns or needs.</li>
-        </ol>
-      </details>
-    </section>
-  );
-}
-
-export function LeaderboardView() {
-  const { meta } = useLists();
-  const [data, setData] = useState<Payload | null>(null);
-  const [error, setError] = useState("");
-  const load = useCallback(() => {
-    fetch("/api/leaderboard", { credentials: "include", cache: "no-store" })
-      .then(async (r) => {
-        if (!r.ok) throw new Error(r.status === 401 ? "Sign in to see the board." : "The board did not answer. Try again in a minute.");
-        return (await r.json()) as Payload;
-      })
-      .then((body) => {
-        setData(body);
-        setError("");
-      })
-      .catch((e: Error) => setError(e.message));
+  const loadGroups = useCallback(async () => {
+    const response = await fetch("/api/leaderboard/groups", { credentials: "include", cache: "no-store" });
+    if (!response.ok) return;
+    const body = (await response.json()) as { groups: GroupSummary[] };
+    setGroups(body.groups);
   }, []);
-  useEffect(() => {
-    load();
-    const timer = window.setInterval(load, 60_000);
-    const onFocus = () => load();
-    window.addEventListener("focus", onFocus);
-    return () => {
-      window.clearInterval(timer);
-      window.removeEventListener("focus", onFocus);
-    };
-  }, [load]);
 
-  const you = data?.you ?? meta.id;
-  const byId = new Map((data?.standings ?? []).map((s) => [s.id, s] as const));
+  const openGroup = useCallback(async (id: string) => {
+    const response = await fetch(`/api/leaderboard/groups/${id}`, { credentials: "include", cache: "no-store" });
+    const body = (await response.json()) as Board & { error?: string };
+    if (!response.ok) {
+      setMessage(body.error ?? "That leaderboard could not be opened.");
+      return;
+    }
+    setBoard(body);
+    setDisplayName(body.group.yourDisplayName);
+    setMessage("");
+  }, []);
+
+  useEffect(() => {
+    void loadGroups();
+  }, [loadGroups]);
+
+  async function createGroup() {
+    setPending(true);
+    setMessage("");
+    const response = await fetch("/api/leaderboard/groups", {
+      method: "POST",
+      credentials: "include",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ name, displayName }),
+    });
+    const body = (await response.json()) as { error?: string; group?: { id: string } };
+    setPending(false);
+    if (!response.ok || !body.group) {
+      setMessage(body.error ?? "Could not create the leaderboard.");
+      return;
+    }
+    setName("");
+    await loadGroups();
+    await openGroup(body.group.id);
+  }
+
+  async function saveName() {
+    if (!board) return;
+    const response = await fetch(`/api/leaderboard/groups/${board.group.id}`, {
+      method: "PATCH",
+      credentials: "include",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ displayName }),
+    });
+    const body = (await response.json()) as { error?: string };
+    if (!response.ok) {
+      setMessage(body.error ?? "Could not save the display name.");
+      return;
+    }
+    await openGroup(board.group.id);
+  }
+
+  async function sendInvite() {
+    if (!board) return;
+    setPending(true);
+    const response = await fetch(`/api/leaderboard/groups/${board.group.id}/invite`, {
+      method: "POST",
+      credentials: "include",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+    const body = (await response.json()) as { error?: string; message?: string };
+    setPending(false);
+    setMessage(body.error ?? body.message ?? "Invite saved.");
+    if (response.ok) setEmail("");
+  }
+
+  async function leave() {
+    if (!board) return;
+    await fetch(`/api/leaderboard/groups/${board.group.id}`, { method: "DELETE", credentials: "include" });
+    setBoard(null);
+    await loadGroups();
+  }
+
+  async function remove(key: string) {
+    if (!board) return;
+    await fetch(`/api/leaderboard/groups/${board.group.id}/members?household=${encodeURIComponent(key)}`, { method: "DELETE", credentials: "include" });
+    await openGroup(board.group.id);
+  }
+
+  const joinLink = board ? `${typeof window === "undefined" ? "" : window.location.origin}/leaderboard/join?code=${board.group.inviteCode}` : "";
+
   return (
     <div className="lb">
-      <SignTitle kicker="Leaderboard" title="The Race" sub="Six houses, one plan each. See who is furthest along." />
-      {error && !data ? <p className="sign-panel p-4 text-lg">{error}</p> : null}
-      {!data && !error ? <p className="text-lg">Counting the points…</p> : null}
-      {data ? (
+      <SignTitle kicker="Leaderboard" title="Your groups" sub="Opt in with other households. They see a display name and progress, nothing else." />
+      {message ? <p className="sign-panel p-4 text-lg">{message}</p> : null}
+      {!board ? (
+        <div className="grid gap-4 md:grid-cols-2">
+          <section className="paper-card p-5">
+            <h2 className="font-display text-4xl text-[var(--green)]">Create a group</h2>
+            <label className="mt-3 block text-lg font-bold" htmlFor="board-name">Group name</label>
+            <Input id="board-name" value={name} onChange={(event) => setName(event.target.value)} className="mt-1 h-12 text-lg" placeholder="Neighborhood" />
+            <label className="mt-3 block text-lg font-bold" htmlFor="board-display">Your display name</label>
+            <Input id="board-display" value={displayName} onChange={(event) => setDisplayName(event.target.value)} className="mt-1 h-12 text-lg" placeholder="A name that is not your real name" />
+            <Button type="button" className="mt-4 h-12" disabled={pending} onClick={() => void createGroup()}>Create leaderboard</Button>
+          </section>
+          <section className="paper-card p-5">
+            <h2 className="font-display text-4xl text-[var(--green)]">Your groups</h2>
+            {groups.length ? (
+              <ul className="mt-3 space-y-2 text-lg">
+                {groups.map((group) => (
+                  <li key={group.id}>
+                    <button type="button" className="font-bold underline" onClick={() => void openGroup(group.id)}>{group.name}</button>
+                    <span> · shown as {group.displayName}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-3 text-lg">No groups yet. Create one, or open an invite link from another household.</p>
+            )}
+            <p className="mt-4 text-base"><Link href="/leaderboard/join">Join with a code</Link></p>
+          </section>
+        </div>
+      ) : (
         <>
-          <PrizeBanner data={data} byId={byId} />
-          <Podium standings={data.standings} you={you} />
-          <section className="lb-section" aria-label="All houses">
-            <h2 className="lb-h2">Every house</h2>
+          <p className="text-lg"><button type="button" className="underline" onClick={() => setBoard(null)}>All groups</button> · {board.group.name}</p>
+          <section className="paper-card mt-4 p-5" aria-label="Invite households">
+            <h2 className="font-display text-4xl text-[var(--green)]">Invite another household</h2>
+            <p className="mt-2 text-lg">Share code <b>{board.group.inviteCode}</b>. Link: {joinLink}</p>
+            <p className="text-base">They can join only on Plus or Premium. A Basic household is asked to upgrade, and a canceled plan is hidden until it comes back.</p>
+            <form className="mt-3 flex flex-wrap gap-3" onSubmit={(event) => { event.preventDefault(); void sendInvite(); }}>
+              <label className="min-w-64 flex-1 text-lg font-bold">
+                Email
+                <Input type="email" required value={email} onChange={(event) => setEmail(event.target.value)} className="mt-1 h-12 text-lg" />
+              </label>
+              <Button type="submit" className="mt-7 h-12" disabled={pending}>Send invite</Button>
+            </form>
+            <div className="mt-4 flex flex-wrap items-end gap-3">
+              <label className="text-lg font-bold">
+                Display name on this board
+                <Input value={displayName} onChange={(event) => setDisplayName(event.target.value)} className="mt-1 h-12 text-lg" />
+              </label>
+              <Button type="button" variant="outline" className="h-12" onClick={() => void saveName()}>Save name</Button>
+              <Button type="button" variant="outline" className="h-12" onClick={() => void leave()}>Leave group</Button>
+            </div>
+            {board.group.youAreCreator && board.roster.some((entry) => !entry.you) ? (
+              <ul className="mt-4 space-y-2 text-lg">
+                {board.roster.filter((entry) => !entry.you).map((entry) => (
+                  <li key={entry.key ?? entry.displayName}>
+                    {entry.displayName}{entry.onBoard ? "" : " · hidden until they upgrade"}
+                    {entry.key ? <button type="button" className="ml-3 underline" onClick={() => void remove(entry.key!)}>Remove</button> : null}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </section>
+          <p className="lb-prize-kicker mt-6">{board.seasonName}</p>
+          <Podium standings={board.standings} />
+          <section className="lb-section" aria-label="Standings">
+            <h2 className="lb-h2">Every household</h2>
             <ul className="lb-cards">
-              {data.standings.map((s) => (
-                <HouseCard key={s.id} house={s} you={you} />
+              {board.standings.map((house) => (
+                <HouseCard key={`${house.rank}-${house.displayName}`} house={house} />
               ))}
             </ul>
           </section>
-          <Movers data={data} />
-          <Race data={data} you={you} />
-          <HowScoring />
+          <section className="lb-section" aria-label="Recent progress">
+            <h2 className="lb-h2">Recent progress</h2>
+            <ul className="lb-movers">
+              {board.standings.map((house) => (
+                <li key={`${house.rank}-${house.displayName}`} className="paper-card">
+                  <Avatar house={house} size={44} />
+                  <div>
+                    <p className="lb-mover-name">{house.displayName}</p>
+                    <p className="lb-mover-sub">{house.itemsLogged} item{house.itemsLogged === 1 ? "" : "s"} logged in 7 days · {house.streakWeeks}-week streak</p>
+                  </div>
+                  <b className={`lb-move ${(house.moved ?? 0) > 0 ? "up" : ""}`}>
+                    {house.moved === null ? house.planPct : house.moved > 0 ? `▲ +${house.moved}` : house.moved}
+                    <small>{house.moved === null ? "% ready" : "pts / 7 days"}</small>
+                  </b>
+                </li>
+              ))}
+            </ul>
+            {board.historyStartedOn ? <p className="lb-hint">Point changes use history since {prettyDate(board.historyStartedOn)}.</p> : null}
+          </section>
+          <section className="lb-section" aria-label="How scoring works">
+            <details className="lb-how paper-card">
+              <summary>How scoring works</summary>
+              <ol>
+                <li><b>Each household is scored on its own list.</b> Every 1% is {SCORING.pointsPerPercent} points.</li>
+                <li>Food, Health, Gear, and Water are separate percents. A section counts when it has at least {SCORING.minCategoryItems} lines.</li>
+                <li>Streaks and recent logging add a small bonus. Nobody sees another household&apos;s items, notes, location, people, or receipts.</li>
+                <li>Finish line: {prettyDate(board.finishDate)}, {board.daysToFinish.toLocaleString("en-US")} days away. On pace today is {board.paceTodayPct}%.</li>
+              </ol>
+            </details>
+          </section>
         </>
-      ) : null}
+      )}
+      <p className="mt-6 text-base"><Link href={`/h/${householdId}`}>Back to the household</Link></p>
     </div>
   );
 }

@@ -41,6 +41,7 @@ export const PLANS = [
       "Deals and store Maps links",
       "Printable binder, PDF lists, and spreadsheets",
       "Power, seed bank, livestock, and hunting planners",
+      "Private leaderboard groups",
     ],
   },
   {
@@ -77,6 +78,7 @@ export const FEATURE_TIER = {
   seeds: "plus",
   livestock: "plus",
   defense: "plus",
+  leaderboard: "plus",
   macros: "premium",
   barcode: "premium",
   "photo-scan": "premium",

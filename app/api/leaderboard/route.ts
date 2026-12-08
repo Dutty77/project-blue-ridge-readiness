@@ -1,22 +1,15 @@
 import { NextResponse } from "next/server";
+import { featureResponse } from "@/lib/entitlements";
 import { SHOW_LEADERBOARD } from "@/lib/flags";
+import { listGroups } from "@/lib/leaderboard-groups";
 import { memberFromRequest } from "@/lib/session";
-import { computeLeaderboard } from "@/lib/leaderboard";
 
-/** GET /api/leaderboard  Any signed-in member. Percentages, points and badges only. */
+/** GET /api/leaderboard  Plus or Premium. The caller's groups only, with no other household's stats. */
 export async function GET(request: Request) {
   if (!SHOW_LEADERBOARD) return NextResponse.json({ error: "Not found." }, { status: 404 });
   const member = await memberFromRequest(request);
   if (!member) return NextResponse.json({ error: "Sign in first." }, { status: 401 });
-  const data = await computeLeaderboard();
-  const visible = new Set([member.householdId, "demo"]);
-  return NextResponse.json(
-    {
-      ...data,
-      winnerId: data.winnerId && visible.has(data.winnerId) ? data.winnerId : null,
-      standings: data.standings.filter((row) => visible.has(row.id)),
-      you: member.householdId,
-    },
-    { headers: { "cache-control": "no-store" } },
-  );
+  const locked = await featureResponse(member.householdId, "leaderboard");
+  if (locked) return locked;
+  return NextResponse.json({ groups: await listGroups(member.householdId) }, { headers: { "cache-control": "private, no-store" } });
 }

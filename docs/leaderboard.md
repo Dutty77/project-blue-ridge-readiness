@@ -1,9 +1,9 @@
 # Leaderboard
 
-A game on one page: the six households race, with a podium, bars, badges, a "this week's movers" list, a race to the 2029 finish line, and a prize banner. It is a **preview** until Adult 1 says it can go live.
+Private opt-in groups for Plus and Premium. The scoring (own-plan percent, categories, streaks, recent logging) is the original leaderboard. A household joins a group on purpose. Basic sees a lock that names Plus. Members see a chosen display name and aggregate progress. Inventory, notes, location, people, and receipts are not on the board. A household that drops to Basic or cancels is left off the standings until it upgrades.
 
-- Page: `/h/<house>/leaderboard` (nav item "Leaderboard" and a home tile in every household). `/leaderboard` sends a signed-in family to its own page.
-- Data: `GET /api/leaderboard` (any signed-in member). Returns percentages, points, badges and dog names only.
+- Page: `/h/<house>/leaderboard`. Invite link: `/leaderboard/join?code=` or `?token=`.
+- Data: `GET /api/leaderboard/groups/:id` for members only. Percentages, points, streaks, and a display name.
 - Code: `lib/leaderboard.ts` (scoring), `lib/leaderboard-config.ts` (defaults, point values, display names and dog flair), `components/leaderboard-view.tsx`, styles at the end of `app/globals.css`.
 
 ## Scoring (plain words)

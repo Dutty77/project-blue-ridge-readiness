@@ -69,7 +69,7 @@ export function PublicHome() {
             <li className="paper-card p-5">
               <p className="eyebrow !mb-0">Plus</p>
               <h3 className="mt-1 text-4xl text-[var(--green)]">$5.99 / month</h3>
-              <p className="text-lg">Or $59.99 a year. Filters, deals, maps, printing, and the planners.</p>
+              <p className="text-lg">Or $59.99 a year. Filters, deals, maps, printing, the planners, and private leaderboards.</p>
             </li>
             <li className="paper-card p-5">
               <p className="eyebrow !mb-0">Premium</p>

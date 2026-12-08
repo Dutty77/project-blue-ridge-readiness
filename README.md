@@ -66,6 +66,7 @@ There is no free plan and no free trial. A new account chooses a plan after onbo
 | Deals and store Maps links | No | Yes | Yes |
 | Print binder, PDF lists, spreadsheets | No | Yes | Yes |
 | Power, seed bank, livestock, hunting planners | No | Yes | Yes |
+| Private leaderboard groups | No | Yes | Yes |
 | Food by macros, barcode and photo scanning | No | No | Yes |
 | Receipt photos and the receipt checklist | No | No | Yes |
 | Invite family to the same household | No | No | Yes |
@@ -93,7 +94,7 @@ Copy `.env.example` to `.env.local`.
 | `BILLING_DEV_TOGGLE` | `1` shows the local plan switch. `0` hides it. |
 | `GOOGLE_CLIENT_ID` `GOOGLE_CLIENT_SECRET` | Both required or Google sign-in stays off. |
 | `NEXT_PUBLIC_SHOW_PLANNER` | `0` hides the power planner. Default on. |
-| `NEXT_PUBLIC_SHOW_LEADERBOARD` | `0` hides the leaderboard. Standings are limited to your household and the demo. |
+| `NEXT_PUBLIC_SHOW_LEADERBOARD` | `0` hides the leaderboard. Plus and Premium households opt in to private groups. |
 
 ## Before a real launch
 
