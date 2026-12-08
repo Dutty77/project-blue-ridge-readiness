@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useLists } from "@/components/bundle";
 import { compressPhoto } from "@/lib/compress-photo";
+import { LocationControl } from "@/components/location-control";
 import {
   answersFilled,
   budgetPrefill,
@@ -87,6 +88,7 @@ export function ProfileForm() {
         return (
           <section key={section.id} className="sign-panel p-4">
             <h2 className="font-display text-3xl">{section.title}</h2>
+            {section.id === "home" ? <div className="mt-3"><LocationControl /></div> : null}
             <div className="mt-3 space-y-5">
               {visible.map((question) => (
                 <QuestionField

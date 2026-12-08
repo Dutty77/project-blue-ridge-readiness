@@ -233,6 +233,7 @@ export async function resetPassword(raw: string, password: string): Promise<Acco
 export type OnboardingInput = {
   householdName?: string;
   location?: string;
+  state?: string;
   zip?: string;
   members?: Array<{ name?: string; age?: number | string; role?: string }>;
   pets?: Array<{ name?: string; species?: string; weightLb?: number | string; count?: number | string }>;
@@ -243,9 +244,11 @@ const PET_SPECIES = new Set(["dog", "cat", "bird", "rabbit", "chicken", "fish", 
 export async function saveOnboarding(member: Member, input: OnboardingInput): Promise<{ ok: true; user: Member } | { ok: false; status: number; error: string }> {
   const householdName = String(input.householdName ?? "").trim().slice(0, 80);
   const location = String(input.location ?? "").trim().slice(0, 80);
+  const state = String(input.state ?? "").trim().toUpperCase().slice(0, 2);
   const zip = String(input.zip ?? "").trim();
   if (householdName.length < 2) return { ok: false, status: 400, error: "Name the household." };
   if (location.length < 2) return { ok: false, status: 400, error: "Enter a town or area." };
+  if (!/^[A-Z]{2}$/.test(state)) return { ok: false, status: 400, error: "Enter a two-letter state." };
   if (!/^\d{5}(-\d{4})?$/.test(zip)) return { ok: false, status: 400, error: "Enter a 5-digit ZIP code." };
   const membersIn = Array.isArray(input.members) ? input.members.slice(0, 12) : [];
   if (!membersIn.length) return { ok: false, status: 400, error: "Add at least one person." };
@@ -295,14 +298,22 @@ export async function saveOnboarding(member: Member, input: OnboardingInput): Pr
     pets,
     location_label: location,
     zip,
+    location: {
+      city: location,
+      state,
+      zip: zip.slice(0, 5),
+      zip_verified: false,
+      pending: true,
+    },
   };
+  const place = [location, state, zip.slice(0, 5)].filter(Boolean).join(", ").replace(/, (\d{5})$/, " $1");
   const store = await getStore();
   const now = Date.now();
   await store.run(
     `UPDATE household_access
      SET name = ?, place = ?, people = ?, pets = ?, has_dog = ?, zip = ?
      WHERE id = ?`,
-    [householdName, `${location} ${zip}`, people, petsText, hasDog ? 1 : 0, zip, member.householdId],
+    [householdName, place, people, petsText, hasDog ? 1 : 0, zip, member.householdId],
   );
   await store.run(
     `INSERT INTO profiles (household_id, data, updated_by, updated_at) VALUES (?, ?, ?, ?)

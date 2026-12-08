@@ -94,8 +94,12 @@ export async function limitResponse(
   if (ent.tier === "premium") return null;
   const store = await getStore();
   if (kind === "additions") {
-    const row = await store.get("SELECT COUNT(*) AS n FROM additions WHERE household_id = ?", [householdId]);
-    if (Number(row?.n ?? 0) >= ent.limits.customAdditions) {
+    const added = await store.get("SELECT COUNT(*) AS n FROM additions WHERE household_id = ?", [householdId]);
+    const typed = await store.get(
+      "SELECT COUNT(*) AS n FROM pantry_items WHERE household_id = ? AND source != 'scan'",
+      [householdId],
+    );
+    if (Number(added?.n ?? 0) + Number(typed?.n ?? 0) >= ent.limits.customAdditions) {
       return NextResponse.json(
         {
           error: `The free plan includes ${FREE_LIMITS.customAdditions} added items. Upgrade to Premium for more.`,

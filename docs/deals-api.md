@@ -20,7 +20,7 @@ Household ids: `demo` (the example household in this copy).
 
 ```json
 {
-  "household_ids": ["demo", "demo"],
+  "household_ids": ["demo"],
   "fetched_at": "2026-12-04T09:00:00-05:00",
   "deals": [
     {
@@ -82,3 +82,15 @@ curl -sS -X PUT https://blue-ridge-readiness.vercel.app/api/admin/deals \
 - "Got it" checks on deal cards write a row to `purchases` with the deal id. Replacing deals does not delete purchases.
 - Nearby stores and weekly-ad links shown on the page come from `data/shared/stores.json` (copied from the store's `shared/stores.json`; a store change needs a redeploy).
 - The seed used on Dec 4, 2026 is `/workspace/blue-ridge-readiness-e2e/seed-deals.json` (a list of PUT bodies).
+
+## Where each household is (for the daily deals update)
+
+`GET /api/admin/locations` (same token as above; add `?household=<id>` for one) returns each household's current location:
+
+```json
+{ "locations": [ { "household_id": "demo", "place": "Example Town, PA", "city": "Example Town", "state": "PA", "zip": "17545", "area_id": "se_pa", "known_area": true, "stores_area": "...", "pending": false, "maps_query": "Example Town, PA", "changed": false } ] }
+```
+
+- A household can change its location from the list filters, Deals, Stores or Profile. It is saved in the household's profile answers (`profiles.data`, answer `location`), not in a new table.
+- Read this before each daily run and search stores near `place` / `zip`. When `known_area` is false and `pending` is true, the town is new: there is no drive-time store list for it yet, so use stores near that town and online stores. Each such change is also logged in the `location_requests` table.
+- A household that never changed its location returns its home area, so the existing daily run keeps working unchanged.

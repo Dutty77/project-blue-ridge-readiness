@@ -23,6 +23,7 @@ import { Thumb } from "@/components/thumb";
 import { JarButton, JarSupplies } from "@/components/jar-kit";
 import { MeatSection } from "@/components/meat-kit";
 import { FoodTargets } from "@/components/food-targets";
+import { PantryView } from "@/components/pantry-view";
 import { buildFoldGroups, foldLabel, foldSelectionKeys } from "@/lib/category-filter";
 import { catalogItems, type GearItem } from "@/lib/gear-schedule";
 
@@ -49,6 +50,10 @@ export function InventoryView({ initialTab = "food" }: { initialTab?: "food" | "
   const { have } = useProgress();
   const { isHidden } = useHidden();
   const calories = useMemo(() => calorieProgress(have, food, isHidden), [have, food, isHidden]);
+  // Calories from products saved in Food by macros (not linked to a food list line), so the totals move as soon as one is added.
+  const [pantryKcal, setPantryKcal] = useState(0);
+  const kcalHave = calories.have + pantryKcal;
+  const kcalPercent = percent(kcalHave, calories.planned);
   const lists = useLists();
 
   // Folding category filter: which items it selects, and whether they are food or health (to open that tab).
@@ -125,12 +130,12 @@ export function InventoryView({ initialTab = "food" }: { initialTab?: "food" | "
       <section className="paper-card mt-6 p-5">
         <div className="flex items-end justify-between gap-3">
           <h2 className="font-display text-2xl">Calories</h2>
-          <p className="text-lg font-semibold">{calories.percent}%</p>
+          <p className="text-lg font-semibold">{kcalPercent}%</p>
         </div>
-        <Progress value={calories.percent} className="mt-3" />
+        <Progress value={kcalPercent} className="mt-3" />
         <p className="mt-3 text-base leading-relaxed">
-          About {calories.have.toLocaleString()} of {calories.planned.toLocaleString()} calories are
-          logged. The food file totals {food.summary.kcal_year.toLocaleString()} calories for the
+          About {kcalHave.toLocaleString()} of {calories.planned.toLocaleString()} calories are
+          logged{pantryKcal > 0 ? (calories.have > 0 ? ` (${calories.have.toLocaleString()} on the food list and ${pantryKcal.toLocaleString()} from products in Food by macros)` : ", all from products in Food by macros") : ""}. The food file totals {food.summary.kcal_year.toLocaleString()} calories for the
           year
           {food.summary.kcal_per_person_per_day
             ? `, about ${food.summary.kcal_per_person_per_day.toLocaleString()} a person a day`
@@ -143,7 +148,8 @@ export function InventoryView({ initialTab = "food" }: { initialTab?: "food" | "
 
       {tab === "food" ? (
         <div className="no-print">
-          <FoodTargets householdId={meta.id} kcalOnHand={calories.have} planKcalYear={food.summary.kcal_year} />
+          <FoodTargets householdId={meta.id} kcalOnHand={kcalHave} planKcalYear={food.summary.kcal_year} />
+          <PantryView onKcal={setPantryKcal} />
         </div>
       ) : null}
 

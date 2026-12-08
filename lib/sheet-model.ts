@@ -11,6 +11,7 @@ import { ADDITION_COLUMNS, rowToAddition } from "@/lib/additions";
 import { listHidden } from "@/lib/hidden";
 import { listNotes } from "@/lib/notes";
 import { profileAnswers } from "@/lib/inventory-sheet";
+import { resolveLocation, substituteStoreName } from "@/lib/location";
 import { buildSeedBankView, readSeedBank, regionFor, seedBankCatalogRows } from "@/lib/seed-bank";
 
 export const SHEET_COLUMNS = ["Key", "Section", "Category", "Item", "Unit", "Target", "Have", "Still need", "Price", "Store", "Notes"] as const;
@@ -81,6 +82,7 @@ export async function buildSheetModel(householdId: string): Promise<SheetModel |
   const hidden = new Set((await listHidden(householdId, store).catch(() => [])).map((h) => h.key));
   const notes = await listNotes(householdId, store).catch(() => ({} as Awaited<ReturnType<typeof listNotes>>));
   const answers = await profileAnswers(householdId);
+  const loc = resolveLocation(householdId, answers, bundle.meta.place);
   const power = resolvePower(readPower() as unknown as PowerFile, householdId, answers);
   const powerSkip = new Set(power.items.filter((i) => i.fit === "no" || i.dupOf || (i.isAlternative && !i.owned)).map((i) => `power:${i.key}`));
   const defense = resolveDefense(readDefense() as unknown as DefenseFile, householdId, answers);
@@ -91,8 +93,8 @@ export async function buildSheetModel(householdId: string): Promise<SheetModel |
   // the Seed Bank list only shows crops the house chose in its profile; keep the sheet in step with it
   const seedShown = new Set((buildSeedBankView(householdId, answers)?.categories ?? []).flatMap((c) => c.items.map((i) => i.key)));
   const seedInfo = new Map<string, { target: number | null; unit: string; price: number | null; store: string }>();
-  if (bank && regionFor(householdId, bank)) {
-    const rows = new Map(seedBankCatalogRows(householdId).map((r) => [r.key, r]));
+  if (bank && regionFor(householdId, bank, loc)) {
+    const rows = new Map(seedBankCatalogRows(householdId, answers).map((r) => [r.key, r]));
     for (const c of bank.crops) {
       const row = rows.get(`seedbank:${c.id}`);
       if (row) seedInfo.set(row.key, { target: row.target, unit: c.form === "seed" ? "seed packets" : c.form, price: c.price?.amount ?? null, store: c.price?.vendor ?? "" });
@@ -124,7 +126,7 @@ export async function buildSheetModel(householdId: string): Promise<SheetModel |
       key: e.key, section: sectionFor(e), category: e.section, item: e.name,
       unit: seed ? seed.unit : e.kind === "have" ? (str(r.pack) ? `packs of ${str(r.pack)}` : str(r.unit) || "each") : str(r.unit) || "each",
       target, have, need: target != null ? Math.max(0, Math.round((target - have) * 100) / 100) : null,
-      price: note?.price ?? basePrice, store: seed ? seed.store : str(r.best_store), notes: note?.note ?? "", mode: e.kind, basePrice,
+      price: note?.price ?? basePrice, store: substituteStoreName(seed ? seed.store : str(r.best_store), loc), notes: note?.note ?? "", mode: e.kind, basePrice,
     };
     validKeys.set(e.key, row); // every list key can be uploaded, even ones this sheet leaves out
     if (e.list === "seedbank" && !seedShown.has(e.key) && !have) continue;

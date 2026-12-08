@@ -14,6 +14,7 @@ import { Thumb } from "@/components/thumb";
 import { money } from "@/lib/format";
 import type { AmmoTarget, LawTopic, LocalStore } from "@/lib/defense";
 import { ExternalLink } from "@/components/external-link";
+import { MapsLinks } from "@/components/maps-links";
 
 export type DefenseRow = {
   key: string; name: string; generic_name?: string; pick?: string; rating?: string; year_qty?: number; add_more?: string; unit?: string;
@@ -255,6 +256,7 @@ export function DefenseView(props: {
               </p>
               {s.good_for?.length ? <p className="text-base">Good for: {s.good_for.join(", ")}</p> : null}
               {s.notes ? <p className="text-base text-[var(--ink-soft)]">{s.notes}</p> : null}
+              <MapsLinks name={s.name} address={s.address} />
             </li>
           ))}
         </ul>

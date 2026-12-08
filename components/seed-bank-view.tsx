@@ -40,6 +40,8 @@ export function SeedBankViewClient({ view }: { view: SeedBankView }) {
       <section className="paper-card relative mb-6 p-5">
         <h2 className="font-display text-2xl">Your growing region · zone {view.region.zone}</h2>
         <p className="mt-1 text-lg">{view.region.note}</p>
+        {view.locationNote ? <p className="mt-2 text-base">{view.locationNote}</p> : null}
+        {view.cannabisPendingNote ? <p className="mt-2 text-base">{view.cannabisPendingNote}</p> : null}
         <p className="mt-2 text-base text-[var(--ink-soft)]">{view.region.frost}</p>
         <p className="mt-2 text-base">
           {answered

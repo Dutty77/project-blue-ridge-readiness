@@ -10,5 +10,12 @@ export async function resolve(specifier, context, nextResolve) {
   if (specifier === "next/server" || (specifier.startsWith("next/") && !path.extname(specifier))) {
     return nextResolve(`${specifier}.js`, context);
   }
-  return nextResolve(specifier, context);
+  try {
+    return await nextResolve(specifier, context);
+  } catch (err) {
+    if ((specifier.startsWith(".") || specifier.startsWith("file:")) && !path.extname(specifier.split("?")[0])) {
+      return nextResolve(`${specifier}.ts`, context);
+    }
+    throw err;
+  }
 }

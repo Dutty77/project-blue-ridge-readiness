@@ -958,8 +958,9 @@ const CPAP_MAKES: Opt[] = [
 type TurbineOpt = { id: string; label: string; rated_w: number; volts: number; plain?: string };
 function WindControls({ s, patch, planner, live }: { s: State; patch: (p: Partial<State>) => void; planner: PlannerData; live: PlanResult }) {
   const turbines = ((planner as PlannerData & { wind_turbines?: TurbineOpt[] }).wind_turbines ?? []);
-  const climate = (planner as PlannerData & { climate?: { households?: Record<string, { wind?: { default_avg_mph?: number } }> } }).climate;
+  const climate = (planner as PlannerData & { climate?: { households?: Record<string, { wind?: { default_avg_mph?: number; note?: string } }> } }).climate;
   const areaMph = climate?.households?.[s.household]?.wind?.default_avg_mph;
+  const areaNote = climate?.households?.[s.household]?.wind?.note;
   const w = live.wind;
   return (
     <div className="pp-wind">
@@ -973,6 +974,7 @@ function WindControls({ s, patch, planner, live }: { s: State; patch: (p: Partia
       <p className="pp-help">
         {areaMph ? `Left blank, we use ${areaMph} mph, the long-term NASA POWER average at about 33 ft for your area. ` : ""}
         A taller tower or open land can be 15 to 25% windier. Below about 9 to 10 mph average a small turbine makes very little, so wind is usually a supplement to solar.
+        {areaNote ? ` ${areaNote}` : ""}
       </p>
       <label className="pp-opt pp-wind-use" data-on={s.useWind}>
         <input type="checkbox" checked={s.useWind} onChange={(e) => patch({ useWind: e.target.checked })} />

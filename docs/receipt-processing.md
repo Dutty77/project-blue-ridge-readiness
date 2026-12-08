@@ -75,3 +75,15 @@ Signed-in members of the household only (session cookie):
 ## Test cleanup helper
 
 `DELETE /api/admin/marks?household=<id>&key=<key>&by=<username>` deletes one mark row only if it was last set by that username. Use it only to remove marks a throwaway test account (or your assistant, for that test account's receipt) created.
+
+## Food by macros checklist (added Dec 8, 2026)
+
+Nothing about posting receipt lines changed: the routine still posts to `/api/admin/receipts/<id>/items` with the same fields,
+and lines still match and count on the lists exactly as before.
+
+New, read-only for the routine: after lines are posted, Inventory > Food by macros shows a "Check receipt items" button.
+The household ticks which lines are for the stockpile, fixes misread names, counts, calories and the subcategory, then taps Save.
+Only then are ticked lines saved as products in `pantry_items` (with `receipt_id` and `addition_id`); every line's choice is kept in
+`pantry_receipt_lines`. A line the routine matched to the food list keeps its food list count and is not counted twice.
+Removing a receipt or a line with the existing admin endpoints does not remove products the household already saved.
+

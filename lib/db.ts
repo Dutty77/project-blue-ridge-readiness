@@ -385,6 +385,64 @@ async function migrate(store: Store) {
     updated_at INTEGER NOT NULL
   )`);
   await store.exec(EXTRA_TABLES);
+  await store.exec(`CREATE TABLE IF NOT EXISTS location_requests (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    household_id TEXT NOT NULL,
+    city TEXT,
+    state TEXT,
+    zip TEXT,
+    place TEXT,
+    requested_by TEXT,
+    requested_at INTEGER NOT NULL,
+    status TEXT NOT NULL DEFAULT 'pending'
+  )`);
+  await store.exec(`CREATE INDEX IF NOT EXISTS location_requests_hh ON location_requests (household_id, status)`);
+  await store.exec(`CREATE TABLE IF NOT EXISTS pantry_items (
+    id TEXT PRIMARY KEY,
+    household_id TEXT NOT NULL,
+    name TEXT NOT NULL,
+    brand TEXT,
+    size TEXT,
+    qty REAL NOT NULL DEFAULT 0,
+    kcal_each REAL NOT NULL DEFAULT 0,
+    carbs_each REAL NOT NULL DEFAULT 0,
+    protein_each REAL NOT NULL DEFAULT 0,
+    fat_each REAL NOT NULL DEFAULT 0,
+    servings_each REAL,
+    sub TEXT NOT NULL,
+    upc TEXT,
+    photo TEXT,
+    photo_source TEXT,
+    nutrition TEXT NOT NULL DEFAULT 'est',
+    source TEXT NOT NULL,
+    receipt_id TEXT,
+    addition_id TEXT,
+    list_key TEXT,
+    added_by TEXT,
+    updated_by TEXT,
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL
+  )`);
+  await store.exec(`CREATE INDEX IF NOT EXISTS pantry_items_hh ON pantry_items (household_id)`);
+  await store.exec(`CREATE TABLE IF NOT EXISTS pantry_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    household_id TEXT NOT NULL,
+    item_id TEXT NOT NULL,
+    delta REAL NOT NULL,
+    how TEXT NOT NULL,
+    username TEXT,
+    at INTEGER NOT NULL
+  )`);
+  await store.exec(`CREATE INDEX IF NOT EXISTS pantry_log_item ON pantry_log (household_id, item_id)`);
+  await store.exec(`CREATE TABLE IF NOT EXISTS pantry_receipt_lines (
+    addition_id TEXT PRIMARY KEY,
+    household_id TEXT NOT NULL,
+    receipt_id TEXT,
+    decision TEXT NOT NULL,
+    pantry_item_id TEXT,
+    username TEXT,
+    at INTEGER NOT NULL
+  )`);
   await addColumn(store, "users", "email", "TEXT");
   await addColumn(store, "users", "email_lower", "TEXT");
   await addColumn(store, "users", "email_verified_at", "INTEGER");

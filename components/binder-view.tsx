@@ -11,6 +11,7 @@ import type { PlanResult } from "@/lib/power-planner-types";
 import { Thumb } from "@/components/thumb";
 import { listFromKey } from "@/lib/thumbs";
 import { SpaceSection } from "@/components/space-section";
+import { MapsLinks } from "@/components/maps-links";
 
 type Row = { key: string; section: string; category: string; item: string; unit: string; target: number | null; have: number; price: number | null; store: string; notes: string; mode: "have" | "check" | "week" | "info" };
 type StoreLite = { name: string; kind: string; town: string; address: string; minutes: number | null; miles: number | null; adDay: string };
@@ -198,10 +199,10 @@ export function BinderView({ rows, answers, stores, storesLabel, planner, catalo
           <h2 className="binder-h2">Closest stores</h2>
           {storesLabel ? <p className="binder-blurb">{storesLabel}</p> : null}
           <table className="binder-table">
-            <thead><tr><th>Store</th><th>Address</th><th className="c-num">Drive</th><th>Ad day</th></tr></thead>
+            <thead><tr><th>Store</th><th>Address</th><th className="c-num">Drive</th><th>Ad day</th><th className="no-print">Map</th></tr></thead>
             <tbody>
               {stores.map((s, i) => (
-                <tr key={`${s.name}-${i}`}><td><b>{s.name}</b>{s.kind ? <small> · {s.kind}</small> : null}</td><td>{s.address || s.town}</td><td className="c-num">{s.minutes != null ? `${s.minutes} min` : ""}{s.miles != null ? ` · ${s.miles} mi` : ""}</td><td>{s.adDay}</td></tr>
+                <tr key={`${s.name}-${i}`}><td><b>{s.name}</b>{s.kind ? <small> · {s.kind}</small> : null}</td><td>{s.address || s.town}</td><td className="c-num">{s.minutes != null ? `${s.minutes} min` : ""}{s.miles != null ? ` · ${s.miles} mi` : ""}</td><td>{s.adDay}</td><td className="no-print"><MapsLinks name={s.name} address={s.address} town={s.town} compact /></td></tr>
               ))}
             </tbody>
           </table>

@@ -8,6 +8,7 @@ import { hasConditions, personalizeLists } from "@/lib/personalize";
 import { spaceProfileFromAnswers, type SpaceProfile } from "@/lib/storage-space";
 import { applyBathroomAndCompost, applyWeeklyHealthBathroom, withBathroomAndCompostQuestions } from "@/lib/bathroom-compost";
 import { seedBankQuestionSection } from "@/lib/seed-bank";
+import { resolveLocation, substituteStoreName, type ResolvedLocation } from "@/lib/location";
 
 export type HouseholdMeta = {
   id: string;
@@ -136,6 +137,7 @@ export async function loadHouseholdBundle(id: string): Promise<HouseholdBundle |
   let petsText: string | null = null;
   let gearList = savedMap.has("gear") ? (JSON.parse(savedMap.get("gear") as string) as Record<string, unknown>) : gear;
   const answers = await storedAnswers(id, store);
+  const loc = resolveLocation(id, answers, meta.place);
   // Houses whose lists carry applies_if / qty_formula are filtered and sized from the profile answers.
   if (hasConditions(foodRaw) || hasConditions(healthRaw) || (gearRaw !== null && hasConditions(gearRaw))) {
     const lists = personalizeLists({ food: foodList, health: healthList, gear: gearList }, answers);
@@ -149,17 +151,20 @@ export async function loadHouseholdBundle(id: string): Promise<HouseholdBundle |
   healthList = applied.health;
   gearList = applied.gear;
   const weeklyHealth = applyWeeklyHealthBathroom(
-    JSON.parse(readSlot("weeklyHealth", "weekly-health.json")) as Record<string, unknown>,
+    applyStoreNames(JSON.parse(readSlot("weeklyHealth", "weekly-health.json")) as Record<string, unknown>, loc),
     answers,
   );
   const spaceProfile = spaceProfileFromAnswers(answers, meta);
+  foodList = applyStoreNames(foodList, loc);
+  healthList = applyStoreNames(healthList, loc);
+  gearList = gearList ? applyStoreNames(gearList, loc) : gearList;
   return {
-    meta: petsText ? { ...meta, pets: petsText, hasDog: true } : meta,
+    meta: petsText ? { ...meta, place: loc.place || meta.place, pets: petsText, hasDog: true } : { ...meta, place: loc.place || meta.place },
     placeholder,
     placeholderNote: placeholder ? PLACEHOLDER_NOTE : "",
     food: foodList,
     health: healthList,
-    weeklyFood: JSON.parse(readSlot("weeklyFood", "weekly-food.json")) as Record<string, unknown>,
+    weeklyFood: applyStoreNames(JSON.parse(readSlot("weeklyFood", "weekly-food.json")) as Record<string, unknown>, loc),
     weeklyHealth,
     stores: savedMap.has("stores")
       ? (savedMap.get("stores") as string)
@@ -170,9 +175,21 @@ export async function loadHouseholdBundle(id: string): Promise<HouseholdBundle |
     dataUpdatedAt: update?.updated_at ? Number(update.updated_at) : null,
     gear: gearList,
     library,
-    questions: loadQuestions(id),
+    questions: loadQuestions(id, answers),
     spaceProfile,
   };
+}
+
+function applyStoreNames<T>(value: T, loc: ResolvedLocation): T {
+  if (Array.isArray(value)) return value.map((item) => applyStoreNames(item, loc)) as T;
+  if (value && typeof value === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+      out[k] = k === "best_store" && typeof v === "string" ? substituteStoreName(v, loc) : applyStoreNames(v, loc);
+    }
+    return out as T;
+  }
+  return value;
 }
 
 /** "Rex (35 lb dog), Tom (10 lb cat)" from the pets repeater; null when no pet has been entered. */
@@ -207,10 +224,10 @@ async function storedAnswers(id: string, store: Awaited<ReturnType<typeof getSto
   return withSeedAnswers(id, stored, row?.updated_at ? Number(row.updated_at) : null);
 }
 
-export function loadQuestions(householdId?: string): QuestionSchema {
+export function loadQuestions(householdId?: string, answers?: Record<string, unknown>): QuestionSchema {
   const file = readSharedJson("questions.json");
   if (!file || !Array.isArray(file.sections)) return FALLBACK_SCHEMA;
-  return withTierLabels(withMemberBodyQuestions(withBathroomAndCompostQuestions(withSeedBankQuestions(withDefenseQuestions(file as unknown as QuestionSchema, householdId), householdId)) as QuestionSchema));
+  return withTierLabels(withMemberBodyQuestions(withBathroomAndCompostQuestions(withSeedBankQuestions(withDefenseQuestions(file as unknown as QuestionSchema, householdId), householdId, answers)) as QuestionSchema));
 }
 
 /**
@@ -295,8 +312,9 @@ function withMemberBodyQuestions(schema: QuestionSchema): QuestionSchema {
 }
 
 /** The Garden Seed Bank questions are built from shared/seed-bank.json for the household's region, so they follow the catalog even if questions.json is re-synced. */
-function withSeedBankQuestions(schema: QuestionSchema, householdId?: string): QuestionSchema {
-  const section = householdId ? seedBankQuestionSection(householdId) : null;
+function withSeedBankQuestions(schema: QuestionSchema, householdId?: string, answers?: Record<string, unknown>): QuestionSchema {
+  const loc = householdId ? resolveLocation(householdId, answers) : null;
+  const section = householdId ? seedBankQuestionSection(householdId, loc) : null;
   if (!section) return schema;
   const rest = schema.sections.filter((s) => s.id !== "garden_seeds");
   const at = rest.findIndex((s) => s.id === "home");

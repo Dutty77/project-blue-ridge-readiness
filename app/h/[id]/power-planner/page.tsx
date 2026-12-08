@@ -7,6 +7,7 @@ import { loadQuestions } from "@/lib/households";
 import { householdExists, resolveHousehold } from "@/lib/tenant";
 import { profileAnswers } from "@/lib/inventory-sheet";
 import { readPlannerData } from "@/lib/power-planner-data";
+import { applyLocationToPlanner, resolveLocation } from "@/lib/location";
 
 export default async function PowerPlannerPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -14,8 +15,11 @@ export default async function PowerPlannerPage({ params }: { params: Promise<{ i
   if (!(await hasFeature(id, "power-planner"))) return <PremiumLock title="Blackout power planner" householdId={id} />;
   if (!SHOW_PLANNER) notFound();
   const { planner: full, catalog } = readPlannerData();
+  const answers = await profileAnswers(id);
+  const meta = await resolveHousehold(id);
+  const loc = resolveLocation(id, answers, meta?.place);
   // other houses only contribute their starter appliance list; who lives there, health notes and CPAP details stay private to that house
-  const planner = {
+  const planner = applyLocationToPlanner({
     ...full,
     household_defaults: Object.fromEntries(
       Object.entries(full.household_defaults).map(([hh, d]) => [
@@ -23,12 +27,10 @@ export default async function PowerPlannerPage({ params }: { params: Promise<{ i
         hh === id ? d : { appliances: d.appliances, defaults: d.defaults },
       ]),
     ),
-  };
-  const meta = await resolveHousehold(id);
-  const households = meta ? [{ id: meta.id, name: meta.name, place: meta.place }] : [];
-  const answers = await profileAnswers(id);
+  }, id, loc);
+  const households = meta ? [{ id: meta.id, name: meta.name, place: loc.place || meta.place }] : [];
   // option lists for the questions this wizard reuses from the Profile
-  const questions = loadQuestions(id);
+  const questions = loadQuestions(id, answers);
   const options: Record<string, Array<{ value: string; label: string }>> = {};
   for (const s of questions.sections) {
     for (const q of s.questions) {

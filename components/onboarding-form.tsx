@@ -14,6 +14,7 @@ const SPECIES = ["dog", "cat", "bird", "rabbit", "chicken", "fish", "reptile", "
 export function OnboardingForm() {
   const [householdName, setHouseholdName] = useState("My household");
   const [location, setLocation] = useState("");
+  const [stateCode, setStateCode] = useState("NC");
   const [zip, setZip] = useState("");
   const [people, setPeople] = useState<Person[]>([{ name: "Adult 1", age: "35", role: "adult" }]);
   const [pets, setPets] = useState<Pet[]>([]);
@@ -35,6 +36,7 @@ export function OnboardingForm() {
       body: JSON.stringify({
         householdName,
         location,
+        state: stateCode,
         zip,
         members: people.map((person) => ({ name: person.name, age: Number(person.age), role: person.role })),
         pets: pets
@@ -84,6 +86,12 @@ export function OnboardingForm() {
                   Town or area
                 </label>
                 <Input id="location" required placeholder="Example Town" value={location} onChange={(event) => setLocation(event.target.value)} className="mt-1 h-14 text-lg" />
+              </div>
+              <div>
+                <label className="block text-lg font-bold" htmlFor="state">
+                  State
+                </label>
+                <Input id="state" required maxLength={2} placeholder="NC" value={stateCode} onChange={(event) => setStateCode(event.target.value.toUpperCase())} className="mt-1 h-14 text-lg" />
               </div>
               <div>
                 <label className="block text-lg font-bold" htmlFor="zip">

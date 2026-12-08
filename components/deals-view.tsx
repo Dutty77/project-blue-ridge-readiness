@@ -14,8 +14,10 @@ import { Thumb } from "@/components/thumb";
 import { looksLikeProductPage } from "@/lib/deal-image";
 import type { NearbyStore } from "@/lib/stores-file";
 import { ExternalLink } from "@/components/external-link";
+import { LocationControl } from "@/components/location-control";
+import { MapsLinks } from "@/components/maps-links";
 
-type Area = { label: string; stores: NearbyStore[]; online?: Array<{ name: string; url: string; note?: string }>; updated?: string } | null;
+type Area = { label: string; stores: NearbyStore[]; online?: Array<{ name: string; url: string; note?: string }>; updated?: string; pendingNote?: string | null } | null;
 
 const fmtDay = (iso: string | null) =>
   iso ? new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "";
@@ -58,7 +60,7 @@ export function splitStores(stores: NearbyStore[]) {
   return { main, more: stores.filter((s) => !mainSet.has(s)) };
 }
 
-export function DealsView({ initialDeals, updatedAt, area, defenseSales = [] }: { initialDeals: DealView[]; updatedAt: number | null; area: Area; defenseSales?: DefenseSale[] }) {
+export function DealsView({ initialDeals, updatedAt, area, defenseSales = [], dealsNote = null, hideInStoreDeals = false }: { initialDeals: DealView[]; updatedAt: number | null; area: Area; defenseSales?: DefenseSale[]; dealsNote?: string | null; hideInStoreDeals?: boolean }) {
   const { meta } = useLists();
   const { isChecked, have } = useProgress();
   const { isHidden } = useHidden();
@@ -105,6 +107,9 @@ export function DealsView({ initialDeals, updatedAt, area, defenseSales = [] }: 
           </>
         }
       />
+      <LocationControl />
+      {area?.pendingNote ? <p className="mb-4 text-lg">{area.pendingNote}</p> : null}
+      {dealsNote ? <p className="mb-4 text-base">{dealsNote}</p> : null}
       <div className="no-print mb-5 flex flex-wrap gap-2" role="group" aria-label="Show">
         {(
           [
@@ -134,7 +139,7 @@ export function DealsView({ initialDeals, updatedAt, area, defenseSales = [] }: 
         </p>
       ) : null}
 
-      {inStore.length ? (
+      {inStore.length && !hideInStoreDeals ? (
         <section className="mt-2">
           <SignTitle as="h2" slab kicker={area?.label ?? "Near you"} title="In store near you" />
           <div className="space-y-8">
@@ -195,12 +200,12 @@ export function DealsView({ initialDeals, updatedAt, area, defenseSales = [] }: 
       {area ? (
         <section className="mt-12">
           <Torn v="t2" className="-mx-4 mb-4 sm:-mx-7" />
-          <SignTitle as="h2" slab kicker="Weekly ads" title="Stores near you" sub={`${area.label}. Closest first. Tap a store to open its weekly ad.`} />
+          <SignTitle as="h2" slab kicker="Weekly ads" title="Stores near you" sub={area.pendingNote ? area.pendingNote : `${area.label}. Closest first. Tap a store to open its weekly ad, or use Map and Directions.`} />
           {(() => {
-            const { main, more } = splitStores(area.stores);
+            const { main, more } = splitStores(area.stores ?? []);
             return (
               <>
-                <ul className="grid gap-3 sm:grid-cols-2">{main.map((s) => <StoreCard key={`${s.name}-${s.address ?? s.town}`} s={s} />)}</ul>
+                {main.length ? <ul className="grid gap-3 sm:grid-cols-2">{main.map((s) => <StoreCard key={`${s.name}-${s.address ?? s.town}`} s={s} />)}</ul> : null}
                 {more.length ? (
                   <details className="more-stores mt-4">
                     <summary className="newsprint cursor-pointer !text-lg font-semibold min-h-11 flex items-center">
@@ -209,6 +214,18 @@ export function DealsView({ initialDeals, updatedAt, area, defenseSales = [] }: 
                     <p className="mt-2 mb-3 text-base text-[var(--ink-soft)]">Pharmacies, hardware, farm and feed, sporting goods and more groceries, up to about 45 minutes away.</p>
                     <ul className="grid gap-3 sm:grid-cols-2">{more.map((s) => <StoreCard key={`${s.name}-${s.address ?? s.town}`} s={s} />)}</ul>
                   </details>
+                ) : null}
+                {area.online?.length ? (
+                  <div className="mt-4">
+                    <h3 className="newsprint mb-2 !text-base">Shop online</h3>
+                    <ul className="flex flex-wrap gap-3">
+                      {area.online.map((o) => (
+                        <li key={o.name}>
+                          <a className="inline-flex min-h-11 items-center font-semibold text-[var(--rust-deep)] underline" href={o.url} target="_blank" rel="noopener noreferrer">{o.name}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ) : null}
               </>
             );
@@ -315,11 +332,14 @@ function DealCard({ deal, onChange }: { deal: DealView; onChange: (d: DealView) 
           {needed ? "" : " (already covered)"}
         </p>
       ) : null}
-      {deal.url ? (
-        <ExternalLink className="inline-flex min-h-11 items-center font-semibold text-[var(--rust-deep)] underline" href={deal.url}>
-          {deal.channel === "online" ? `Buy at ${deal.store}` : "See the ad"}
-        </ExternalLink>
-      ) : null}
+      <p className="mt-2 flex flex-wrap gap-3">
+        {deal.url ? (
+          <ExternalLink className="inline-flex min-h-11 items-center font-semibold text-[var(--rust-deep)] underline" href={deal.url}>
+            {deal.channel === "online" ? `Buy at ${deal.store}` : "See the ad"}
+          </ExternalLink>
+        ) : null}
+        {deal.channel !== "online" ? <MapsLinks name={deal.store} address={deal.location} /> : null}
+      </p>
       <label className="got-box no-print mt-3" data-on={got}>
         <input type="checkbox" checked={got} disabled={!user || busy} onChange={() => void flip()} />
         <span>{got ? "Got it ✓" : "Got it"}</span>
@@ -407,6 +427,7 @@ function StoreCard({ s }: { s: NearbyStore }) {
             Store page
           </ExternalLink>
         ) : null}
+        <MapsLinks name={s.name} address={s.address} town={s.town} />
       </p>
     </li>
   );

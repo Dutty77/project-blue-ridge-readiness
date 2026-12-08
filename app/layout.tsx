@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import { Bebas_Neue, Damion, PT_Sans } from "next/font/google";
 import { ProgressProvider } from "@/components/progress-provider";
@@ -44,7 +45,7 @@ export const viewport: Viewport = {
   themeColor: "#22352a",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${body.variable} ${display.variable} ${script.variable} h-full`}>
       <body className="min-h-full">

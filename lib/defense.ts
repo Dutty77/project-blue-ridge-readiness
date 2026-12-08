@@ -1,3 +1,4 @@
+import { resolveLocation } from "@/lib/location";
 import { conditionQuestions, evalCondition, type Condition } from "@/lib/conditions";
 
 /** Hunting & Defense: data/shared/defense.json (the content team). Same item schema as power.json, plus optional, ffl_required, states, state_notes. */
@@ -80,7 +81,11 @@ export type ResolvedDefenseItem = DefenseItem & {
   isStorage: boolean;
 };
 
-export function stateOf(file: DefenseFile, householdId: string): string {
+export function stateOf(file: DefenseFile, householdId: string, rawAnswers?: Record<string, unknown>): string {
+  if (rawAnswers) {
+    const loc = resolveLocation(householdId, rawAnswers);
+    if (loc.defenseState) return loc.defenseState;
+  }
   return file.households[householdId]?.state ?? "";
 }
 
@@ -95,7 +100,8 @@ export function resolveDefense(file: DefenseFile, householdId: string, rawAnswer
   if (child && (answers.members === undefined || answers.members === null || (Array.isArray(answers.members) && !answers.members.length))) {
     answers.members = [{ ...child, member_is_child: true }];
   }
-  const state = stateOf(file, householdId);
+  const loc = resolveLocation(householdId, answers);
+  const state = loc.defenseState || stateOf(file, householdId);
   const owned = gunsOwned(answers);
   const ownedItems = new Set(owned.map((g) => OWNED_GUN_ITEM[g]).filter(Boolean));
   const items: ResolvedDefenseItem[] = [];
@@ -154,7 +160,7 @@ export function resolveDefense(file: DefenseFile, householdId: string, rawAnswer
   const hasChild = evalCondition({ question: "members", field: "member_is_child", equals: true }, answers) === true;
   const interest = answers.defense_systems_interest;
   const systemsOn = typeof interest === "string" && ["basic_alarms_cameras", "full_perimeter", "not_sure"].includes(interest);
-  return { items: visible, totals, countedItems, storageNeeded, storagePlanned: planned === true, hasChild, systemsOn, owned, state };
+  return { items: visible, totals, countedItems, storageNeeded, storagePlanned: planned === true, hasChild, systemsOn, owned, state, location: loc };
 }
 
 
@@ -181,7 +187,13 @@ export function defenseSalesFor(file: DefenseFile, householdId: string, resolved
 /** Local deals carry household[] and state[] arrays; keep the ones for this house. */
 export function localDealsFor(file: DefenseFile, householdId: string, state?: string): LocalDeal[] {
   const st = state ?? file.households[householdId]?.state ?? "";
+  const homeState = file.households[householdId]?.state ?? "";
+  const moved = Boolean(st && homeState && st !== homeState);
   return file.local_deals_all.filter((d) => {
+    if (moved) {
+      if (Array.isArray(d.state) && d.state.length) return d.state.includes(st);
+      return false;
+    }
     if (Array.isArray(d.household) && d.household.length) return d.household.includes(householdId);
     if (Array.isArray(d.state) && d.state.length) return d.state.includes(st);
     return true;

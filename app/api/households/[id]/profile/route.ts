@@ -6,6 +6,8 @@ import { answersFilled, type Answers } from "@/lib/question-schema";
 import { memberFromRequest } from "@/lib/session";
 import { authorizeHousehold } from "@/lib/tenant";
 import { withSeedAnswers } from "@/lib/seed-answers";
+import { isPendingRequest, resolveLocation } from "@/lib/location";
+import { recordLocationRequest } from "@/lib/location-requests";
 
 function storedAnswers(raw: string | undefined): Answers {
   if (!raw) return {};
@@ -25,10 +27,17 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
   const answers = withSeedAnswers(id, storedAnswers(row ? String(row.data) : undefined), row?.updated_at ? Number(row.updated_at) : null);
   return NextResponse.json({
     answers,
-    filled: answersFilled(loadQuestions(id), answers),
+    filled: answersFilled(loadQuestions(id, answers), answers),
     updatedBy: row?.updated_by ? String(row.updated_by) : null,
     updatedAt: row?.updated_at ? Number(row.updated_at) : null,
   });
+}
+
+async function maybeRecordLocation(store: Awaited<ReturnType<typeof getStore>>, id: string, answers: Answers, requestedBy: string) {
+  const loc = resolveLocation(id, answers);
+  if (isPendingRequest(loc)) {
+    await recordLocationRequest(store, { householdId: id, loc, requestedBy });
+  }
 }
 
 async function POST_impl(request: Request, context: { params: Promise<{ id: string }> }) {
@@ -49,9 +58,10 @@ async function POST_impl(request: Request, context: { params: Promise<{ id: stri
     );
     const row = await store.get("SELECT data FROM profiles WHERE household_id = ?", [id]);
     const merged = withSeedAnswers(id, storedAnswers(row ? String(row.data) : undefined), now);
+    await maybeRecordLocation(store, id, merged, member.username);
     return NextResponse.json({
       answers: merged,
-      filled: answersFilled(loadQuestions(id), merged),
+      filled: answersFilled(loadQuestions(id, merged), merged),
       updatedBy: member.username,
       updatedAt: now,
     });
@@ -61,9 +71,10 @@ async function POST_impl(request: Request, context: { params: Promise<{ id: stri
      ON CONFLICT(household_id) DO UPDATE SET data = excluded.data, updated_by = excluded.updated_by, updated_at = excluded.updated_at`,
     [id, JSON.stringify({ answers }), member.username, now],
   );
+  await maybeRecordLocation(store, id, answers, member.username);
   return NextResponse.json({
     answers,
-    filled: answersFilled(loadQuestions(id), answers),
+    filled: answersFilled(loadQuestions(id, answers), answers),
     updatedBy: member.username,
     updatedAt: now,
   });

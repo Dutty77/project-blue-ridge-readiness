@@ -15,6 +15,10 @@ const { getStore } = await import("../lib/db.ts");
 const notesRoute = await import("../app/api/households/[id]/notes/route.ts");
 const progressRoute = await import("../app/api/progress/route.ts");
 const adminReceipts = await import("../app/api/admin/receipts/route.ts");
+const pantryRoute = await import("../app/api/households/[id]/pantry/route.ts");
+const adminLocations = await import("../app/api/admin/locations/route.ts");
+const adminPantry = await import("../app/api/admin/pantry/route.ts");
+const adminUsers = await import("../app/api/admin/users/route.ts");
 
 function cookieRequest(url: string, sessionId: string, init?: RequestInit) {
   const headers = new Headers(init?.headers);
@@ -131,5 +135,64 @@ assert.equal(buyerEnt.tier, "premium");
 assert.equal(buyerEnt.features.barcode, true);
 assert.equal(ownerEnt.tier, "free");
 assert.equal(ownerEnt.features.defense, false);
+
+const food = { name: "Sample oats", sub: "oats_cereal", kcalEach: 150, gramsEach: [27, 5, 3] };
+const crossPantry = await pantryRoute.GET(
+  cookieRequest(`http://localhost/api/households/${buyer.user.householdId}/pantry`, owner.sessionId),
+  { params: Promise.resolve({ id: buyer.user.householdId }) },
+);
+assert.equal(crossPantry.status, 403);
+const ownPantry = await pantryRoute.GET(
+  cookieRequest(`http://localhost/api/households/${buyer.user.householdId}/pantry`, buyer.sessionId),
+  { params: Promise.resolve({ id: buyer.user.householdId }) },
+);
+assert.equal(ownPantry.status, 200);
+const scanDenied = await pantryRoute.POST(
+  cookieRequest(`http://localhost/api/households/${owner.user.householdId}/pantry`, owner.sessionId, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ action: "add", source: "scan", qty: 1, item: food }),
+  }),
+  { params: Promise.resolve({ id: owner.user.householdId }) },
+);
+assert.equal(scanDenied.status, 403);
+const typedOk = await pantryRoute.POST(
+  cookieRequest(`http://localhost/api/households/${buyer.user.householdId}/pantry`, buyer.sessionId, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ action: "add", source: "typed", qty: 1, item: food }),
+  }),
+  { params: Promise.resolve({ id: buyer.user.householdId }) },
+);
+assert.equal(typedOk.status, 200);
+const receiptDenied = await pantryRoute.POST(
+  cookieRequest(`http://localhost/api/households/${owner.user.householdId}/pantry`, owner.sessionId, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ action: "receipt", decisions: [{ additionId: "x", add: false }] }),
+  }),
+  { params: Promise.resolve({ id: owner.user.householdId }) },
+);
+assert.equal(receiptDenied.status, 403);
+
+const locations = await adminLocations.GET(
+  cookieRequest(`http://localhost/api/admin/locations?household=${buyer.user.householdId}`, owner.sessionId),
+);
+assert.equal(locations.status, 403);
+const ownLocations = await adminLocations.GET(cookieRequest("http://localhost/api/admin/locations", owner.sessionId));
+assert.equal(ownLocations.status, 200);
+const locBody = (await ownLocations.json()) as { locations: Array<{ household_id: string }> };
+assert.deepEqual(locBody.locations.map((row) => row.household_id), [owner.user.householdId]);
+
+const foreignPantryAdmin = await adminPantry.GET(
+  cookieRequest(`http://localhost/api/admin/pantry?username=${buyer.user.username}`, owner.sessionId),
+);
+assert.equal(foreignPantryAdmin.status, 404);
+const userList = await adminUsers.GET(
+  cookieRequest("http://localhost/api/admin/users?prefix=buy", owner.sessionId),
+);
+assert.equal(userList.status, 200);
+const userBody = (await userList.json()) as { usernames: string[] };
+assert.equal(userBody.usernames.includes(buyer.user.username.toLowerCase()), false);
 
 console.log("tenant isolation ok");

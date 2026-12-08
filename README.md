@@ -64,13 +64,13 @@ One entitlement check, `lib/entitlements.ts`, reads the `subscriptions` table.
 | Inventory counts | Yes | Yes |
 | Added items you type in | 40 | Unlimited |
 | Photos | 8 | Unlimited |
-| Barcode scanning | No | Yes |
+| Barcode scanning (Inventory, Food by macros) | No | Yes |
 | Blackout power planner | No | Yes |
 | Hunting & defense | No | Yes |
 | Seed bank | No | Yes |
 | Livestock planner | No | Yes |
 | Deals | No | Yes |
-| Receipt photos | No | Yes |
+| Receipt photos and the receipt checklist in Food by macros | No | Yes |
 | Print binder | No | Yes |
 | Spreadsheet import and export | No | Yes |
 

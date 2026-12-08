@@ -124,3 +124,43 @@ const EXTRA_PLACE: Record<string, string> = {
   veg_org: "canned_veg",
 };
 for (const [key, sub] of Object.entries(EXTRA_PLACE)) if (!PLAN_PLACE[key]) PLAN_PLACE[key] = [sub, [0, 0, 0]];
+
+/** Guess where a new food belongs from its name. The user can always change it. */
+export function guessSub(text: string): string {
+  // Receipt shorthand (for example "GV PNT BTR CRMY") spelled out first.
+  const t = ` ${text.toLowerCase()} `
+    .replace(/\bpnt\b/g, "peanut")
+    .replace(/\bbtr\b/g, "butter")
+    .replace(/\bchkn\b|\bchk\b/g, "chicken")
+    .replace(/\bbf\b/g, "beef")
+    .replace(/\bvgtbl|\bveg\b/g, "vegetable")
+    .replace(/\bwht\b/g, "white")
+    .replace(/\bmlk\b/g, "milk")
+    .replace(/\bchs\b/g, "cheese");
+  const rules: Array<[RegExp, string]> = [
+    [/rice|potato flake|instant potato|roni/, "rice_starches"],
+    [/flour|wheat/, "wheat_flour"],
+    [/pasta|noodle|spaghetti|macaroni|ramen|spiral/, "pasta_noodles"],
+    [/oat|quinoa|popcorn|cereal|grits/, "oats_cereal"],
+    [/bread|croissant|knot|bagel|tortilla|cracker/, "bread"],
+    [/pumpkin|tomato|green bean|corn|carrot|\bpeas?\b|diced potato|vegetable/, "canned_veg"],
+    [/apple|lemon|fruit|raisin|peach|pear|banana/, "fruit"],
+    [/sugar|honey|syrup/, "sugar_honey"],
+    [/candy|chocolate|cookie|chip|snack/, "treats"],
+    [/tuna|chicken breast|chunk|salmon|spam|ground beef|canned beef|keystone/, "canned_meat"],
+    [/roast|steak|ham|bacon|sausage|beef|pork|turkey/, "fresh_meat"],
+    [/bean|lentil|chickpea/, "canned_beans"],
+    [/milk/, "milk"],
+    [/cheese|velveeta/, "cheese"],
+    [/oil|shortening|crisco|lard/, "oil_shortening"],
+    [/peanut butter|almond|nut|pecan|walnut/, "nuts_pb"],
+    [/cream|whip|half & half|half and half|butter/, "cream"],
+    [/chili|ravioli|stew|meal/, "canned_meals"],
+    [/soup|broth|stock/, "soups_broth"],
+    [/sauce|salsa|dressing|ketchup|mustard/, "sauces"],
+    [/bouillon|salt|spice|seasoning|pepper|flavor/, "bouillon_spices"],
+    [/coffee|tea/, "drinks"],
+  ];
+  for (const [re, sub] of rules) if (re.test(t)) return sub;
+  return "canned_meals";
+}

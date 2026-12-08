@@ -1,4 +1,5 @@
 import { GARDEN_COMPOST_QUESTION } from "@/lib/bathroom-compost";
+import { resolveLocation, type ResolvedLocation } from "@/lib/location";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
@@ -78,9 +79,12 @@ export type SeedBankView = {
   plantsAnswered: boolean;
   viabilityNote: string;
   buyingLarger: string;
+  locationNote?: string | null;
+  cannabisPendingNote?: string | null;
 };
 
-export function regionFor(householdId: string, bank = readSeedBank()): string | null {
+export function regionFor(householdId: string, bank = readSeedBank(), loc?: Pick<ResolvedLocation, "seedRegion"> | null): string | null {
+  if (loc && "seedRegion" in loc) return loc.seedRegion ?? null;
   return bank?.household_region?.[householdId] ?? null;
 }
 
@@ -122,9 +126,10 @@ function allItems(bank: SeedBankFile, regionId: string): SeedItem[] {
 }
 
 /** Every checklist entry a household could see, ignoring profile answers. Used by the catalog (purchases, inventory sheet, hide). */
-export function seedBankCatalogRows(householdId: string): Array<{ key: string; name: string; extra: string; section: string; target: number | null }> {
+export function seedBankCatalogRows(householdId: string, answers?: Record<string, unknown>): Array<{ key: string; name: string; extra: string; section: string; target: number | null }> {
   const bank = readSeedBank();
-  const regionId = bank ? regionFor(householdId, bank) : null;
+  const loc = answers ? resolveLocation(householdId, answers) : null;
+  const regionId = bank ? regionFor(householdId, bank, loc) : null;
   if (!bank || !regionId) return [];
   const label = new Map(bank.categories.map((c) => [c.id, c.label]));
   return allItems(bank, regionId).map((i) => ({
@@ -134,13 +139,54 @@ export function seedBankCatalogRows(householdId: string): Array<{ key: string; n
 
 const isAnswered = (v: unknown) => Array.isArray(v);
 
+function pendingCannabis(loc: ResolvedLocation | null): SeedItem | null {
+  if (!loc || loc.lawChecked) return null;
+  return {
+    key: "seedbank:cannabis-pending",
+    id: "cannabis",
+    kind: "cannabis",
+    name: "Cannabis",
+    category: "cannabis",
+    varieties: [],
+    note: loc.cannabisNote,
+    state: { status: "pending", short: loc.cannabisNote || `We have not yet checked the rules for growing cannabis in ${loc.stateName}.` },
+    sources: [],
+  };
+}
+
 export function buildSeedBankView(householdId: string, answers: Record<string, unknown>): SeedBankView | null {
   const bank = readSeedBank();
-  const regionId = bank ? regionFor(householdId, bank) : null;
-  if (!bank || !regionId) return null;
+  const loc = resolveLocation(householdId, answers);
+  const regionId = bank ? regionFor(householdId, bank, loc) : null;
+  if (!bank || !regionId) {
+    const cannabis = pendingCannabis(loc);
+    return {
+      regionId: "",
+      region: {
+        label: loc.place || "New area",
+        zone: "pending",
+        frost: "",
+        note: loc.seedNote || "We do not yet have a garden list written for this area. It will appear here once we gather one.",
+        sources: [],
+      },
+      categories: cannabis ? [{ id: "cannabis", label: "Cannabis (not checked yet)", items: [cannabis] }] : [],
+      total: cannabis ? 1 : 0,
+      shown: cannabis ? 1 : 0,
+      hiddenByProfile: 0,
+      cropsAnswered: false,
+      plantsAnswered: false,
+      viabilityNote: bank?.viability_note ?? "",
+      buyingLarger: bank?.buying_larger_plants ?? "",
+      locationNote: loc.seedNote,
+      cannabisPendingNote: loc.cannabisNote || null,
+    };
+  }
   const cropsAnswer = answers["crops_we_eat"];
   const plantsAnswer = answers["plants_we_want"];
   const items = allItems(bank, regionId);
+  const pending = pendingCannabis(loc);
+  if (pending && !items.some((i) => i.kind === "cannabis")) items.push(pending);
+
   const wanted = (i: SeedItem) => {
     if (i.kind === "cannabis") return true;
     const a = i.kind === "seed" ? cropsAnswer : plantsAnswer;
@@ -162,13 +208,15 @@ export function buildSeedBankView(householdId: string, answers: Record<string, u
     plantsAnswered: isAnswered(plantsAnswer),
     viabilityNote: bank.viability_note,
     buyingLarger: bank.buying_larger_plants,
+    locationNote: loc.seedNote,
+    cannabisPendingNote: loc.lawChecked ? null : loc.cannabisNote,
   };
 }
 
 /** Profile questions for the household's region, built from the catalog so they never drift from it. */
-export function seedBankQuestionSection(householdId: string) {
+export function seedBankQuestionSection(householdId: string, loc?: Pick<ResolvedLocation, "seedRegion"> | null) {
   const bank = readSeedBank();
-  const regionId = bank ? regionFor(householdId, bank) : null;
+  const regionId = bank ? regionFor(householdId, bank, loc) : null;
   if (!bank || !regionId) return null;
   const label = new Map(bank.categories.map((c) => [c.id, c.label]));
   const crops = bank.crops.filter((c) => c.regions[regionId]).map((c) => ({ value: c.id, label: c.name, group: label.get(c.category) ?? c.category }));

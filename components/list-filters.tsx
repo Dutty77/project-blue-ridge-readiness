@@ -5,6 +5,7 @@ import { optionLabel, optionValue, type FilterState, type ListFilter } from "@/l
 import { TIER_HINT } from "@/lib/tier-labels";
 import { CategoryFold } from "@/components/category-fold";
 import type { CategoryKind, FoldGroup } from "@/lib/category-filter";
+import { LocationControl } from "@/components/location-control";
 
 export function ListFilters({
   value,
@@ -29,6 +30,7 @@ export function ListFilters({
   const hasCpap = spaceProfile.hasCpap === true;
   return (
     <div className="no-print mt-4 space-y-3">
+      <LocationControl compact />
       {questions.filters.map((filter) =>
         foldCategories && filter.id === "category" ? (
           <CategoryFold

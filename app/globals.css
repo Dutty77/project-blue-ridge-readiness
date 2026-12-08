@@ -1216,3 +1216,37 @@ body.mp-sheet-open .mp-toast { bottom: 16px; }
   .thumb img { filter: grayscale(1) contrast(0.75) brightness(1.2); opacity: 0.5; }
   .thumb-ico { opacity: 0.55; }
 }
+
+/* Inventory > Food by macros (components/pantry-view.tsx) */
+.pv { --mp-carb: #8a5a12; --mp-prot: #2d5a3c; --mp-fat: #9a3f16; --mp-track: #e1d5bb; }
+.pv .mp-bar { margin-top: 6px; }
+.pv-macros { list-style: none; padding: 0; display: grid; gap: 8px; }
+.pv-macro-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.98rem; }
+.pv-subs { padding-left: 10px; }
+.pv-sub-card { min-height: 64px; }
+.pv-small { font-size: 0.85rem; }
+.pv-listline { padding-left: 4px; }
+.pv-form { display: grid; gap: 4px; }
+.pv-label { display: block; margin-top: 8px; font-weight: 700; }
+.pv-qty { max-width: 12rem; }
+.pv-select { width: 100%; min-height: 48px; }
+.pv-grams { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pv-grams legend { grid-column: 1 / -1; }
+.pv-gram { display: grid; gap: 4px; min-width: 0; }
+.pv-gram .field { width: 100%; min-width: 0; }
+.pv-line { display: grid; gap: 4px; padding: 12px 0; border-top: 1px solid var(--cream-d); }
+.pv-line:first-child { border-top: 0; }
+.pv-tick { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; }
+.pv-tick input { width: 24px; height: 24px; }
+.pv-line-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pv-wide { grid-column: 1 / -1; }
+.pv-toast { position: fixed; left: 12px; right: 12px; bottom: 82px; z-index: 80; margin: 0 auto; max-width: 560px; padding: 12px 14px; background: var(--ink); color: var(--cream-l); border-radius: 4px; }
+.mp-sheet.pv .mp-sheet-body { max-width: 720px; width: 100%; margin: 0 auto; }
+.mp-sheet.pv .mp-sheet-head { max-width: 720px; width: 100%; margin: 0 auto; }
+body.mp-sheet-open .fab, body.mp-sheet-open .to-top { display: none; }
+@media (max-width: 520px) {
+  .pv.paper-card { padding: 16px 12px; }
+  .pv-subs { padding-left: 0; }
+  .pv .mp-list { padding: 6px 8px; }
+  .pv .mp-prod { gap: 8px; }
+}
