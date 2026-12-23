@@ -24,6 +24,7 @@ Open these files in any text editor. Save, and the local site refreshes.
 | The name in the browser tab, and the short description under it | `app/layout.tsx` (the `title` and `description` lines) |
 | A single page's browser-tab title, such as Sign in or Terms | The `title` line at the top of that page under `app/`. For example `app/signup/page.tsx` and `app/upgrade/page.tsx` |
 | Home-page plan cards | `components/public-home.tsx` |
+| Front-page Premium tour video | Replace `public/video/pbr-premium-walkthrough.mp4` and the poster, then check the paths in `lib/site-videos.ts` |
 | Tier names, monthly prices, yearly prices, and the bullet lists on the plan page | `lib/pricing.ts` (`PLANS` and `YEARLY_PRICE`) |
 | Which tier unlocks a feature (the lock, not only the words). Leaderboard groups are Plus. | `lib/pricing.ts` (`FEATURE_TIER`) |
 | The sentence at the top of the plan page | `app/upgrade/page.tsx` |

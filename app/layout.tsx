@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
-import { Bebas_Neue, Damion, PT_Sans } from "next/font/google";
+import { Anton, Bebas_Neue, Damion, PT_Sans } from "next/font/google";
 import { ProgressProvider } from "@/components/progress-provider";
 import { SwRegister } from "@/components/sw-register";
 import "./globals.css";
@@ -22,6 +22,12 @@ const script = Damion({
   weight: "400",
   subsets: ["latin"],
   variable: "--font-script",
+});
+
+const headline = Anton({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-headline",
 });
 
 export const metadata: Metadata = {
@@ -47,7 +53,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${body.variable} ${display.variable} ${script.variable} h-full`}>
+    <html lang="en" className={`${body.variable} ${display.variable} ${script.variable} ${headline.variable} h-full`}>
       <body className="min-h-full">
         <SwRegister />
         <ProgressProvider>{children}</ProgressProvider>

@@ -25,7 +25,7 @@ export function HouseholdGate({
     return (
       <>
         <p className="ribbon mx-5 mt-4 px-4 py-3 text-lg">
-          Read-only sample household. Nothing you change here is saved. Create an account for your own lists.
+          Read-only sample household. Look around with no account. Nothing you change here is saved.
         </p>
         {children}
       </>

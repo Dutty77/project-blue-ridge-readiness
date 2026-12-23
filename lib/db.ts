@@ -248,6 +248,15 @@ CREATE TABLE IF NOT EXISTS subscriptions (
   current_period_end INTEGER,
   updated_at INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS marketing_leads (
+  id TEXT PRIMARY KEY,
+  email TEXT NOT NULL,
+  email_lower TEXT NOT NULL UNIQUE,
+  code TEXT NOT NULL,
+  source TEXT NOT NULL,
+  consent_remarketing INTEGER NOT NULL,
+  created_at INTEGER NOT NULL
+);
 `;
 
 const EXTRA_TABLES = SCHEMA.slice(SCHEMA.indexOf("CREATE TABLE IF NOT EXISTS help_questions"));
@@ -472,6 +481,15 @@ async function migrate(store: Store) {
     created_at INTEGER NOT NULL,
     expires_at INTEGER NOT NULL,
     accepted_household_id TEXT
+  )`);
+  await store.exec(`CREATE TABLE IF NOT EXISTS marketing_leads (
+    id TEXT PRIMARY KEY,
+    email TEXT NOT NULL,
+    email_lower TEXT NOT NULL UNIQUE,
+    code TEXT NOT NULL,
+    source TEXT NOT NULL,
+    consent_remarketing INTEGER NOT NULL,
+    created_at INTEGER NOT NULL
   )`);
   await store.exec(`CREATE TABLE IF NOT EXISTS pantry_receipt_lines (
     addition_id TEXT PRIMARY KEY,
